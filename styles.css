@@ -510,4 +510,23 @@ html:has(.lb[open]){overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important; animation:none!important}
 }
-@media print{.nav,.stage,.lb{display:none}}
+@media print{.nav,.stage,.lb,.gate{display:none}}
+
+/* preview password gate */
+.gate{display:none}
+html.is-locked .nav,html.is-locked main,html.is-locked .foot,html.is-locked .skip,html.is-locked #lightbox,html.is-locked #tip{display:none!important}
+html.is-locked .gate{display:flex; min-height:100svh; align-items:center; justify-content:center; padding:24px}
+.gate__card{width:min(420px,100%); padding:32px 28px}
+.gate__card h2{font-size:26px; line-height:1.3; margin-top:14px}
+.gate__desc{font-size:15px; color:var(--ink-2); margin-top:10px}
+.gate__row{display:flex; gap:10px; margin-top:22px}
+.gate__input{flex:1; min-width:0; height:44px; padding:0 14px; background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--r-s); font:400 15px/1 var(--mono); color:var(--ink); transition:border-color var(--dur) var(--ease)}
+.gate__input:focus{outline:none; border-color:var(--accent-ink)}
+.gate__input.is-bad{border-color:var(--accent-ink); background:var(--accent-wash)}
+.gate__err{font-size:13px; color:var(--accent-ink); margin-top:12px}
+.foot__links{display:inline-flex; align-items:center; gap:20px}
+@media (max-width:479px){
+  .gate__card{padding:26px 20px}
+  .gate__row{flex-direction:column}
+  .gate__row .btn{width:100%; justify-content:center}
+}

@@ -552,42 +552,96 @@
     radios($('#verdict-list'), v => $$('.verdict__cards dl').forEach(d => d.classList.toggle('is-on', d.dataset.v === v)));
   }
 
-  /* ---------- boot ---------- */
-  const safe = (f, ...a) => { try { return f(...a); } catch (e) { console.error(e); } };
-  safe(initNav); safe(paintTerminals); safe(initCopy); safe(initLightbox); safe(initVerdict); safe(legends);
-  const pickAci = tabs($('#aci-tabs'));
-  const pickRep = tabs($('#rep-tabs'));
-  $('#aci-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setHash('#aci-' + b.dataset.tab); });
-  $('#aci-tabs').addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) setHash('#aci-' + document.activeElement.dataset.tab); });
-  const hero = safe(() => new Stage($('#stage-hero'), { pills: true }));
-  const gal = safe(() => new Stage($('#stage-gal')));
-  let pickScene = () => {};
-
-  const jump = (id, smooth) => { const n = document.getElementById(id); if (n) n.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' }); };
-  function route(hash, smooth) {
-    let m;
-    if ((m = /^#aci-(p\d+)$/.exec(hash)) && pickAci(m[1])) { jump('aci', smooth); return true; }
-    if ((m = /^#gallery-(\w+)$/.exec(hash))) { pickScene(m[1]); jump('gallery', smooth); return true; }
-    return false;
+  /* ---------- preview password gate ---------- */
+  const AUTH_KEY = 'csi4d2_auth';
+  const PASS_SHA256 = 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3';
+  const PASS_FNV = 0x7238631b;
+  const fnv1a = str => {
+    const bytes = new TextEncoder().encode(str);
+    let h = 2166136261;
+    for (const b of bytes) h = Math.imul(h ^ b, 16777619) >>> 0;
+    return h;
+  };
+  async function verifyPass(raw) {
+    const v = String(raw || '').trim();
+    if (!v) return false;
+    if (globalThis.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === PASS_SHA256;
+    }
+    return fnv1a(v) === PASS_FNV;
   }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    if (a.dataset.open) pickRep(a.dataset.open);
-    const h = a.getAttribute('href');
-    if (route(h, true)) { e.preventDefault(); setHash(h); }
-  });
-  addEventListener('hashchange', () => route(location.hash));
 
-  Promise.all(['site_data', 'page_extra'].map(n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
-    .then(([data, extra]) => {
-      safe(initNumbers, data);
-      safe(initHero, hero, data, extra);
-      pickScene = safe(initGallery, gal, data, extra) || pickScene;
-      safe(initSim, extra); safe(initDepth, extra); safe(initResults, data, extra); safe(miniTables, data, extra);
-      if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => { if (!route(location.hash)) jump(location.hash.slice(1)); }));
-    })
-    .catch(() => {
-      ['#stage-hero', '#stage-gal', '#chart-main', '#chart-depth', '#sim-plot'].forEach(s => $(s).replaceChildren(
-        el('p', { class: 'err' }, '数据加载失败，请通过 HTTP 打开本页（例如 ', el('code', {}, 'python3 -m http.server'), '）。')));
+  /* ---------- boot ---------- */
+  let booted = false;
+  function bootPage() {
+    if (booted) return;
+    booted = true;
+    const safe = (f, ...a) => { try { return f(...a); } catch (e) { console.error(e); } };
+    safe(initNav); safe(paintTerminals); safe(initCopy); safe(initLightbox); safe(initVerdict); safe(legends);
+    const pickAci = tabs($('#aci-tabs'));
+    const pickRep = tabs($('#rep-tabs'));
+    $('#aci-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setHash('#aci-' + b.dataset.tab); });
+    $('#aci-tabs').addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) setHash('#aci-' + document.activeElement.dataset.tab); });
+    const hero = safe(() => new Stage($('#stage-hero'), { pills: true }));
+    const gal = safe(() => new Stage($('#stage-gal')));
+    let pickScene = () => {};
+
+    const jump = (id, smooth) => { const n = document.getElementById(id); if (n) n.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' }); };
+    function route(hash, smooth) {
+      let m;
+      if ((m = /^#aci-(p\d+)$/.exec(hash)) && pickAci(m[1])) { jump('aci', smooth); return true; }
+      if ((m = /^#gallery-(\w+)$/.exec(hash))) { pickScene(m[1]); jump('gallery', smooth); return true; }
+      return false;
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      if (a.dataset.open) pickRep(a.dataset.open);
+      const h = a.getAttribute('href');
+      if (route(h, true)) { e.preventDefault(); setHash(h); }
     });
+    addEventListener('hashchange', () => route(location.hash));
+    const relock = $('#relock');
+    if (relock) relock.addEventListener('click', () => {
+      try { sessionStorage.removeItem(AUTH_KEY); } catch {}
+      location.reload();
+    });
+
+    Promise.all(['site_data', 'page_extra'].map(n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+      .then(([data, extra]) => {
+        safe(initNumbers, data);
+        safe(initHero, hero, data, extra);
+        pickScene = safe(initGallery, gal, data, extra) || pickScene;
+        safe(initSim, extra); safe(initDepth, extra); safe(initResults, data, extra); safe(miniTables, data, extra);
+        if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => { if (!route(location.hash)) jump(location.hash.slice(1)); }));
+      })
+      .catch(() => {
+        ['#stage-hero', '#stage-gal', '#chart-main', '#chart-depth', '#sim-plot'].forEach(s => $(s).replaceChildren(
+          el('p', { class: 'err' }, '数据加载失败，请通过 HTTP 打开本页（例如 ', el('code', {}, 'python3 -m http.server'), '）。')));
+      });
+  }
+
+  function initGate() {
+    if (!document.documentElement.classList.contains('is-locked')) { bootPage(); return; }
+    const form = $('#gate-form'), input = $('#gate-input'), err = $('#gate-err');
+    if (!form || !input) { document.documentElement.classList.remove('is-locked'); bootPage(); return; }
+    input.focus();
+    input.addEventListener('input', () => { input.classList.remove('is-bad'); err.hidden = true; });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (await verifyPass(input.value)) {
+        try { sessionStorage.setItem(AUTH_KEY, '1'); } catch {}
+        document.documentElement.classList.remove('is-locked');
+        err.hidden = true;
+        bootPage();
+      } else {
+        err.hidden = false;
+        input.classList.add('is-bad');
+        input.select();
+        input.focus();
+      }
+    });
+  }
+  initGate();
 })();
