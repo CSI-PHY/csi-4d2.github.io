@@ -210,5 +210,280 @@
   "Z_12": "A watermelon bursts and its pieces scatter and fall. 3D motion is the best of the three arms; the total beats Baseline but trails P1+P2.",
   "robo360_05": "A robot arm picks up and moves cucumber pieces on a white plate. 2D motion is the best of the three arms, but depth geometry drops, so the total only ties Baseline and trails P1+P2.",
   "physics_iq_06": "Water is poured using a red container and flows above a tray. The only fluid scene and the only one below Baseline; depth geometry and appearance both fall."
+ },
+ "primitives_inspector": {
+  "build_ref_s": 325.3,
+  "build_ref_label": "full build 为 9 场均值，不含 GPU 排队",
+  "trigger_labels": {"turn0": "开局自动预填（Turn 0）", "next": "被上一条 `next:` 建议触发", "on_demand": "按需主动调用", "after_build": "每次 build 后对账"},
+  "items": [
+   {
+    "id": "video-timeline",
+    "tab": "p1",
+    "trigger": "turn0",
+    "latency": {"kind": "mean", "s": 1.02},
+    "budget": "约 16 行 / 200 tokens，开局预填",
+    "when": {"signal": "开局：还不知道画面里谁在动、何时撞、多快。", "how": "不用调：launcher 开局已测完整段视频，把摘要写进任务提示。之后想看某段或某个物体，用 `--win`、`--obj` 切片，只读缓存。", "next": [{"id": "track-read", "why": "输出最后一行 `next: track-read --obj A`"}]},
+    "stats": {"display": "9/9 场采用 P1 工具 · 开局预填之外，额外调用 10 次", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "example", "text": "bin/temporal.sh video-timeline --win 20:30"},
+    "hood": ["开局一次：光流 + 点跟踪 + 部件掩膜，测完整段", "写入只读缓存 `obs/t1`", "之后每次只按 `--win`、`--obj` 重排输出"],
+    "returns": {
+     "kind": "verbatim",
+     "source": "CLI 原文节选 · CK_04 timeline.txt",
+     "lines": [
+      {"t": "[CK_04 100f@24fps 1280x720 | px,px/f,y↓ | dis+cotracker3]"},
+      {"t": "OBJ A f0–99 @(556,236) area=8.2% vmax=3.9"},
+      {"t": "spd A f0–99 ▂▄▅█|▅▃▂|▁▃▅|▃▁|▂▃▅▁▃▄▄▄▅|▁|▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁· (|=event)"},
+      {"t": "SEG A 10–24 ay=+0.65±0.01 rms=0.26px", "gap_before": 1},
+      {"t": "E1 IMPACT t=9.31 A vy +7.3→-5.1 e=0.70 HI", "gap_before": 2},
+      {"t": "E5 IMPACT t=52.01 A vx +5.6→-0.3 e=0.05 MID", "gap_before": 3},
+      {"t": "depth/ΔZ → scene-3d; !unobserved: textureless interiors", "gap_before": 2},
+      {"t": "[t1 | objs A,B | 6 evt total (0 LOW) | zoom 0/12 | next: track-read --obj A]"}
+     ],
+     "fields": [
+      {"chip": "100f@24fps", "line": 0, "match": "100f@24fps 1280x720", "note": "先对齐单位：帧数、帧率、分辨率；坐标是像素，y 向下。"},
+      {"chip": "OBJ", "line": 1, "match": "OBJ A", "note": "谁在动：物体 ID、出现的帧段、中位位置、面积、最大速度。"},
+      {"chip": "spd", "line": 2, "match": "(|=event)", "note": "一行速度波形看完全程，`|` 标出事件发生的位置。"},
+      {"chip": "SEG", "line": 3, "match": "ay=+0.65±0.01", "note": "分段二次拟合：加速度带误差，`rms` 是拟合残差。"},
+      {"chip": "E1..En", "line": 4, "match": "E1 IMPACT t=9.31", "note": "事件：类型、亚帧时刻、速度跳变、恢复系数。"},
+      {"chip": "HI / MID / LOW", "line": 5, "match": "MID", "note": "事件置信度。`MID`、`LOW` 的事件值得再用 `frame-zoom` 看一眼。"},
+      {"chip": "!unobserved", "line": 6, "match": "!unobserved", "note": "测不准的区域直接写出来，不让 Agent 当成测到了。"},
+      {"chip": "zoom 0/12", "line": 7, "match": "zoom 0/12", "note": "`frame-zoom` 配额：本场已用 0 次，上限 12 次。"},
+      {"chip": "next:", "line": 7, "match": "next: track-read --obj A", "note": "下一步建议：去查物体 A 的逐帧数字。"}
+     ]
+    },
+    "effect": {"kind": "real_case", "tag": "按 `CK_04` 实测轨迹核对", "text": "照着事件时刻选帧：同样是 8 帧（0, 9, 17, 25, 35, 52, 70, 99），3 次撞击全部落在一帧以内；均匀抽 8 帧，一次也碰不到。"}
+   },
+   {
+    "id": "track-read",
+    "tab": "p1",
+    "trigger": "next",
+    "latency": {"kind": "mean", "s": 0.52},
+    "budget": "每次 ≤16 行",
+    "when": {"signal": "要写动画时机或关键帧了；timeline 给了事件，但还缺逐帧的位置和速度。", "how": "`--obj` 查一个物体，`--pair` 查两物体间距，`--pt` 查一个点；三选一。", "next": [{"id": "frame-zoom", "why": "接触看不清时"}, {"id": "scene-3d", "why": "进入 P2"}]},
+    "stats": {"display": "137 次成功调用", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "verbatim", "text": "bin/temporal.sh track-read --obj A", "source": "上一条输出的 `next:` 提示原文"},
+    "hood": ["读 `obs/t1` 缓存，不重新测量", "按 `--obj` / `--pair` / `--pt` 和 `--win` 切片", "截到 ≤16 行；单位 px、px/帧，y 向下"],
+    "returns": {
+     "kind": "schema",
+     "modes": [
+      {"label": "--obj A", "cols": ["cx", "cy", "y_bot", "vx", "vy", "theta_deg", "omega_deg_f", "n"]},
+      {"label": "--obj A --cols def", "cols": ["y_bot", "div", "curl", "shear", "non_affine_rms", "dlnA", "boundary_speed"]},
+      {"label": "--pair A,B", "cols": ["d_AB", "dv_rel", "closing"]},
+      {"label": "--pt x,y@f", "cols": ["x", "y", "vx", "vy", "occ_prob"]}
+     ],
+     "fields": [
+      {"chip": "vx vy", "col": "vx", "note": "每帧位移，px/帧；第 f 帧的速度指 f → f+1。"},
+      {"chip": "y_bot", "col": "y_bot", "note": "物体底边的像素 y，用来判断落地。"},
+      {"chip": "d_AB", "col": "d_AB", "note": "两物体间距；`closing` 是接近速度。"},
+      {"chip": "occ_prob", "col": "occ_prob", "note": "该点被遮挡的概率。"},
+      {"chip": "≤16", "col": null, "note": "一次最多 16 行；要更多就换 `--win` 或加 `--stride`。"}
+     ]
+    },
+    "effect": {"kind": "documented_rule", "tag": "任务提示中的规则", "text": "写动画时机或关键帧之前，先查每个事件附近的逐帧位置和速度，把撞击帧和反弹速度写成代码里的数，而不是目测。"}
+   },
+   {
+    "id": "frame-zoom",
+    "tab": "p1",
+    "trigger": "on_demand",
+    "latency": {"kind": "mean", "s": 1.29},
+    "budget": "≤6 格/次，12 次/场",
+    "when": {"signal": "事件置信度是 `MID` 或 `LOW`，或数字说不清接触有没有发生、谁先碰到谁。", "how": "指定事件或帧，选一种叠加：`raw`、`mask`、`flow`、`diff`、`trail`。", "next": [{"id": "track-read", "why": "回到数字"}, {"id": "scene-3d", "why": "进入 P2"}]},
+    "stats": {"display": "38 次成功调用 · 每场配额 12 次", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "example", "text": "bin/temporal.sh frame-zoom --event E3 --obj A --overlay trail"},
+    "hood": ["按事件时刻从原视频取前后几帧", "按物体或 ROI 裁出固定区域，叠加掩膜、光流或轨迹", "写出 ≤6 格图，附一行数值读数；配额减 1"],
+    "returns": {
+     "kind": "schema",
+     "render": "tiles",
+     "tiles": 6,
+     "fields": [
+      {"chip": "raw", "note": "原帧。"},
+      {"chip": "mask", "note": "物体掩膜。"},
+      {"chip": "flow", "note": "光流。"},
+      {"chip": "diff", "note": "相邻帧差。"},
+      {"chip": "trail", "note": "轨迹拖尾。"},
+      {"chip": "12 次", "note": "每场 12 次配额，防止 Agent 用看图代替查数；第 13 次会被拦下，提示改用 `track-read`。"}
+     ]
+    },
+    "effect": {"kind": "documented_rule", "tag": "任务提示中的规则", "text": "接触是否真的发生、谁先碰到谁，`track-read` 说不清时放大看一眼，再决定事件写在哪一帧。"}
+   },
+   {
+    "id": "scene-3d",
+    "tab": "p2",
+    "trigger": "turn0",
+    "latency": {"kind": "mean", "s": 0.42},
+    "budget": "约 13 行，开局预填",
+    "when": {"signal": "开局：要写 Blender 相机和地面，但焦距、俯角、尺度都不知道。", "how": "开局摘要已在提示里；要 Blender 相机代码时加 `--camera-py`，要全部证据加 `--all`。", "next": [{"id": "probe-3d", "why": "输出最后一行列出的查询"}]},
+    "stats": {"display": "9 次成功调用 · 9 场中 6 场直接采用了 `fov_x`", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "example", "text": "bin/spatial.sh scene-3d --camera-py"},
+    "hood": ["开局一次：8 个关键帧估几何（默认 `MoGe-3`）", "解出相机内外参、支撑平面、尺度，写入 `obs/s3d`", "之后每次只读缓存，换成 Blender 参数输出"],
+    "returns": {
+     "kind": "verbatim",
+     "source": "CLI 原文 · robo360_05 scene3d.txt",
+     "lines": [
+      {"t": "[240f@24fps 1280x960 | moge3 8kf | m]"},
+      {"t": "CAM fx,fy=1.49e+03,1.49e+03 cx,cy=640,480 fov_x=46.4deg CI80=[20.4,72.4]deg"},
+      {"t": "POSE Z-up loc=0.0195,-0.83,0.746 tilt_down=36.0deg"},
+      {"t": "Blender euler xyz=53.8,-4.8,0 lens_mm=42.01 AUTO sensor 36"},
+      {"t": "PLANES P0 SUPPORT 0.0deg | P1 RAMP 2.2deg | P2 RAMP 61.1deg"},
+      {"t": "STATIC"},
+      {"t": "OBJ xy@f0 X,Y(front) h_bot WxH dist near state"},
+      {"t": "A 438,214 -0.0726,0.0429 -0.00157 0.178,0.43 0.952 1 front shell"},
+      {"t": "B 574,654 0.0334,-0.0931 0.0246 0.132,0.056 0.996 2 front shell"},
+      {"t": "C 226,618 N/A N/A N/A N/A N/A THIN_UNRESOLVED"},
+      {"t": "TRUST pose MID | scale=moge3_metric_est"},
+      {"t": "!unobserved: back sides, thickness; front shell only"},
+      {"t": "[s3d | probe-3d --ray x,y@f --z 0 | --xyz X,Y,Z@f | check-3d]"}
+     ],
+     "fields": [
+      {"chip": "CI80", "line": 1, "match": "CI80=[20.4,72.4]deg", "note": "视场角给 80% 置信区间，不假装是一个准数。"},
+      {"chip": "POSE", "line": 2, "match": "tilt_down=36.0deg", "note": "相机高度和俯角，Z 轴朝上，单位米。"},
+      {"chip": "lens_mm", "line": 3, "match": "lens_mm=42.01", "note": "直接是 Blender 的参数，`euler` 也是，Agent 不用换算。"},
+      {"chip": "PLANES", "line": 4, "match": "P0 SUPPORT", "note": "支撑平面：物体该放在哪个面上。"},
+      {"chip": "STATIC", "line": 5, "match": "STATIC", "note": "相机静止；相机在动时会写 `MOVING` 或 `CAM_MOTION_WARN`。"},
+      {"chip": "THIN_UNRESOLVED", "line": 9, "match": "THIN_UNRESOLVED", "note": "细长物体测不出 3D，直接说测不出。"},
+      {"chip": "TRUST", "line": 10, "match": "TRUST pose MID", "note": "整体可信度，以及尺度从哪来。"},
+      {"chip": "!unobserved", "line": 11, "match": "!unobserved: back sides", "note": "背面和厚度看不见，只有正面一层壳。"},
+      {"chip": "下一步", "line": 12, "match": "probe-3d --ray x,y@f --z 0", "note": "可以接着问的查询：像素落到平面、3D 点投回像素、画四视图。"}
+     ]
+    },
+    "effect": {"kind": "real_case", "tag": "9 场实测", "text": "把 `lens_mm`、`euler` 直接写进 Blender 相机，不用 Agent 自己换算坐标系。9 场中 6 场直接采用了这里的 `fov_x`。"}
+   },
+   {
+    "id": "probe-3d",
+    "tab": "p2",
+    "trigger": "next",
+    "latency": {"kind": "mean", "s": 0.49},
+    "budget": "秒级，读缓存",
+    "when": {"signal": "要把某个像素、某个物体放进 3D 里，或者想知道一个 3D 点会落在画面哪里。", "how": "四选一：`--pt` 查一个像素，`--ray` 让射线落到平面，`--xyz` 把 3D 点投回像素，`--obj` 查一个物体的 3D 轨迹。", "next": [{"id": "fit-plan", "why": "进入 P3"}, {"id": "check-3d", "why": "build 之后"}]},
+    "stats": {"display": "47 次成功调用", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "verbatim", "text": "bin/spatial.sh probe-3d --ray x,y@f --z 0", "source": "`scene-3d` 输出最后一行原文（`x,y@f` 为原文占位）"},
+    "hood": ["读 `obs/s3d` 缓存", "沿相机射线与平面求交，或把 3D 点按同一投影算子投回像素", "每行附不确定度，越界时打标记"],
+    "returns": {
+     "kind": "schema",
+     "fields": [
+      {"chip": "--ray … --plane P0", "note": "射线与支撑平面求交。"},
+      {"chip": "--top x,y", "note": "配合 `--ray`：给出直立物体顶部像素，换算出高度。"},
+      {"chip": "sigma_inv_z", "note": "逆深度的不确定度。"},
+      {"chip": "EXTRAPOLATED", "note": "超出观测范围，是外推。"},
+      {"chip": "NO_FORWARD_INTERSECTION", "note": "射线在相机前方碰不到这个平面。"},
+      {"chip": "--cam mine", "note": "改用 Agent 自己 build 出的相机求交。"}
+     ]
+    },
+    "effect": {"kind": "documented_rule", "tag": "ACI Reference", "text": "把接触点像素沿射线落到支撑平面上，拿到物体放置的米制坐标；加 `--top` 还能得到直立物体的高度。"}
+   },
+   {
+    "id": "check-3d",
+    "tab": "p2",
+    "trigger": "after_build",
+    "trigger_note": "任务提示要求",
+    "latency": {"kind": "mean", "s": 1.0},
+    "budget": "12 张/场",
+    "when": {"signal": "刚 build 完，原视角看着对，要确认物体有没有悬空、穿模，相机有没有歪。", "how": "默认在观测到的关键帧上比对；`--at f` 指定关键帧，`--views-only` 只出图。", "next": [{"id": "check-4d", "why": "同一次 build 的运动对账"}]},
+    "stats": {"display": "20 次成功 / 30 次发起", "scope": "9 场 dev40 合计"},
+    "call": {"kind": "example", "text": "bin/spatial.sh check-3d"},
+    "hood": ["读 Agent 写出的 `world/` 网格与 `camera.json`", "在关键帧上与 `obs/s3d` 估计比对", "光栅化出四视图（不调 Blender），逐网格给出状态"],
+    "returns": {
+     "kind": "image",
+     "src": "assets/figures/p2_check3d_robo360.png",
+     "w": 512,
+     "h": 512,
+     "source": "`check-3d` 原图，`robo360_05`",
+     "fields": [
+      {"chip": "REFERENCE", "note": "原相机视角，和视频一致。", "box": [0, 0, 50, 50]},
+      {"chip": "TOP XY", "note": "俯视：前后左右位置。", "box": [50, 0, 50, 50]},
+      {"chip": "SIDE XZ", "note": "侧视：离地高度，悬空、穿模在这里暴露。", "box": [0, 50, 50, 50]},
+      {"chip": "ORBIT 45/30", "note": "斜视：整体形状。", "box": [50, 50, 50, 50]},
+      {"chip": "OUTLIERS", "note": "有网格顶点离场景主体太远，提示可能有飞散的几何。", "box": [0, 95.6, 14.5, 4.4]},
+      {"chip": "INVALID_CAMERA", "note": "`camera.json` 缺失或格式错。这张图没有触发。"}
+     ]
+    },
+    "effect": {"kind": "real_case", "tag": "实测 · `robo360_05`", "text": "侧视图直接标出离地高度（图中 `+0.11m`），并给出 `OUTLIERS` 警告。只看原视角，看不出物体离桌面多高。"}
+   },
+   {
+    "id": "fit-plan",
+    "tab": "p3",
+    "trigger": "on_demand",
+    "budget": "≤300 tokens",
+    "when": {"signal": "准备反演参数了，还不知道每个物体能放开几个自由度、哪些事件可以当锚点。", "how": "拟合前读一次。可加 `--obj A` 只看一个物体。", "next": [{"id": "fit-4d", "why": "带着自由度上限去拟合"}]},
+    "stats": {"display": "未单独统计 · 规则：拟合前读一次"},
+    "call": {"kind": "verbatim", "text": "bin/inverse.sh fit-plan", "source": "任务提示原文：P3 `fit-plan` once"},
+    "hood": ["读 `obs/t1`（必需）与 `obs/s3d`（可选）", "估每个物体的噪声 σ、可见帧数、事件锚点", "算出自由度上限，不 build、不渲染"],
+    "returns": {
+     "kind": "schema",
+     "fields": [
+      {"chip": "A > A.1,A.2", "note": "分裂图：拟合要用叶子物体。"},
+      {"chip": "visible", "note": "可见帧数。"},
+      {"chip": "sigma", "note": "噪声 σ（px），决定残差预算。"},
+      {"chip": "min(12, max(2, visible // 5))", "note": "每个物体累计可放开的自由度上限。"},
+      {"chip": "E2@41", "note": "事件锚点（文档示例写法）。"},
+      {"chip": "fn(k=v)->(T,N,3)", "note": "`simulate()` 应返回的形状。"},
+      {"chip": "monocular scale unobserved", "note": "单目尺度看不见，提前说明。"}
+     ]
+    },
+    "effect": {"kind": "documented_rule", "tag": "ACI Reference", "text": "知道每个物体最多能放开几个参数、哪些事件可当锚点，再决定 `fit-4d --free` 放哪几个。"}
+   },
+   {
+    "id": "fit-4d",
+    "tab": "p3",
+    "trigger": "on_demand",
+    "latency": {"kind": "range", "s": [3.19, 4.08], "note": "两段真实视频窗口拟合，CPU"},
+    "budget": "≤480 tokens，秒级",
+    "when": {"signal": "运动模型写好了，还有几个标量没定；在自己写 SciPy 之前。", "how": "`--eval` 只评估，`--sweep` 扫一个参数，`--free` 最多同时优化 6 个标量。", "next": [{"id": "check-3d", "why": "写回参数、build 之后"}, {"id": "check-4d", "why": "同一次 build 的运动对账"}]},
+    "stats": {"display": "60 次调用，58 次成功，9/9 场", "scope": "P1+P2+P3 · 9 场"},
+    "call": {"kind": "verbatim", "text": "physloop fit-4d --obs obs --world world --cam mine --solution solution --fn motion:simulate --bind ball=A --free g:5:15,e:0.3:0.95", "source": "quickstart demo 的 CLI 原文"},
+    "hood": ["在沙盒里导入 Agent 的 `simulate()`，只拿回数组", "用同一个投影算子光栅化，与 `obs/` 逐帧比残差", "优化 + 一维 profile 给置信区间，按六种判决定论；从不改 `solution/`"],
+    "returns": {
+     "kind": "verbatim",
+     "source": "CLI 原文节选 · demo_quickstart.py，笔记本 CPU",
+     "lines": [
+      {"t": "fit-4d FIT_OK(2D)"},
+      {"t": "FAST cam=mine J=62.93864->0.73209 evals=118"},
+      {"t": "g=9.835 CI=[9.82813, 9.84163]"},
+      {"t": "e=0.8013 CI=[0.80108, 0.80161]"},
+      {"t": "ball=A FIT_OK(2D) sil=0.597 dt=0.408px IoU=0.86 evt=['WEAK', 'OK'] REST=0 IMPLIED_G=1.003 FRAME_OFFSET=0 VAL suffix=no_power !unobserved"}
+     ],
+     "fields": [
+      {"chip": "FIT_OK(2D)", "line": 0, "match": "FIT_OK(2D)", "note": "判决：2D 对上了。3D 仍不声称，所以带 `(2D)`。"},
+      {"chip": "FAST", "line": 1, "match": "FAST", "note": "前向一次 <0.5 s，最多 120 次评估。"},
+      {"chip": "J", "line": 1, "match": "J=62.93864->0.73209", "note": "目标函数从 62.9 降到 0.73。"},
+      {"chip": "evals", "line": 1, "match": "evals=118", "note": "一共试了 118 组参数，没有一次是 Blender 渲染。"},
+      {"chip": "CI", "line": 2, "match": "CI=[9.82813, 9.84163]", "note": "置信区间：这个数有多确定。"},
+      {"chip": "IMPLIED_G", "line": 4, "match": "IMPLIED_G=1.003", "note": "自由飞行段的竖直加速度，以 g 为单位；接近 1 说明物理合理。"},
+      {"chip": "!unobserved", "line": 4, "match": "!unobserved", "note": "单目尺度与背面仍看不见。"}
+     ]
+    },
+    "effect": {"kind": "real_case", "tag": "实测 · quickstart", "text": "把 `g=9.8348`、`e=0.8013` 写回 `motion.py` 的默认值，只需再 build 一次。换成真实场景，就不用每试一个数都等约 5 min。"}
+   },
+   {
+    "id": "check-4d",
+    "tab": "p3",
+    "trigger": "after_build",
+    "trigger_note": "launcher 自动附 `--brief`",
+    "latency": {"kind": "range", "s": [1.42, 7.99], "note": "完整输出；`--brief` 1.48–7.39 s"},
+    "budget": "`--brief` ≤144 / 完整 ≤480 tokens",
+    "when": {"signal": "每次 build 之后：launcher 已把一行 `--brief` 附在 build 摘要里；要细节再调完整版。", "how": "`--brief` 一行判决；完整版逐物体给残差、动态 IoU、`STATIC_DRIFT` 和 `GATE`。", "next": [{"id": "fit-4d", "why": "`PARAM`：继续调标量"}, {"id": "scene-3d", "why": "`REGISTER`：先修相机或时间轴"}, {"id": null, "why": "`STRUCT`：改模型结构"}, {"id": null, "why": "`STATIC_DRIFT`：锁成静态，重新 build"}, {"id": null, "why": "`FIT_OK(2D)`：保留参数"}]},
+    "stats": {"display": "72 次调用", "scope": "P1+P2+P3 · 9 场"},
+    "call": {"kind": "example", "text": "bin/inverse.sh check-4d --brief"},
+    "hood": ["读 Agent 写出的 `world/` 网格与 `dynamics/`", "投影到同一像素坐标，与 P1 运动掩膜逐物体比对", "给判决、动静检查和 `GATE` 行；读缓存，不重新测量"],
+    "returns": {
+     "kind": "verbatim",
+     "source": "CLI 原文 · piq_11",
+     "lines": [
+      {"t": "check-4d PARAM F=240/240 fps=30.0/30.0 render=OK IoU=0.111 U=4/1 REST>0=0"},
+      {"t": "STATIC_DRIFT launch_tube disp=3.6%diag active=19/239 leaf_iou=0.03"},
+      {"t": "next: lock launch_tube static (constant pose all frames, keep mesh, omit from world/dynamics/), rebuild, re-run check-4d"},
+      {"t": "TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0"}
+     ],
+     "fields": [
+      {"chip": "PARAM", "line": 0, "match": "check-4d PARAM", "note": "总判决：残差超预算但分散，结构大致对。"},
+      {"chip": "F / fps / render", "line": 0, "match": "F=240/240 fps=30.0/30.0 render=OK", "note": "帧数、帧率、渲染状态都对得上。"},
+      {"chip": "IoU", "line": 0, "match": "IoU=0.111", "note": "`dynamics/` 里的动态物体与 P1 运动掩膜的 IoU，0.111 说明差得很远。"},
+      {"chip": "STATIC_DRIFT", "line": 1, "match": "STATIC_DRIFT launch_tube", "note": "本该静止的发射管在 `dynamics/` 里漂移。"},
+      {"chip": "next:", "line": 2, "match": "next: lock launch_tube static", "note": "直接给出修法：锁成恒定位姿、留网格、移出 `dynamics/`，重新 build。"}
+     ]
+    },
+    "effect": {"kind": "real_case", "tag": "实测 · `piq_11`", "text": "`next:` 直接写明修法：把发射管锁成静态，重新 build。未修复的运行里 `dynamic_iou` 只有 0.085；接入动静约束后的正式运行为 0.9925。"}
+   }
+  ]
  }
 }

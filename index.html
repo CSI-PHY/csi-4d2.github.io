@@ -567,6 +567,29 @@ e=0.8013 CI=[0.80108, 0.80161]</code></pre></div>
     <h2>9 个 typed primitives</h2>
     <p class="lead">三个问题，每个三条命令。每条命令只读冻结的 <code>obs/</code> 缓存，文本输出 ≤480 tokens，用法错了会直接告诉 Agent 怎么改。</p>
 
+    <div class="prim-intro">
+      <h3>什么是 primitive：给 4D 用的原子动词</h3>
+      <p>代码 Agent 靠几个原子动作干活：<code>grep</code> 一行、打开一个文件、跑一遍测试。每个动作输出短、格式固定，出错时说得清是哪一行。视频和 3D 没有这样的动作，Agent 只能截图、猜数、等渲染。我们给它造了 9 个：看清时间、量准空间、反演参数，各三个。</p>
+      <p class="prim-intro__why">脚本是一次性的，工具可以返回任何东西。primitive 只收类型化参数，返回固定格式，可以像动词一样组合。</p>
+      <dl class="prim-props">
+        <div><dt>固定格式</dt><dd>同样的字段、同样的顺序，Agent 可以直接引用</dd></div>
+        <div><dt>有预算</dt><dd>每次 ≤480 tokens，超出要用 <code>--win</code>、<code>--obj</code> 分段取</dd></div>
+        <div><dt>同一把尺子</dt><dd>像素、相机、<code>world/</code> 走同一个投影算子</dd></div>
+        <div><dt>说出不确定</dt><dd><code>CI80</code>、<code>HI / MID / LOW</code>、<code>!unobserved</code>、<code>UNOBS</code></dd></div>
+        <div><dt>零渲染</dt><dd>只读冻结的 <code>obs/</code> 缓存，0 次 Blender 渲染；多数 0.4–1.3&nbsp;s 返回</dd></div>
+      </dl>
+      <div class="loop">
+        <p class="loop__h">一次 build 循环里，Agent 按这个顺序用它们。点任一条，看它怎么用。</p>
+        <ol class="loop__beats">
+          <li><p class="beat__n">① 看清时间 <b>P1</b></p><div class="beat__row"><a class="pchip" href="#prim-video-timeline">video-timeline<small>开局</small></a><i aria-hidden="true">→</i><a class="pchip" href="#prim-track-read">track-read</a><i aria-hidden="true">→</i><a class="pchip" href="#prim-frame-zoom">frame-zoom</a></div></li>
+          <li><p class="beat__n">② 量准空间 <b>P2</b></p><div class="beat__row"><a class="pchip" href="#prim-scene-3d">scene-3d<small>开局</small></a><i aria-hidden="true">→</i><a class="pchip" href="#prim-probe-3d">probe-3d</a></div></li>
+          <li><p class="beat__n">③ 反演与对账 <b>P3</b></p><div class="beat__row"><a class="pchip" href="#prim-fit-plan">fit-plan</a><i aria-hidden="true">→</i><a class="pchip" href="#prim-fit-4d">fit-4d</a><i aria-hidden="true">→</i><span class="pbuild">full build ≈ 5 min</span><i aria-hidden="true">→</i><a class="pchip" href="#prim-check-3d">check-3d</a><i aria-hidden="true">+</i><a class="pchip" href="#prim-check-4d">check-4d</a></div></li>
+        </ol>
+        <p class="loop__lab"><span>↺ 按判决回到对应的 primitive</span></p>
+        <p class="loop__note">顺序取自任务提示原文：P1 → P2 → <code>fit-plan</code> 读一次 → 先 <code>fit-4d</code>，再考虑自写 SciPy → build → <code>check-3d</code> + <code>check-4d</code>。</p>
+      </div>
+    </div>
+
     <div class="tabs" role="tablist" aria-label="4D-ACI primitives" id="aci-tabs">
       <button type="button" role="tab" id="t-p1" aria-controls="aci-p1" aria-selected="true" data-tab="p1">P1 · 看清时间</button>
       <button type="button" role="tab" id="t-p2" aria-controls="aci-p2" aria-selected="false" data-tab="p2">P2 · 量准空间</button>
@@ -613,11 +636,14 @@ depth/ΔZ → scene-3d; !unobserved: textureless interiors
       <div class="scroll"><table class="prims">
         <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>video-timeline</code></th><td>先看全局：谁在动、何时撞、多快</td><td>约 16 行 / 200 tokens，开局预填</td><td><code>OBJ</code> <code>spd</code> <code>SEG</code> <code>E1..En</code></td></tr>
-          <tr><th scope="row"><code>track-read</code></th><td>再查数字：逐帧坐标、速度、间距</td><td>每次 ≤16 行</td><td><code>cx cy vx vy</code> <code>--pair</code> <code>--pt</code></td></tr>
-          <tr><th scope="row"><code>frame-zoom</code></th><td>最后看图：只放大事件附近</td><td>≤6 格/次，12 次/场</td><td><code>raw / mask / flow / diff / trail</code></td></tr>
+          <tr data-prim="video-timeline"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p1"><code>video-timeline</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>先看全局：谁在动、何时撞、多快</td><td>约 16 行 / 200 tokens，开局预填</td><td><code>OBJ</code> <code>spd</code> <code>SEG</code> <code>E1..En</code></td></tr>
+          <tr data-prim="track-read"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p1"><code>track-read</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>再查数字：逐帧坐标、速度、间距</td><td>每次 ≤16 行</td><td><code>cx cy vx vy</code> <code>--pair</code> <code>--pt</code></td></tr>
+          <tr data-prim="frame-zoom"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p1"><code>frame-zoom</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>最后看图：只放大事件附近</td><td>≤6 格/次，12 次/场</td><td><code>raw / mask / flow / diff / trail</code></td></tr>
         </tbody>
       </table></div>
+      <p class="prims__hint">点任一行，看调用它一次会发生什么。</p>
+      <div class="insp" id="insp-p1"></div>
+      <p class="prims__hint">Agent 在工作区里通过 <code>bin/temporal.sh</code>、<code>bin/spatial.sh</code>、<code>bin/inverse.sh</code> 调用；<code>--obs</code>、<code>--video</code>、<code>--world</code>、<code>--solution</code> 等路径由 wrapper 注入，Agent 只传类型化参数。</p>
       <div class="evid">
         <figure class="fig">
           <button class="zoom zoom--crop" type="button" data-zoom aria-label="放大 P1 分析图">
@@ -681,11 +707,14 @@ TRUST pose MID | scale=moge3_metric_est
       <div class="scroll"><table class="prims">
         <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>scene-3d</code></th><td>定相机、地面和物体位置</td><td>约 13 行，开局预填</td><td><code>fov_x CI80</code> <code>POSE</code> <code>PLANES</code> <code>lens_mm</code></td></tr>
-          <tr><th scope="row"><code>probe-3d</code></th><td>点哪测哪：2D→3D 或 3D→2D</td><td>秒级，读缓存</td><td><code>--pt</code> <code>--ray</code> <code>--xyz</code> <code>--obj</code></td></tr>
-          <tr><th scope="row"><code>check-3d</code></th><td>四视图验收：原视角、俯视、侧视、斜视</td><td>12 张/场</td><td><code>s_raw</code> <code>OUTLIERS</code> 离地高度</td></tr>
+          <tr data-prim="scene-3d"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p2"><code>scene-3d</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>定相机、地面和物体位置</td><td>约 13 行，开局预填</td><td><code>fov_x CI80</code> <code>POSE</code> <code>PLANES</code> <code>lens_mm</code></td></tr>
+          <tr data-prim="probe-3d"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p2"><code>probe-3d</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>点哪测哪：2D→3D 或 3D→2D</td><td>秒级，读缓存</td><td><code>--pt</code> <code>--ray</code> <code>--xyz</code> <code>--obj</code></td></tr>
+          <tr data-prim="check-3d"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p2"><code>check-3d</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>四视图验收：原视角、俯视、侧视、斜视</td><td>12 张/场</td><td><code>s_raw</code> <code>OUTLIERS</code> 离地高度</td></tr>
         </tbody>
       </table></div>
+      <p class="prims__hint">点任一行，看调用它一次会发生什么。</p>
+      <div class="insp" id="insp-p2"></div>
+      <p class="prims__hint">Agent 在工作区里通过 <code>bin/temporal.sh</code>、<code>bin/spatial.sh</code>、<code>bin/inverse.sh</code> 调用；<code>--obs</code>、<code>--video</code>、<code>--world</code>、<code>--solution</code> 等路径由 wrapper 注入，Agent 只传类型化参数。</p>
       <div class="evid evid--p2">
         <figure class="fig">
           <button class="zoom" type="button" data-zoom aria-label="放大 check-3d 原图">
@@ -753,11 +782,14 @@ $ physloop fit-4d --obs obs --world world --cam mine --solution solution --fn mo
       <div class="scroll"><table class="prims">
         <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><code>fit-plan</code></th><td>先看能拟合什么</td><td>≤300 tokens</td><td><code>leaves</code> <code>sigma</code> <code>events</code> <code>DoF</code></td></tr>
-          <tr><th scope="row"><code>fit-4d</code></th><td>零渲染拟合 ≤6 个标量，给出置信区间</td><td>≤480 tokens，秒级</td><td><code>verdict</code> <code>J₀→J</code> <code>θ*</code> <code>CI</code></td></tr>
-          <tr><th scope="row"><code>check-4d</code></th><td>build 后对账：世界、观测、拟合值是否一致</td><td><code>--brief</code> ≤144 / 完整 ≤480 tokens</td><td><code>STATIC_DRIFT</code> <code>REST&gt;0</code> <code>FRAME_OFFSET</code> <code>GATE</code></td></tr>
+          <tr data-prim="fit-plan"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p3"><code>fit-plan</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>先看能拟合什么</td><td>≤300 tokens</td><td><code>leaves</code> <code>sigma</code> <code>events</code> <code>DoF</code></td></tr>
+          <tr data-prim="fit-4d"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p3"><code>fit-4d</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>零渲染拟合 ≤6 个标量，给出置信区间</td><td>≤480 tokens，秒级</td><td><code>verdict</code> <code>J₀→J</code> <code>θ*</code> <code>CI</code></td></tr>
+          <tr data-prim="check-4d"><th scope="row"><button type="button" class="prim__btn" aria-pressed="false" aria-controls="insp-p3"><code>check-4d</code><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></th><td>build 后对账：世界、观测、拟合值是否一致</td><td><code>--brief</code> ≤144 / 完整 ≤480 tokens</td><td><code>STATIC_DRIFT</code> <code>REST&gt;0</code> <code>FRAME_OFFSET</code> <code>GATE</code></td></tr>
         </tbody>
       </table></div>
+      <p class="prims__hint">点任一行，看调用它一次会发生什么。</p>
+      <div class="insp" id="insp-p3"></div>
+      <p class="prims__hint">Agent 在工作区里通过 <code>bin/temporal.sh</code>、<code>bin/spatial.sh</code>、<code>bin/inverse.sh</code> 调用；<code>--obs</code>、<code>--video</code>、<code>--world</code>、<code>--solution</code> 等路径由 wrapper 注入，Agent 只传类型化参数。</p>
 
       <div class="verdict" id="verdict">
         <h3>一个 loss 说不清的事，用六种判决说清</h3>

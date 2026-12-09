@@ -83,6 +83,16 @@
 
   /* ---------- terminals ---------- */
   const HL = /(FIT_OK\(2D\)|render=OK|\bIMPACT\b|\bAPEX\b|\bSETTLE\b)|(\bPARAM\b|\bSTRUCT\b|\bAMBIG\b|STATIC_DRIFT|THIN_UNRESOLVED|\bWEAK\b)|(!unobserved|\bHI\b|\bMID\b|\bLOW\b|CI80)/g;
+  // Tokens with a hyphen (flags, command names) must not break at the hyphen when a line wraps.
+  const words = s => s.split(/(\S*-\S+)/).map((t, i) => i % 2 ? el('span', { class: 'nb' }, t) : t);
+  function paintText(span, line) {
+    let at = 0;
+    for (const m of line.matchAll(HL)) {
+      span.append(...words(line.slice(at, m.index)), el('span', { class: m[1] ? 't-ok' : m[2] ? 't-warn' : 't-blue' }, m[0]));
+      at = m.index + m[0].length;
+    }
+    span.append(...words(line.slice(at)));
+  }
   function paintTerminals() {
     $$('.term pre code').forEach(c => {
       const lines = c.textContent.split('\n');
@@ -91,14 +101,7 @@
         const span = el('span');
         if (/^\$ /.test(line)) { span.className = 't-cmd'; span.textContent = line; }
         else if (/\bnext: /.test(line)) { span.className = 't-next'; span.textContent = line; }
-        else {
-          let at = 0;
-          for (const m of line.matchAll(HL)) {
-            span.append(line.slice(at, m.index), el('span', { class: m[1] ? 't-ok' : m[2] ? 't-warn' : 't-blue' }, m[0]));
-            at = m.index + m[0].length;
-          }
-          span.append(line.slice(at));
-        }
+        else paintText(span, line);
         c.append(span, i < lines.length - 1 ? '\n' : '');
       });
       // Fade the right edge while there is more to scroll.
@@ -1024,6 +1027,129 @@
 
   /* ---------- boot ---------- */
   let booted = false;
+  /* ---------- primitive inspector ---------- */
+  // Backticks in the JSON copy mark inline code.
+  const md = s => s.split('`').map((t, i) => i % 2 ? code(t) : t).filter(Boolean);
+
+  // What a call returns: real CLI text, a real image, or the documented format. Never a made-up sample.
+  // Each returns [nodes, show(field)]; `show` points at the field inside the output.
+  function primVerbatim(r) {
+    const lines = r.lines.map(l => el('span', { class: 't-line' }));
+    const paint = (i, f) => {
+      const n = lines[i], t = r.lines[i].t, at = f ? t.indexOf(f.match) : -1;
+      n.replaceChildren(); n.classList.toggle('is-hl', !!f); n.classList.toggle('t-next', /^next: /.test(t));
+      if (at < 0) return paintText(n, t);
+      paintText(n, t.slice(0, at)); n.append(el('mark', { class: 't-mark' }, ...words(f.match))); paintText(n, t.slice(at + f.match.length));
+    };
+    const body = el('code');
+    lines.forEach((n, i) => { const g = r.lines[i].gap_before; if (g) body.append(el('span', { class: 't-gap' }, `省略 ${g} 行`)); body.append(n); });
+    return [[el('div', { class: 'term term--insp' }, el('div', { class: 'term__bar' }, el('span', {}, r.source)), el('pre', {}, body))],
+      f => lines.forEach((_, i) => paint(i, f.line === i ? f : null))];
+  }
+  function primImage(r) {
+    const box = el('i', { class: 'insp__box' });
+    const img = el('img', { src: './' + r.src, width: r.w, height: r.h, loading: 'lazy', decoding: 'async', alt: 'check-3d 四视图：左上原视角，右上俯视，左下侧视并标出离地高度与 OUTLIERS 警告，右下斜视。' });
+    return [[el('figure', { class: 'fig insp__fig' },
+      el('button', { type: 'button', class: 'zoom', 'data-zoom': '', 'aria-label': '放大 check-3d 四视图' }, img, box),
+      el('figcaption', {}, ...md(r.source), '。点击放大。'))],
+      f => { box.hidden = !f.box; if (f.box) ['left', 'top', 'width', 'height'].forEach((k, i) => { box.style[k] = f.box[i] + '%'; }); }];
+  }
+  function primSchema(r) {
+    const head = el('p', { class: 'schema__h' }, '输出格式（字段来自 ACI Reference，不是某次运行的原文）');
+    if (r.modes) {
+      const seg = el('div', { class: 'seg seg--s', role: 'radiogroup', 'aria-label': '查询模式' },
+        ...r.modes.map((m, i) => el('button', { type: 'button', role: 'radio', 'aria-checked': !i, 'data-v': i }, m.label)));
+      const table = el('table'); let mode = 0, col = null;
+      const draw = () => {
+        const cols = r.modes[mode].cols;
+        table.replaceChildren(el('thead', {}, el('tr', {}, ...cols.map(c => el('th', { scope: 'col', class: c === col && 'is-hl' }, c)))),
+          el('tbody', { 'aria-hidden': 'true' }, ...[0, 1].map(() => el('tr', {}, ...cols.map(() => el('td'))))));
+      };
+      const pick = radios(seg, v => { mode = +v; draw(); }); draw();
+      return [[el('div', { class: 'schema' }, head, el('div', { class: 'schema__seg' }, seg), el('div', { class: 'scroll schema__t' }, table))], f => {
+        col = f.col;
+        if (col && !r.modes[mode].cols.includes(col)) pick.set(String(r.modes.findIndex(m => m.cols.includes(col))));
+        else draw();
+      }];
+    }
+    if (r.tiles) {
+      const tiles = Array.from({ length: r.tiles }, () => el('i'));
+      return [[el('div', { class: 'schema' }, head, el('div', { class: 'tiles', 'aria-hidden': 'true' }, ...tiles),
+        el('p', { class: 'schema__n' }, `示意：一次最多 ${r.tiles} 格，围绕同一个事件或同一帧`))],
+        f => tiles.forEach(t => { t.textContent = /^[a-z]+$/.test(f.chip) ? f.chip : ''; })];
+    }
+    return [[el('div', { class: 'schema' }, head, el('dl', { class: 'schema__dl' },
+      ...r.fields.map(f => el('div', {}, el('dt', {}, code(f.chip)), el('dd', {}, ...md(f.note))))))], null];
+  }
+
+  function buildPrim(it, cfg) {
+    const r = it.returns, L = it.latency, sec = (k, title, ...kids) => el('section', { 'data-sec': k }, el('h4', {}, ...title), ...kids);
+    const [lo, hi] = L ? [].concat(L.s, L.s) : [], secs = L && (L.kind === 'mean' ? lo.toFixed(2) : `${lo.toFixed(2)}–${L.s[1].toFixed(2)}`) + ' s';
+    const meta = (k, ...v) => el('span', { class: 'meta' }, k && el('span', {}, k), ...v);
+    const bar = (k, v, pct, cls) => el('div', {}, el('span', {}, k), el('i', {}, el('b', { class: cls, style: `width:${pct}` })), el('span', {}, v));
+
+    const [out, show] = ({ verbatim: primVerbatim, image: primImage, schema: primSchema })[r.kind](r);
+    if (show) {
+      // All notes share one cell, so the tallest sets the height and switching never moves the page.
+      const notes = r.fields.map((f, i) => el('p', { id: `n-${it.id}-${i}` }, ...md(f.note)));
+      const row = el('div', { class: 'fld', role: 'radiogroup', 'aria-label': '字段' },
+        ...r.fields.map((f, i) => el('button', { type: 'button', role: 'radio', 'aria-checked': !i, 'data-v': i, 'aria-describedby': `n-${it.id}-${i}` }, f.chip)));
+      radios(row, v => { notes.forEach((n, i) => n.classList.toggle('is-on', i === +v)); show(r.fields[v]); }).set('0');
+      out.push(row, el('div', { class: 'fld__notes' }, ...notes));
+    }
+
+    return el('article', { class: 'insp__card' },
+      el('header', { class: 'insp__head' }, el('h3', {}, it.id),
+        el('span', { class: 'trig' }, ...md(cfg.trigger_labels[it.trigger] + (it.trigger_note ? `（${it.trigger_note}）` : ''))),
+        L && meta(L.kind === 'mean' ? '平均' : '范围', secs), meta('预算', ...md(it.budget)), meta('Blender 渲染', '0 次')),
+      el('div', { class: 'insp__l' },
+        sec('when', ['① 什么时候调它'],
+          el('ol', { class: 'rule' },
+            el('li', {}, el('b', {}, '看到'), el('span', {}, ...md(it.when.signal))),
+            el('li', {}, el('b', {}, '调它'), el('span', {}, ...md(it.when.how))),
+            el('li', {}, el('b', {}, '然后'), el('div', {}, ...it.when.next.map(n => el('p', { class: 'nx' }, n.id && el('a', { class: 'pchip', href: '#prim-' + n.id }, n.id), el('span', {}, ...md(n.why))))))),
+          el('p', { class: 'stat' }, el('small', {}, it.stats.scope || '9 场实测'), it.stats.display.split('`').length > 1 ? el('span', {}, ...md(it.stats.display)) : it.stats.display)),
+        sec('call', ['② 怎么叫它，背后 3 步', el('small', {}, ...(it.call.kind === 'verbatim' ? ['原文 · ', ...md(it.call.source)] : ['语法示例']))],
+          el('div', { class: 'term term--insp' }, el('pre', {}, el('code', {}, el('span', { class: 't-line t-cmd' }, ...words('$ ' + it.call.text))))),
+          el('ol', { class: 'flow' }, ...it.hood.map(h => el('li', {}, el('span', {}, ...md(h))))),
+          L ? el('div', { class: 'vs' }, bar('本次调用', secs, `max(2px,${(hi / cfg.build_ref_s * 100).toFixed(2)}%)`, 'is-ours'), bar('full build', Math.round(cfg.build_ref_s) + ' s', '100%'))
+            : el('p', { class: 'insp__n' }, '零 build 摘要，未单独计时。'),
+          L && el('p', { class: 'insp__n' }, ...md([L.note, cfg.build_ref_label].filter(Boolean).join('；') + '。')))),
+      el('div', { class: 'insp__r' },
+        sec('ret', ['③ 调用一次返回什么'], ...out),
+        sec('eff', ['④ Agent 拿到之后做了什么'], el('p', { class: 'eff' }, ...md(it.effect.text), el('small', {}, ...md(it.effect.tag))))));
+  }
+
+  function initPrims(cfg) {
+    const cards = {}, live = el('p', { class: 'vh', 'aria-live': 'polite' });
+    $('#aci .wrap').append(live);
+    cfg.items.forEach(it => { cards[it.id] = $('#insp-' + it.tab).appendChild(buildPrim(it, cfg)); });
+    const pick = id => {
+      const card = cards[id]; if (!card) return;
+      $$('.insp__card', card.parentNode).forEach(c => c.classList.toggle('is-on', c === card));
+      $$('tr[data-prim]', card.closest('.panel')).forEach(tr => {
+        const on = tr.dataset.prim === id, b = $('.prim__btn', tr);
+        tr.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1;
+      });
+    };
+    $$('.prims').forEach(table => {
+      const rows = $$('tr[data-prim]', table);
+      const go = tr => { pick(tr.dataset.prim); setHash('#prim-' + tr.dataset.prim); live.textContent = `${tr.dataset.prim}，${$('.insp__card.is-on .trig', tr.closest('.panel')).textContent}`; };
+      table.addEventListener('click', e => {
+        const tr = e.target.closest('tr[data-prim]');
+        if (tr && !e.target.closest('a') && !getSelection().toString()) go(tr);
+      });
+      table.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], i = rows.indexOf(e.target.closest('tr'));
+        if (!d || i < 0) return;
+        const tr = rows[(i + d + rows.length) % rows.length];
+        e.preventDefault(); go(tr); $('.prim__btn', tr).focus();
+      });
+      pick(rows[0].dataset.prim);
+    });
+    return pick;
+  }
+
   function bootPage() {
     if (booted) return;
     booted = true;
@@ -1043,12 +1169,17 @@
     $('#aci-tabs').addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) setHash('#aci-' + document.activeElement.dataset.tab); });
     const hero = safe(() => new Stage($('#stage-hero'), { pills: true }));
     const gal = safe(() => new Stage($('#stage-gal')));
-    let pickScene = () => {};
+    let pickScene = () => {}, pickCard = () => {};
 
     const jump = (id, smooth) => { const n = document.getElementById(id); if (n) n.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' }); };
     function route(hash, smooth) {
       let m;
-      if ((m = /^#aci-(p\d+)$/.exec(hash)) && pickAci(m[1])) { jump('aci', smooth); return true; }
+      if ((m = /^#aci-(p\d+)$/.exec(hash)) && pickAci(m[1])) { jump('aci-tabs', smooth); return true; }
+      if ((m = /^#prim-([a-z0-9-]+)$/.exec(hash))) {
+        const tr = $(`tr[data-prim="${m[1]}"]`); if (!tr) return false;
+        const tab = tr.closest('.panel').id.slice(4);
+        pickAci(tab); pickCard(m[1]); jump($('#insp-' + tab).hidden ? 'aci' : 'insp-' + tab, smooth); return true;
+      }
       if ((m = /^#gap-(p[1-5])$/.exec(hash)) && pickGap(m[1])) { jump('gap-tabs', smooth); return true; }
       if ((m = /^#gallery-(\w+)$/.exec(hash))) { pickScene(m[1]); jump('gallery', smooth); return true; }
       return false;
@@ -1072,10 +1203,19 @@
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;
         safe(initSim, extra); safe(initDepth, extra); safe(initP3Metrics, extra); safe(initResults, data, extra); safe(miniTables, data, extra); safe(() => studio.ready(data, extra));
-        if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => { if (!route(location.hash)) jump(location.hash.slice(1)); }));
+        pickCard = safe(initPrims, extra.primitives_inspector) || pickCard;
+        if (location.hash) {
+          const land = () => { if (!route(location.hash)) jump(location.hash.slice(1)); };
+          requestAnimationFrame(() => requestAnimationFrame(land));
+          // Web fonts reflow the page after landing; re-aim once they arrive, unless the reader has moved on.
+          const hands = new AbortController(), off = () => hands.abort();
+          ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, off, { once: true, passive: true, signal: hands.signal }));
+          document.fonts.addEventListener('loadingdone', land, { signal: hands.signal });
+          setTimeout(off, 3000);
+        }
       })
       .catch(() => {
-        $$('.ps__grid').forEach(n => { n.hidden = true; });
+        $$('.ps__grid,.insp,.prims__hint').forEach(n => { n.hidden = true; });
         if (location.hash) route(location.hash);
         ['#stage-hero', '#stage-gal', '#chart-main', '#chart-depth', '#sim-plot'].forEach(s => $(s).replaceChildren(
           el('p', { class: 'err' }, '数据加载失败，请通过 HTTP 打开本页（例如 ', el('code', {}, 'python3 -m http.server'), '）。')));
