@@ -453,8 +453,21 @@ STATIC_DRIFT launch_tube disp=3.6%diag active=19/239 leaf_iou=0.03
 next: lock launch_tube static (constant pose all frames, keep mesh, omit from world/dynamics/), rebuild, re-run check-4d
 TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
           </div>
-          <p class="note">一个几乎不动的底座被写成了动态物体，<code>dynamic_iou</code> 只剩 0.085。P1+P2+P3 正式运行里，这一项是 0.9925。</p>
+          <p class="note">在未修复 <code>STATIC_DRIFT</code> 的运行里，一个几乎不动的底座被写成了动态物体，<code>dynamic_iou</code> 只剩 0.085（Baseline 亦仅 0.083）；接入动静约束后，P1+P2 与 P1+P2+P3 均稳定在 0.99 以上（0.9913 / 0.9925）。</p>
         </div>
+      </div>
+      <div class="card chartcard chartcard--p3" id="p3-metrics">
+        <div class="chartcard__h">
+          <h3 data-p3v="emd_step">接上 P3，4 个仿真场景的 3D 逐帧运动（emd_step）全部再提一档</h3>
+          <h3 data-p3v="dynamic_iou" hidden>动态掩膜（dynamic_iou）的 <span style="white-space:nowrap">8 场均值</span>比 P1+P2 高 3.9 pp，4 升 4 降</h3>
+          <div class="seg seg--s" role="radiogroup" aria-label="P3 指标" id="p3-metric">
+            <button type="button" role="radio" aria-checked="true" data-v="emd_step">emd_step</button><button type="button" role="radio" aria-checked="false" data-v="dynamic_iou">dynamic_iou</button>
+          </div>
+        </div>
+        <div class="legend" data-legend></div>
+        <div class="chart" id="chart-p3"></div>
+        <p data-p3v="emd_step">4 场均值：Baseline 0.551 → P1+P2 0.751 → P1+P2+P3 0.799（在 P1+P2 上再提 +4.8 pp，误差再降 19.2%，4/4 场景全部高于另外两组）。</p>
+        <p data-p3v="dynamic_iou" hidden>8 场均值：Baseline 0.589 → P1+P2 0.687 → P1+P2+P3 0.726。含流体场景 <code>physics_iq_06</code>，不含缺少 Baseline 细项的 <code>aloha_01</code>。提升主要来自 <code>robo360_05</code>：P1+P2 掉到 0.347，接上 P3 后回到 0.692，与 Baseline 的 0.689 持平。<code>CK_04</code>、<code>t_rex_02</code> 也有提升，<code>piq_11</code> 基本持平；<code>B_24</code>、<code>Z_12</code>、<code>B_06</code>、<code>physics_iq_06</code> 低于 P1+P2。</p>
       </div>
     </div>
 

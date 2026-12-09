@@ -521,7 +521,9 @@
       const bar = sv('line', { x1: 0, x2: 1, y1: 0, y2: 0, stroke: 'var(--line-strong)', 'stroke-width': 2, class: 'mk', 'vector-effect': 'non-scaling-stroke' });
       const place = v => { const a = X(v[0]), b = X(v[2]); bar.style.transform = `translate(${a}px,${cy}px) scaleX(${b - a || .001})`; };
       place(r.v); g.append(bar);
-      const ms = [0, 1, 2].map(i => { const k = mark(i, X(r.v[i]), cy, r.mean); g.append(k); return k; });
+      // Near-ties between the two filled arms split vertically, or the later mark would cover the earlier one.
+      const tie = o.split && Math.abs(X(r.v[1]) - X(r.v[2])) < 8 ? 4.5 : 0;
+      const ms = [0, 1, 2].map(i => { const k = mark(i, X(r.v[i]), cy + [0, -tie, tie][i], r.mean); g.append(k); return k; });
       const val = r.right != null ? text(W, small ? ly : cy + 4.5, r.right, { class: 'val', 'text-anchor': 'end' }) : null;
       if (val) g.append(val);
       hover(g, r);
@@ -529,7 +531,7 @@
       r.node = g; r.val = val; r.label = id;
       r.move = v => { place(v); ms.forEach((k, i) => { k.style.transform = `translate(${X(v[i])}px,${cy}px)`; }); };
     });
-    if (o.rightHead && !small) layers.rows.append(text(W, 22, o.rightHead, { class: 'tx-sans', 'text-anchor': 'end', style: 'font-size:13px' }));
+    if (o.rightHead && (!small || o.split)) layers.rows.append(text(W, 22, o.rightHead, { class: 'tx-sans', 'text-anchor': 'end', style: 'font-size:13px' }));
     const H = bottom + 50;
     host.replaceChildren(sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, layers.grid, layers.rows));
     return items;
@@ -546,6 +548,28 @@
       rows: [...Object.entries(D.rows).map(([id, v]) => ({ id, sub: extra.scene_titles[id], name: `${id} ${extra.scene_titles[id]}`, v })),
         { id: '4 场均值', name: '4 场均值', v: D.mean, mean: true }]
     }));
+  }
+
+  function initP3Metrics(extra) {
+    const host = $('#chart-p3'), titles = extra.scene_titles; let key = 'emd_step';
+    const VIEWS = {
+      emd_step: { min: .2, max: .9, ticks: [.2, .3, .4, .5, .6, .7, .8, .9], axis: 'emd_step（越高越好，3D 逐帧点云运动匹配）', mean: '4 场均值' },
+      dynamic_iou: { min: 0, max: 1, ticks: [0, .2, .4, .6, .8, 1], axis: 'dynamic_iou（越高越好，动态区域掩膜重合度）', mean: '8 场均值' }
+    };
+    const row = (id, v, name, more) => ({
+      id, name, v, right: signed(v[2] - v[1]), ...more,
+      tip: [...ARMS.map((a, i) => [a, f4(v[i])]), ['Δ vs Baseline', signed(v[2] - v[0])], ['Δ vs P1+P2', signed(v[2] - v[1])]]
+    });
+    const draw = () => {
+      const { mean, ...view } = VIEWS[key], { mean: m, ...groups } = extra.p3_metrics[key];
+      dotPlot(host, {
+        ...view, left: 210, right: 84, rowH: 42, split: true, rightHead: 'Δ vs P1+P2',
+        rows: [...Object.entries(groups).flatMap(([group, g]) => [{ group }, ...Object.entries(g).map(([id, v]) => row(id, v, `${id} ${titles[id]}`, { sub: titles[id] }))]),
+          row(mean, m, mean, { mean: true })]
+      });
+    };
+    onResize(host, draw);
+    radios($('#p3-metric'), v => { key = v; $$('[data-p3v]').forEach(n => { n.hidden = n.dataset.p3v !== v; }); tip.hidden = true; draw(); });
   }
 
   function initResults(data, extra) {
@@ -699,7 +723,7 @@
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;
-        safe(initSim, extra); safe(initDepth, extra); safe(initResults, data, extra); safe(miniTables, data, extra);
+        safe(initSim, extra); safe(initDepth, extra); safe(initP3Metrics, extra); safe(initResults, data, extra); safe(miniTables, data, extra);
         if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => { if (!route(location.hash)) jump(location.hash.slice(1)); }));
       })
       .catch(() => {

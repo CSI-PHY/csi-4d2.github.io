@@ -357,6 +357,7 @@ svg .tx-sans{font-family:var(--sans)}
 .chartcard h3{font-size:18px}
 .chartcard p{font-size:14px; line-height:1.65; color:var(--ink-2); margin-top:8px}
 .chartcard--main{margin:40px 0 56px}
+.chartcard--p3{margin-top:32px}
 .chartcard__h{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 24px; margin-bottom:8px}
 .legend{display:flex; flex-wrap:wrap; gap:4px 20px; font-size:14px; color:var(--ink-2)}
 .legend span{display:inline-flex; align-items:center; gap:8px; white-space:nowrap}
