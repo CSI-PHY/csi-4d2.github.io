@@ -293,13 +293,33 @@ svg .tx-sans{font-family:var(--sans)}
 
 /* gallery */
 #gal-filter{margin-top:32px}
-.shots{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin:20px 0 36px}
-.shot{display:block; min-width:0; border-radius:var(--r-s)}
+/* card rail: the 6px inset keeps the active ring unclipped, the negative margin keeps cards on the page grid */
+.shots__wrap{position:relative; margin:14px -6px 0}
+.shots{position:relative; display:flex; gap:16px; padding:6px 6px 10px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:6px; scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots.is-drag{scroll-snap-type:none}
+.shots__wrap::before,.shots__wrap::after{content:""; position:absolute; top:0; bottom:0; width:56px; z-index:1; pointer-events:none; opacity:0; transition:opacity var(--dur) var(--ease)}
+.shots__wrap::before{left:0; background:linear-gradient(90deg,var(--paper),rgba(250,249,246,0))}
+.shots__wrap::after{right:0; background:linear-gradient(270deg,var(--paper),rgba(250,249,246,0))}
+.shots__wrap.can-left::before,.shots__wrap.can-right::after{opacity:1}
+.shots__bar{display:flex; align-items:center; gap:8px; margin-top:8px}
+.shots__bar .ctl__b:disabled{color:var(--line-strong); border-color:var(--line); cursor:default}
+.shots__slider{-webkit-appearance:none; appearance:none; flex:1; min-width:0; height:36px; margin:0 12px; background:none; cursor:grab}
+.shots__slider:active{cursor:grabbing}
+.shots__slider::-webkit-slider-runnable-track{height:4px; border-radius:2px; background:var(--line-strong)}
+.shots__slider::-moz-range-track{height:4px; border-radius:2px; background:var(--line-strong)}
+.shots__slider::-webkit-slider-thumb{-webkit-appearance:none; width:48px; height:12px; margin-top:-4px; border:0; border-radius:6px; background:var(--accent)}
+.shots__slider::-moz-range-thumb{width:48px; height:12px; border:0; border-radius:6px; background:var(--accent)}
+.shots__count{font:400 13px/1 var(--mono); font-variant-numeric:tabular-nums; color:var(--ink-2); white-space:nowrap}
+#stage-gal{margin-top:32px}
+.shot{display:block; flex:0 0 188px; min-width:0; border-radius:var(--r-s); scroll-snap-align:start}
 .shot__img{display:block; aspect-ratio:16/9; background-color:var(--sunken); background-repeat:no-repeat; border-radius:var(--r-s); outline:1px solid var(--line); outline-offset:-1px; transition:opacity var(--dur)}
 .shot[aria-checked=true] .shot__img{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
 .shot__l{display:flex; justify-content:space-between; gap:8px; margin-top:12px; font:500 13px/1.4 var(--mono)}
 .shot__l b{font-weight:400; color:var(--ink-2)}
-.shot__n{display:block; font-size:14px; line-height:1.5; color:var(--ink-2)}
+.shot__l b.neg{color:var(--accent-ink)}
+.shot__n{display:flex; align-items:center; gap:8px; font-size:14px; line-height:1.5; color:var(--ink-2)}
+.shot__tag{font-size:12px; line-height:1.4; padding:0 6px; border:1px solid var(--line-strong); border-radius:var(--r-s); color:var(--ink-3)}
 .shot:hover .shot__img{opacity:.88}
 .galinfo{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; margin-top:28px; padding-top:28px; border-top:1px solid var(--line); align-items:start}
 .galinfo h3 code{background:none; padding:0; font-size:.86em; margin-right:.5em}
@@ -316,6 +336,8 @@ svg .tx-sans{font-family:var(--sans)}
 .nums .is-ours{color:var(--ink); font-weight:500}
 .nums thead .is-ours{color:var(--ink)}
 .nums tbody th code{background:none; padding:0}
+.nums tbody th a{color:inherit; text-decoration-color:var(--line-strong)}
+.nums tbody th a:hover{color:var(--accent-ink); text-decoration-color:currentColor}
 .nums tbody th small{font-size:13px; color:var(--ink-3); margin-left:10px}
 .nums tfoot th{color:var(--ink)}
 .nums tfoot tr:first-child>*{border-top:1px solid var(--ink-3)}
@@ -393,6 +415,7 @@ html:has(.lb[open]){overflow:hidden}
 @media (max-width:1239px){.hero__sub{font-size:28px}}
 @media (max-width:1199px){:root{--sec:88px}}
 @media (max-width:1099px){
+  .shot{flex-basis:176px}
   .hero__head{grid-template-columns:minmax(0,1fr); gap:20px}
   #hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   #hero-kpis>div:nth-child(odd){border-left:0; padding-left:0}
@@ -429,7 +452,6 @@ html:has(.lb[open]){overflow:hidden}
   .gaps .g-id{grid-area:1/1} .gaps tbody th{grid-area:1/2} .gaps .g-s{grid-area:1/3}
   .gaps .g-a,.gaps .g-b{grid-column:2/-1; margin-top:12px}
   .gaps [data-h]::before,.cmp [data-h]::before{content:attr(data-h); display:block; font-size:13px; color:var(--ink-3)}
-  .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stage__labels .pct{display:none}
   .duo__l{display:contents}
   .duo__l .why{order:3}
@@ -473,7 +495,10 @@ html:has(.lb[open]){overflow:hidden}
   .verdict__list button{padding:12px 14px; font-size:13px; gap:9px; background:var(--paper)}
   .verdict__list button+button{border-top:0}
   .verdict__cards dl{padding:20px}
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px}
+  .shots{gap:14px}
+  .shot{flex-basis:168px}
+  .shots__slider{margin-inline:6px}
+  .shots__wrap::before,.shots__wrap::after{width:32px}
   .plan{padding:20px}
   .chartcard{padding:20px 16px}
   .seg__x{display:none}

@@ -3,7 +3,8 @@
   "Synthetic": ["CK_04", "B_24", "B_06", "Z_12"],
   "Real": ["piq_11", "robo360_05", "aloha_01", "t_rex_02", "physics_iq_06"]
  },
- "hero_scenes": ["CK_04", "B_24", "piq_11", "aloha_01", "B_06", "t_rex_02"],
+ "hero_scenes": ["CK_04", "B_24", "piq_11", "aloha_01", "B_06", "t_rex_02", "Z_12", "robo360_05"],
+ "gallery_scenes": ["CK_04", "B_24", "piq_11", "aloha_01", "B_06", "t_rex_02", "Z_12", "robo360_05", "physics_iq_06"],
  "scene_titles": {
   "CK_04": "饼干弹跳断裂",
   "B_24": "台球碰撞",
@@ -141,6 +142,9 @@
   "piq_11": "A ball rolls up to a ramp and comes back. 2D motion is far above Baseline and level with P1+P2; appearance is what costs the lead.",
   "aloha_01": "Two arms try to tie a shoelace bow. Appearance improves most, but lace and gripper details still differ from the reference.",
   "B_06": "A ribbon folds onto a plate. 3D motion improves while 3D geometry and 2D motion drop, so the total barely moves.",
-  "t_rex_02": "Dexterous hands fold a checked cloth. 2D motion and depth geometry improve; appearance slips slightly."
+  "t_rex_02": "Dexterous hands fold a checked cloth. 2D motion and depth geometry improve; appearance slips slightly.",
+  "Z_12": "A watermelon bursts and its pieces scatter and fall. 3D motion is the best of the three arms; the total beats Baseline but trails P1+P2.",
+  "robo360_05": "A robot arm picks up and moves cucumber pieces on a white plate. 2D motion is the best of the three arms, but depth geometry drops, so the total only ties Baseline and trails P1+P2.",
+  "physics_iq_06": "Water is poured using a red container and flows above a tray. The only fluid scene and the only one below Baseline; depth geometry and appearance both fall."
  }
 }

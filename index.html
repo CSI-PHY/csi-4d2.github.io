@@ -46,6 +46,8 @@
   <symbol id="i-ok" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15M15.5 5.5 19 9M20 15H5M8.5 18.5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 4h7v7M11.5 4.5 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -483,11 +485,19 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
     <h2>重建对比</h2>
     <p class="lead">同一个模型、同样 6 小时上限，从左到右：参考视频、没有 ACI 的 Baseline、接上 P1+P2+P3 的结果。</p>
     <div class="seg" role="radiogroup" aria-label="场景筛选" id="gal-filter">
-      <button type="button" role="radio" aria-checked="true" data-v="all">全部</button>
-      <button type="button" role="radio" aria-checked="false" data-v="Synthetic">Synthetic</button>
-      <button type="button" role="radio" aria-checked="false" data-v="Real">Real</button>
+      <button type="button" role="radio" aria-checked="true" data-v="all">全部 (9)</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Synthetic">Synthetic (4)</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Real">Real (5)</button>
     </div>
-    <div class="shots" role="radiogroup" aria-label="场景" id="gal-cards"></div>
+    <div class="shots__wrap" id="gal-wrap">
+      <div class="shots" role="radiogroup" aria-label="场景" id="gal-cards"></div>
+    </div>
+    <div class="shots__bar" id="gal-bar" hidden>
+      <button type="button" class="ctl__b" id="gal-prev" aria-label="向左滑动"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button type="button" class="ctl__b" id="gal-next" aria-label="向右滑动"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <input type="range" class="shots__slider" id="gal-slider" min="0" max="1000" value="0" aria-label="横向滑动选择场景">
+      <span class="shots__count" id="gal-count"></span>
+    </div>
     <figure class="stage" id="stage-gal" aria-label="重建对比视频"></figure>
     <div class="galinfo" id="gal-info">
       <div class="galinfo__t">
@@ -497,7 +507,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       </div>
       <div class="scroll"><table class="nums" id="gal-table"></table></div>
     </div>
-    <p class="note"><code>Z_12</code>、<code>robo360_05</code>、<code>physics_iq_06</code> 三场的对比视频还在整理，分数见<a href="#score-table">结果总表</a>。</p>
+    <p class="note">本轮评测的 9 个 <code>dev40</code> 场景都在这里：8 个非流体场景属于 P1–P3 范围；<code>physics_iq_06</code> 是倒液体，归 P4，得分低于 Baseline。</p>
   </div>
 </section>
 

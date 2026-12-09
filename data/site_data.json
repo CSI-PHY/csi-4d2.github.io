@@ -389,8 +389,8 @@
       "fit4d_calls": 8,
       "fit4d_success_calls": 8,
       "check4d_calls": 7,
-      "video": null,
-      "poster": null
+      "video": "assets/videos/Z_12.mp4",
+      "poster": "assets/videos/Z_12_poster.jpg"
     },
     {
       "id": "robo360_05",
@@ -419,8 +419,8 @@
       "fit4d_calls": 4,
       "fit4d_success_calls": 4,
       "check4d_calls": 11,
-      "video": null,
-      "poster": null
+      "video": "assets/videos/robo360_05.mp4",
+      "poster": "assets/videos/robo360_05_poster.jpg"
     },
     {
       "id": "physics_iq_06",
@@ -449,8 +449,8 @@
       "fit4d_calls": 6,
       "fit4d_success_calls": 5,
       "check4d_calls": 12,
-      "video": null,
-      "poster": null
+      "video": "assets/videos/physics_iq_06.mp4",
+      "poster": "assets/videos/physics_iq_06_poster.jpg"
     }
   ],
   "l1_holdout": {
@@ -739,6 +739,72 @@
       "baseline_score_display": "0.6073",
       "ours_score_display": "0.6546",
       "relative_vs_baseline_display": "+7.8%"
+    },
+    {
+      "scene": "Z_12",
+      "path": "assets/videos/Z_12.mp4",
+      "poster": "assets/videos/Z_12_poster.jpg",
+      "duration_s": 3.375,
+      "fps": 24,
+      "frames": 81,
+      "resolution": [
+        1280,
+        296
+      ],
+      "size_mb": 0.864549,
+      "size_bytes": 864549,
+      "poster_size_bytes": 103082,
+      "poster_frame": 40,
+      "codec": "H.264",
+      "pixel_format": "yuv420p",
+      "faststart": true,
+      "baseline_score_display": "0.7679",
+      "ours_score_display": "0.7796",
+      "relative_vs_baseline_display": "+1.5%"
+    },
+    {
+      "scene": "robo360_05",
+      "path": "assets/videos/robo360_05.mp4",
+      "poster": "assets/videos/robo360_05_poster.jpg",
+      "duration_s": 10.0,
+      "fps": 24,
+      "frames": 240,
+      "resolution": [
+        1280,
+        374
+      ],
+      "size_mb": 0.691844,
+      "size_bytes": 691844,
+      "poster_size_bytes": 109369,
+      "poster_frame": 120,
+      "codec": "H.264",
+      "pixel_format": "yuv420p",
+      "faststart": true,
+      "baseline_score_display": "0.7565",
+      "ours_score_display": "0.7568",
+      "relative_vs_baseline_display": "+0.0%"
+    },
+    {
+      "scene": "physics_iq_06",
+      "path": "assets/videos/physics_iq_06.mp4",
+      "poster": "assets/videos/physics_iq_06_poster.jpg",
+      "duration_s": 8.0,
+      "fps": 30,
+      "frames": 240,
+      "resolution": [
+        1280,
+        296
+      ],
+      "size_mb": 0.193368,
+      "size_bytes": 193368,
+      "poster_size_bytes": 107017,
+      "poster_frame": 120,
+      "codec": "H.264",
+      "pixel_format": "yuv420p",
+      "faststart": true,
+      "baseline_score_display": "0.6969",
+      "ours_score_display": "0.6722",
+      "relative_vs_baseline_display": "-3.5%"
     }
   ]
 }

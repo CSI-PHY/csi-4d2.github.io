@@ -32,7 +32,7 @@
       if (!d) return;
       const a = all(), i = a.findIndex(x => x.getAttribute('aria-checked') === 'true');
       const b = a[(i + d + a.length) % a.length];
-      e.preventDefault(); e.stopPropagation(); set(b); b.focus();
+      e.preventDefault(); e.stopPropagation(); set(b); b.focus({ preventScroll: root.id === 'gal-cards' });
     });
     const cur = $('[aria-checked=true]', root); if (cur) set(cur, false);
     return { set: (v, fire) => { const b = all().find(x => x.dataset.v === v); if (b) set(b, fire); } };
@@ -266,7 +266,7 @@
       this.labels.replaceChildren(
         el('span', {}, 'Reference'),
         el('span', {}, 'Baseline（无 ACI）', el('b', {}, f4(s.base))),
-        el('span', {}, el('i', { class: 'dot' }), 'Ours：P1+P2+P3', el('b', {}, f4(s.p123), el('span', { class: 'pct' }, signed(s.relative_vs_base_pct, 1, '%')))));
+        el('span', {}, el('i', { class: 'dot' }), 'Ours：P1+P2+P3', el('b', {}, f4(s.p123), el('span', { class: 'pct' }, Math.abs(s.delta_vs_base) < .005 ? '持平' : signed(s.relative_vs_base_pct, 1, '%')))));
       this.events = (extra.events && extra.events[id]) || [];
       $$('.tick', this.scrub).forEach(t => t.remove());
       this.events.forEach(ev => {
@@ -284,27 +284,104 @@
     }
   }
 
+  /* Scenes whose comparison video is actually available */
+  const playable = (ids, data) => ids.filter(id => {
+    const s = data.scenes.find(x => x.id === id);
+    return s && s.video && s.poster && data.videos.some(v => v.scene === id);
+  });
+
   function initHero(st, data, extra) {
-    st.pills.append(...extra.hero_scenes.map((id, i) => el('button', { type: 'button', role: 'radio', class: 'pill', 'aria-checked': i === 0, 'data-v': id, title: extra.scene_titles[id] }, id)));
+    const order = playable(extra.hero_scenes, data);
+    st.pills.append(...order.map((id, i) => el('button', { type: 'button', role: 'radio', class: 'pill', 'aria-checked': i === 0, 'data-v': id, title: extra.scene_titles[id] }, id)));
     radios(st.pills, id => st.load(id, data, extra));
-    st.load(extra.hero_scenes[0], data, extra);
+    st.load(order[0], data, extra);
+  }
+
+  /* Horizontal card rail: native scrolling, plus a slider and arrows that mirror its position */
+  function initRail(root) {
+    const wrap = $('#gal-wrap'), bar = $('#gal-bar'), slider = $('#gal-slider'), prev = $('#gal-prev'), next = $('#gal-next'), count = $('#gal-count');
+    const PAD = 6; let dragging = false;
+    const cards = () => $$('.shot', root).filter(b => !b.hidden);
+    const max = () => Math.max(0, root.scrollWidth - root.clientWidth);
+    const left = b => Math.min(max(), Math.max(0, b.offsetLeft - PAD));
+    const go = x => root.scrollTo({ left: x, behavior: reduced ? 'auto' : 'smooth' });
+    const nearest = () => cards().reduce((a, b) => Math.abs(left(b) - root.scrollLeft) < Math.abs(left(a) - root.scrollLeft) ? b : a);
+
+    function sync() {
+      const m = max(), x = root.scrollLeft, over = m > 2;
+      bar.hidden = !over;
+      wrap.classList.toggle('can-left', over && x > 2);
+      wrap.classList.toggle('can-right', over && x < m - 2);
+      prev.disabled = x <= 2; next.disabled = x >= m - 2;
+      if (!dragging) slider.value = over ? Math.round(x / m * 1000) : 0;
+      const list = cards(), i = list.findIndex(b => b.getAttribute('aria-checked') === 'true');
+      count.textContent = `已选 ${i + 1} / ${list.length}`;
+      slider.setAttribute('aria-valuetext', count.textContent);
+    }
+    // Bring the selected card fully into view, stopping on a card edge. fromStart: measure as if the rail were at 0.
+    function reveal(fromStart) {
+      sync();
+      const list = cards(), i = list.findIndex(b => b.getAttribute('aria-checked') === 'true');
+      if (i < 0 || !root.clientWidth) return;
+      // On wide rails, leave room for the 56px edge fade so it never covers the selected card.
+      const peek = root.clientWidth > 600 ? 56 : 0, b = list[i], x = fromStart ? 0 : root.scrollLeft;
+      const end = b.offsetLeft + b.offsetWidth + PAD + (i < list.length - 1 ? peek : 0) - root.clientWidth;
+      let to = x;
+      if (b.offsetLeft - PAD - (i > 0 ? peek : 0) < x) to = left(list[Math.max(0, i - 1)]);
+      else if (end > x) { const c = list.find(k => k.offsetLeft - PAD >= end - 1); to = c ? left(c) : max(); }
+      if (to !== root.scrollLeft) go(to);
+    }
+    const step = dir => {
+      const list = cards(), span = list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : root.clientWidth;
+      const n = Math.max(1, Math.floor(root.clientWidth / span / 2)), i = list.indexOf(nearest());
+      go(left(list[Math.max(0, Math.min(list.length - 1, i + dir * n))]));
+    };
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      const done = () => { root.classList.remove('is-drag'); sync(); };
+      const to = left(nearest());
+      if (Math.abs(to - root.scrollLeft) < 1 || reduced) { root.scrollLeft = to; return done(); }
+      go(to); setTimeout(done, 450);
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    root.addEventListener('scroll', sync, { passive: true });
+    slider.addEventListener('pointerdown', () => { dragging = true; root.classList.add('is-drag'); });
+    ['pointerup', 'pointercancel', 'change', 'blur'].forEach(t => slider.addEventListener(t, release));
+    slider.addEventListener('input', () => { root.scrollLeft = slider.value / 1000 * max(); });
+    slider.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (d) { e.preventDefault(); step(d); }
+    });
+    new ResizeObserver(sync).observe(root);
+    return { reveal };
   }
 
   function initGallery(st, data, extra) {
     const root = $('#gal-cards'), g = extra.video_geometry;
-    const order = extra.hero_scenes.filter(id => data.scenes.find(s => s.id === id).video);
+    const order = playable(extra.gallery_scenes || extra.hero_scenes, data);
     root.append(...order.map((id, i) => {
       const s = data.scenes.find(x => x.id === id), m = data.videos.find(x => x.scene === id);
       const img = el('span', { class: 'shot__img' });
       // Show only the "Ours" panel of the poster, cropped to 16:9 below the baked title bar.
       const panelH = m.resolution[1] - g.header, boxH = g.panel * 9 / 16, x = 2 * (g.panel + g.gap), y = g.header + Math.max(0, (panelH - boxH) / 2);
-      img.style.backgroundImage = `url("./${s.poster}")`;
+      img.dataset.src = './' + s.poster;
       img.style.backgroundSize = `${g.w / g.panel * 100}% ${m.resolution[1] / boxH * 100}%`;
       img.style.backgroundPosition = `${x / (g.w - g.panel) * 100}% ${y / (m.resolution[1] - boxH) * 100}%`;
-      const flat = Math.abs(s.delta_vs_base) < .005;
+      const flat = Math.abs(s.delta_vs_base) < .005, down = !flat && s.delta_vs_base < 0;
       return el('button', { type: 'button', role: 'radio', class: 'shot', 'aria-checked': i === 0, 'data-v': id, 'data-domain': s.domain },
-        img, el('span', { class: 'shot__l' }, id, el('b', {}, flat ? '持平' : signed(s.delta_vs_base_pp, 1, ' pp'))), el('span', { class: 'shot__n' }, extra.scene_titles[id]));
+        img, el('span', { class: 'shot__l' }, id, el('b', { class: down ? 'neg' : null }, flat ? '持平' : signed(s.delta_vs_base_pp, 1, ' pp'))),
+        el('span', { class: 'shot__n' }, extra.scene_titles[id], s.is_fluid ? el('span', { class: 'shot__tag' }, '流体 · P4') : null));
     }));
+    // Posters are only fetched once the gallery is near the viewport.
+    const lazy = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      lazy.disconnect();
+      $$('.shot__img', root).forEach(i => { i.style.backgroundImage = `url("${i.dataset.src}")`; });
+    }, { rootMargin: '600px 0px' });
+    lazy.observe($('#gal-wrap'));
+    const rail = initRail(root);
     const show = (id, hash = true) => {
       st.load(id, data, extra);
       const s = data.scenes.find(x => x.id === id), fam = extra.scene_families[id];
@@ -313,15 +390,23 @@
       $('[data-g=en]').textContent = extra.scene_takeaways_en[id] || '';
       scoreTable($('#gal-table'), s, fam, data);
       if (hash) setHash('#gallery-' + id);
+      rail.reveal();
     };
     const cards = radios(root, id => show(id));
-    radios($('#gal-filter'), v => {
-      $$('.shot', root).forEach(b => { b.hidden = v !== 'all' && b.dataset.domain !== v; });
-      const cur = $('[aria-checked=true]', root);
-      if (cur.hidden) cards.set($$('.shot', root).find(b => !b.hidden).dataset.v);
+    const match = v => order.filter(id => v === 'all' || data.scenes.find(s => s.id === id).domain === v);
+    $$('#gal-filter [role=radio]').forEach(b => { b.textContent = `${b.dataset.v === 'all' ? '全部' : b.dataset.v} (${match(b.dataset.v).length})`; });
+    const filter = radios($('#gal-filter'), v => {
+      const keep = match(v);
+      $$('.shot', root).forEach(b => { b.hidden = !keep.includes(b.dataset.v); });
+      if ($('[aria-checked=true]', root).hidden) cards.set(keep[0]);
+      rail.reveal(true);
     });
     show(order[0], false);
-    return id => { if (order.includes(id)) { cards.set(id, false); show(id, false); } };
+    return id => {
+      if (!order.includes(id)) return;
+      if ($(`[data-v="${id}"]`, root).hidden) filter.set('all');
+      cards.set(id, false); show(id, false);
+    };
   }
 
   /* ---------- tables ---------- */
@@ -355,7 +440,8 @@
     const ids = [...extra.scene_order.Synthetic, ...extra.scene_order.Real];
     const body = ids.map(id => {
       const s = data.scenes.find(x => x.id === id);
-      return line([el('code', {}, id), el('small', {}, extra.scene_titles[id])], s.domain, s.base, s.p12, s.p123, s.delta_vs_base, s.delta_vs_p12, String(s.fit4d_success_calls), eight && s.is_fluid ? 'is-dim' : null);
+      const name = el('code', {}, id), linked = playable([id], data).length;
+      return line([linked ? el('a', { href: '#gallery-' + id, title: '看重建对比' }, name) : name, el('small', {}, extra.scene_titles[id])], s.domain, s.base, s.p12, s.p123, s.delta_vs_base, s.delta_vs_p12, String(s.fit4d_success_calls), eight && s.is_fluid ? 'is-dim' : null);
     });
     const agg = (name, k) => { const a = A[k]; return line([`${name}（n=${a.n}）`], '', a.base, a.p12, a.p123, a.delta_vs_base, a.delta_vs_p12, ''); };
     const h = head(['场景', '类型', ...ARMS, 'Δ vs Baseline', 'Δ vs P1+P2', 'fit-4d 成功']);
