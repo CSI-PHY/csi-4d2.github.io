@@ -69,7 +69,7 @@
     const stick = () => nav.classList.toggle('is-stuck', scrollY > 8);
     addEventListener('scroll', stick, { passive: true }); stick();
     const links = $$('.nav__links a');
-    const ids = { top: '#top', gaps: '#gaps', architecture: '#gaps', aci: '#aci', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
+    const ids = { top: '#top', gaps: '#gaps', 'problem-studio': '#gaps', architecture: '#gaps', aci: '#aci', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => a.getAttribute('href') === ids[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -358,17 +358,21 @@
     return { reveal };
   }
 
+  /* Show one panel (0 Reference, 1 Baseline, 2 Ours) of a poster, cropped to 16:9 below the baked title bar */
+  function posterCrop(n, m, g, panel) {
+    const H = m.resolution[1], boxH = g.panel * 9 / 16, x = panel * (g.panel + g.gap), y = g.header + Math.max(0, (H - g.header - boxH) / 2);
+    n.style.backgroundSize = `${g.w / g.panel * 100}% ${H / boxH * 100}%`;
+    n.style.backgroundPosition = `${x / (g.w - g.panel) * 100}% ${y / (H - boxH) * 100}%`;
+  }
+
   function initGallery(st, data, extra) {
     const root = $('#gal-cards'), g = extra.video_geometry;
     const order = playable(extra.gallery_scenes || extra.hero_scenes, data);
     root.append(...order.map((id, i) => {
       const s = data.scenes.find(x => x.id === id), m = data.videos.find(x => x.scene === id);
       const img = el('span', { class: 'shot__img' });
-      // Show only the "Ours" panel of the poster, cropped to 16:9 below the baked title bar.
-      const panelH = m.resolution[1] - g.header, boxH = g.panel * 9 / 16, x = 2 * (g.panel + g.gap), y = g.header + Math.max(0, (panelH - boxH) / 2);
+      posterCrop(img, m, g, 2);
       img.dataset.src = './' + s.poster;
-      img.style.backgroundSize = `${g.w / g.panel * 100}% ${m.resolution[1] / boxH * 100}%`;
-      img.style.backgroundPosition = `${x / (g.w - g.panel) * 100}% ${y / (m.resolution[1] - boxH) * 100}%`;
       const flat = Math.abs(s.delta_vs_base) < .005, down = !flat && s.delta_vs_base < 0;
       return el('button', { type: 'button', role: 'radio', class: 'shot', 'aria-checked': i === 0, 'data-v': id, 'data-domain': s.domain },
         img, el('span', { class: 'shot__l' }, id, el('b', { class: down ? 'neg' : null }, flat ? '持平' : signed(s.delta_vs_base_pp, 1, ' pp'))),
@@ -622,16 +626,19 @@
     put($('#l1-kpis'), { l1: L.parameter_recovery.display, l2: L.struct_precision.display, l2s: `recall ${L.struct_recall.display}`, l3: L.null_false_struct.display, l4: L.nuisance_false_struct.display, l5: L.step_nondegradation.display });
   }
 
+  /* Pixel height of CK_04 object A at frame t: fitted segments, linear across the gaps between them */
+  const motionAt = M => function at(t) {
+    const s = M.segments.find(q => t >= q[0] && t <= q[1]);
+    if (s) return s[2] * t * t + s[3] * t + s[4];
+    const p = [...M.segments].reverse().find(q => q[1] < t), n = M.segments.find(q => q[0] > t);
+    const a = at(p[1]), b = at(n[0]); return a + (b - a) * (t - p[1]) / (n[0] - p[1]);
+  };
+
   /* P1 simulator: where do 8 frames land on the measured trajectory? */
   function initSim(extra) {
     const M = extra.ck04_motion, W = 560, H = 320, L = 40, R = 12, T = 30, B = 44;
     const X = t => L + t / 99 * (W - L - R), Y = v => T + (v - 170) / 80 * (H - T - B);
-    const at = t => {
-      const s = M.segments.find(q => t >= q[0] && t <= q[1]);
-      if (s) return s[2] * t * t + s[3] * t + s[4];
-      const p = [...M.segments].reverse().find(q => q[1] < t), n = M.segments.find(q => q[0] > t);
-      const a = at(p[1]), b = at(n[0]); return a + (b - a) * (t - p[1]) / (n[0] - p[1]);
-    };
+    const at = motionAt(M);
     const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'CK_04 物体 A 的像素高度随帧变化，标出三次撞击和八个抽帧位置' });
     [180, 200, 220, 240].forEach(v => svg.append(sv('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }), text(L - 8, Y(v) + 4, v, { 'text-anchor': 'end' })));
     [0, 20, 40, 60, 80, 99].forEach(t => svg.append(text(X(t), H - B + 20, t, { 'text-anchor': 'middle' })));
@@ -660,6 +667,338 @@
 
   function initVerdict() {
     radios($('#verdict-list'), v => $$('.verdict__cards dl').forEach(d => d.classList.toggle('is-on', d.dataset.v === v)));
+  }
+
+  /* ---------- problem studio: play the bare agent, one gap at a time ---------- */
+  const tween = (ms, fn, done) => {
+    if (reduced) { fn(1); done && done(); return; }
+    let t0;
+    const step = t => { t0 ??= t; const p = Math.min(1, (t - t0) / ms); fn(p); if (p < 1) requestAnimationFrame(step); else done && done(); };
+    requestAnimationFrame(step);
+  };
+  const flash = n => { n.classList.remove('flash'); void n.getBoundingClientRect(); n.classList.add('flash'); };
+  const strong = s => el('strong', {}, s);
+  const code = s => el('code', {}, s);
+  const pathOf = (n, f) => { let d = ''; for (let i = 0; i <= n; i++) { const [x, y] = f(i); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; };
+  // Every control inside a lab carries data-x; this collects them by name.
+  const parts = root => Object.fromEntries($$('[data-x]', root).map(n => [n.dataset.x, n]));
+
+  /* P1: how many impacts does an evenly spaced frame budget catch? */
+  function buildP1(root, P, data, extra) {
+    const M = extra.ck04_motion, at = motionAt(M), last = M.frames - 1, ID = ['E1', 'E3', 'E5'];
+    const ui = parts(root), sheet = P.sprite;
+    let n = P.default_budget, shown = false, sprite = false, fresh = false;
+    const frames = () => Array.from({ length: n }, (_, i) => Math.round(i * last / (n - 1)));
+    const gaps = () => M.impacts.map(q => Math.min(...frames().map(f => Math.abs(f - q))));
+
+    function thumb(f, x, y, w, h, miss) {
+      const g = sv('g');
+      g.append(sv('rect', { x, y, width: w, height: h, rx: 2, fill: 'var(--sunken)' }));
+      if (sprite) g.append(sv('svg', { x, y, width: w, height: h, viewBox: `${f % sheet.cols * sheet.cell[0]} ${Math.floor(f / sheet.cols) * sheet.cell[1]} ${sheet.cell[0]} ${sheet.cell[1]}`, style: 'overflow:hidden' },
+        sv('image', { href: './' + sheet.src, width: sheet.cols * sheet.cell[0], height: sheet.rows * sheet.cell[1] })));
+      else g.append(sv('circle', { cx: x + w / 2, cy: y + (at(f) - 170) / 80 * h, r: Math.min(3, w / 5), fill: 'var(--c-base)' }));
+      g.append(sv('rect', { x, y, width: w, height: h, rx: 2, fill: 'none', stroke: miss ? 'var(--accent)' : 'var(--c-base)', 'stroke-width': miss ? 1.5 : 1, 'stroke-dasharray': miss ? '4 3' : null }));
+      return g;
+    }
+    function draw() {
+      const W = ui.plot.clientWidth, small = W < 480, pad = small ? 24 : 40, fr = frames();
+      const X = t => pad + t / last * (W - 2 * pad);
+      const minGap = Math.min(...fr.slice(1).map((f, i) => f - fr[i]));
+      const cw = Math.min(small ? 46 : 72, X(minGap) - X(0) - 3), ch = cw * 9 / 16;
+      const band = small ? 28 : 44, T = band + 48, TH = small ? 84 : 96, GY = T + TH + 12, H = GY + band + 20;
+      const Y = v => T + (v - 172) / 74 * TH;
+      const hit = f => M.impacts.some(q => Math.abs(q - f) < P.hit_tol_frames);
+      const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': `CK_04 均匀抽 ${n} 帧` + (shown ? `，命中 ${gaps().filter(g => g < P.hit_tol_frames).length}/3 次撞击` : '') });
+      svg.append(sv('defs', {}, sv('pattern', { id: 'gap-hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, sv('rect', { width: 6, height: 6, fill: 'var(--sunken)' }), sv('line', { x1: 0, x2: 0, y1: 0, y2: 6, stroke: 'var(--line-strong)', 'stroke-width': 1.5 }))),
+        sv('rect', { x: 0, y: 0, width: W, height: band, rx: 3, fill: 'url(#gap-hatch)', opacity: shown ? .45 : 1 }));
+      fr.forEach((f, i) => {
+        svg.append(thumb(f, X(f) - cw / 2, (band - ch) / 2, cw, ch));
+        if (!small || n < 12 || i % 2 === 0) svg.append(text(X(f), band + 16, f, { 'text-anchor': 'middle' }));
+      });
+      svg.append(sv('line', { x1: 0, x2: W, y1: T + TH, y2: T + TH, stroke: 'var(--line)' }));
+      if (shown) {
+        M.impacts.forEach((q, i) => {
+          const miss = gaps()[i] >= P.hit_tol_frames;
+          svg.append(sv('line', { x1: X(q), x2: X(q), y1: T - 4, y2: miss ? GY : T + TH, stroke: 'var(--accent)', 'stroke-width': 1.25, 'stroke-dasharray': miss ? '3 3' : null }),
+            text(X(q), T - 9, small ? ID[i] : (miss ? '漏掉 ' : '抽中 ') + ID[i], { 'text-anchor': 'middle', style: 'fill:var(--accent-ink);font-weight:500' }));
+          if (!miss) return;
+          const f = Math.round(q), gw = small ? 38 : 72, gh = gw * 9 / 16;
+          svg.append(thumb(f, X(q) - gw / 2, GY, gw, gh, true), text(X(q), GY + gh + 15, 'f' + f, { 'text-anchor': 'middle', style: 'fill:var(--accent-ink)' }));
+        });
+        svg.append(sv('path', { d: pathOf(last * 2, i => [X(i / 2), Y(at(i / 2))]), pathLength: 1, class: fresh ? 'draw-in' : null, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-linejoin': 'round' }),
+          text(X(64), GY + band / 2 + 4, small ? '没抽到的撞击' : '虚线框：你没抽到的撞击帧', { class: 'tx-sans' }));
+        M.impacts.forEach((q, i) => { if (gaps()[i] >= P.hit_tol_frames) svg.append(sv('circle', { cx: X(q), cy: Y(at(q)), r: 7, fill: 'var(--card)', stroke: 'var(--accent)', 'stroke-width': 2 })); });
+      } else svg.append(text(W / 2, GY + band / 2 + 4, '帧与帧之间发生了什么？这里什么都没留下。', { class: 'tx-sans', 'text-anchor': 'middle', style: 'font-size:13px' }));
+      fr.forEach(f => { const h = shown && hit(f); svg.append(sv('circle', { cx: X(f), cy: Y(at(f)), r: 5, fill: h ? 'var(--accent)' : '#fff', stroke: h ? '#fff' : 'var(--c-base)', 'stroke-width': 2 })); });
+      svg.append(text(W, T - 9, small ? '物体高度' : '物体 A 的高度（抽到的点）', { class: 'tx-sans', 'text-anchor': 'end' }));
+      ui.plot.replaceChildren(svg); fresh = false;
+    }
+    function read() {
+      const g = gaps(), hits = ID.filter((_, i) => g[i] < P.hit_tol_frames), miss = ID.filter(x => !hits.includes(x)), near = Math.min(...g);
+      ui.read.replaceChildren(...(!shown
+        ? [strong(`你看到 ${n} 帧，剪掉了 ${M.frames - n} 帧。`), '饼干撞了几次，在哪几帧？先猜，再揭开。']
+        : hits.length
+          ? [strong(`命中 ${hits.length}/${ID.length} 次撞击（${hits.join('、')}，${near > .9 ? `差 ${near.toFixed(2)} 帧，压线` : '碰巧'}）。`), `帧数加到 ${n}，${miss.join('、')} 仍在两帧之间。`]
+          : [strong(`命中 0/${ID.length} 次撞击。`), `剪掉了 ${M.frames - n} 帧，最近的一帧离撞击也差 ${near.toFixed(1)} 帧。`]));
+    }
+    radios(ui.budget, v => { n = +v; draw(); read(); });
+    ui.reveal.addEventListener('click', () => {
+      shown = fresh = !shown;
+      ui.reveal.setAttribute('aria-pressed', shown); ui.reveal.textContent = shown ? '盖回去' : '揭开被剪掉的帧';
+      draw(); read();
+    });
+    const img = new Image(); img.onload = () => { sprite = true; if (ui.plot.clientWidth) draw(); }; img.src = './' + sheet.src;
+    onResize(ui.plot, draw); read();
+
+    const R = P.relabel;
+    const label = v => {
+      ui.overall.textContent = f4(R[v].overall); ui.iou.textContent = R[v].dynamic_iou.toFixed(3);
+      ui.who.textContent = v === 'dynamic' ? 'Agent 实际写的' : '只改这一个标签';
+      ui.delta.textContent = v === 'dynamic' ? '切到“静态”，看同一段渲染重新评分。' : `总分 ${signed((R.static.overall - R.dynamic.overall) * 100, 2, ' pp')}，渲染画面不变`;
+    };
+    radios(ui.label, v => { label(v); flash(ui.overall); flash(ui.iou); }); label('dynamic');
+  }
+
+  /* P2: scale a box along the camera ray. The front view cannot change; the side view can. */
+  function buildP2(root, P, data, extra) {
+    const ui = parts(root), S = 160, C = [30, 38], [ow, oh] = P.obj_wh_m, table = C[1] + P.cam_height_m * S;
+    const box = k => ({ x: C[0] + k * (P.obj_dist_m - ow / 2) * S, w: k * ow * S, y: C[1] + k * (P.cam_height_m - oh) * S, h: k * oh * S });
+    const poly = (pts, a) => sv('polygon', { points: pts.map(p => p.join(',')).join(' '), ...a });
+    const badge = (y, s) => { const g = sv('g'); g.append(sv('rect', { x: 170, y, width: 142, height: 24, rx: 3, fill: '#fff', stroke: 'var(--line)' }), text(241, y + 16, s, { 'text-anchor': 'middle', style: 'fill:var(--ink)' })); return g; };
+    const b1 = badge(8, '2D 轮廓误差 0.0 px'), b2 = badge(38, 'IoU 1.000');
+    ui.front.append(sv('svg', { viewBox: '0 0 320 240', role: 'img', 'aria-label': '主视角：桌面上的盒子。无论距离怎么变，画面都不变' },
+      poly([[70, 118], [250, 118], [312, 232], [8, 232]], { fill: 'var(--sunken)', stroke: 'var(--line-strong)' }),
+      poly([[132, 100], [146, 82], [176, 82], [190, 100]], { fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
+      sv('rect', { x: 132, y: 100, width: 58, height: 92, fill: 'var(--line-strong)', stroke: 'var(--ink)', 'stroke-width': 1.5 }), b1, b2));
+
+    const b = box(1), far = 300, ray = (x, y) => [far, C[1] + (y - C[1]) / (x - C[0]) * (far - C[0])];
+    const lo = ray(b.x, b.y + b.h), hi = ray(b.x + b.w, b.y);
+    const rect = sv('rect', { 'stroke-width': 1.75 }), below = sv('rect', { fill: 'var(--accent-wash)', stroke: 'var(--accent)', 'stroke-width': 1.75 });
+    const dim = sv('line', { stroke: 'var(--accent)', 'stroke-width': 1.5 }), lab = text(0, 0, '', { class: 'tx-sans', style: 'font-size:13px;font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:4px' }), size = text(0, 0, '', { class: 'tx-sans', 'text-anchor': 'middle', style: 'paint-order:stroke;stroke:var(--paper);stroke-width:4px' });
+    const svg = sv('svg', { viewBox: '0 0 320 240', role: 'img' },
+      poly([C, hi, [far, 240], [C[0] + (240 - C[1]) / (lo[1] - C[1]) * (far - C[0]), 240]], { fill: 'var(--sunken)' }),
+      sv('line', { x1: C[0], y1: C[1], x2: hi[0], y2: hi[1], stroke: 'var(--c-base)', 'stroke-dasharray': '4 4' }),
+      sv('line', { x1: C[0], y1: C[1], x2: lo[0], y2: lo[1], stroke: 'var(--c-base)', 'stroke-dasharray': '4 4' }),
+      sv('line', { x1: 60, x2: 312, y1: table, y2: table, stroke: 'var(--ink)', 'stroke-width': 1.5 }), text(312, table - 6, '桌面', { class: 'tx-sans', 'text-anchor': 'end' }),
+      sv('g', { transform: `translate(${C[0]},${C[1]}) rotate(${P.tilt_deg})` }, sv('rect', { x: -18, y: -8, width: 18, height: 16, rx: 2, fill: 'var(--ink)' }), poly([[-4, 0], [9, -8], [9, 8]], { fill: 'var(--ink)' })),
+      text(8, 16, '相机', { class: 'tx-sans' }), rect, below, dim, size, lab);
+    ui.side.append(svg);
+    function paint() {
+      const k = +ui.k.value, q = box(k), h = (1 - k) * P.cam_height_m, cm = Math.abs(h * 100).toFixed(1), flat = Math.abs(1 - k) < .005, up = h > 0;
+      const bottom = q.y + q.h, top = Math.max(0, Math.min(q.h, table - q.y));
+      apply(rect, { x: q.x, y: q.y, width: q.w, height: up || flat ? q.h : top, fill: 'var(--line-strong)', stroke: flat ? 'var(--ink)' : 'var(--accent)' });
+      apply(below, { x: q.x, y: table, width: q.w, height: Math.max(0, bottom - table) }); below.style.display = !up && !flat ? '' : 'none';
+      apply(dim, { x1: q.x + q.w + 8, x2: q.x + q.w + 8, y1: bottom, y2: table }); dim.style.display = flat ? 'none' : '';
+      const word = flat ? '贴合桌面' : `${up ? '悬空' : '穿进桌面'} ${cm} cm`;
+      lab.textContent = word; lab.style.fill = flat ? 'var(--ink-2)' : 'var(--accent-ink)';
+      apply(lab, flat ? { x: q.x + q.w / 2, y: table + 18, 'text-anchor': 'middle' } : up ? { x: q.x + q.w + 15, y: (bottom + table) / 2 + 4, 'text-anchor': 'start' } : { x: q.x + q.w / 2, y: bottom + 18, 'text-anchor': 'middle' });
+      size.textContent = `尺寸 ×${k.toFixed(2)}`; apply(size, { x: q.x + q.w / 2, y: q.y - 8 });
+      svg.setAttribute('aria-label', `侧视：距离 ×${k.toFixed(2)}，${word}`);
+      ui.kout.textContent = '×' + k.toFixed(2); ui.k.setAttribute('aria-valuetext', `距离 ×${k.toFixed(2)}，尺寸 ×${k.toFixed(2)}`);
+      return { flat, word };
+    }
+    const seen = () => ui.veil.classList.contains('is-off');
+    function read() {
+      const { flat, word } = paint();
+      ui.read.replaceChildren(...(!seen() ? [strong('先拖滑块，把盒子放到你觉得对的距离。'), '左边有变化吗？然后绕到侧面看一眼。']
+        : flat ? [strong('正面误差 0.0 px，侧面也贴合。'), '这一种是对的，但单看正面，你没法把它从其他距离里挑出来。']
+          : [strong(`正面误差仍是 0.0 px，侧面已经${word}。`), '裸 Agent 只从原视角核对，会把这一版当成对的。']));
+    }
+    ui.k.addEventListener('input', () => { paint(); flash(b1); flash(b2); });
+    ui.k.addEventListener('change', read);
+    ui.reset.addEventListener('click', () => { ui.k.value = 1; read(); });
+    ui.orbit.addEventListener('click', () => { ui.veil.classList.add('is-off'); read(); ui.k.focus({ preventScroll: true }); });
+    read();
+    ui.depth.append(...ARMS.map((a, i) => el('div', {}, el('dt', {}, a), el('dd', {}, extra.depth_error.mean[i].toFixed(3)))));
+  }
+
+  /* P3: tune (g, e) blind. The curve only moves after a "render". */
+  function buildP3(root, P, data) {
+    const ui = parts(root), FPS = P.illustrative_sim.fps, N = P.illustrative_sim.frames, H0 = P.illustrative_sim.h0_m;
+    const sim = (g, e) => {
+      const t1 = Math.sqrt(2 * H0 / g), hops = [];
+      let t = t1, v = g * t1 * e;
+      while (t * FPS < N && hops.length < 40) { hops.push({ t, v }); t += 2 * v / g; v *= e; }
+      return { hits: hops.map(h => h.t * FPS), at: f => {
+        const s = f / FPS; if (s <= t1) return H0 - g * s * s / 2;
+        let h = hops[0]; for (const q of hops) if (q.t <= s) h = q;
+        return Math.max(0, h.v * (s - h.t) - g * (s - h.t) ** 2 / 2);
+      } };
+    };
+    const goal = sim(P.truth.g, P.truth.e), runs = [];
+    let builds = 0, busy = false, fit = null, fitPath, fitDot, trace, geo;
+    const B = P.bounds, PW = 112, PH = 78;
+    const curve = (g, e) => { const s = sim(g, e); return pathOf((N - 1) * 4, i => [geo.X(i / 4), geo.Y(s.at(i / 4))]); };
+    const plane = (g, e) => [geo.px + (g - B.g[0]) / (B.g[1] - B.g[0]) * PW, geo.py + PH - (e - B.e[0]) / (B.e[1] - B.e[0]) * PH];
+    const moveFit = p => {
+      const g = P.init.g + (P.fit.g - P.init.g) * p, e = P.init.e + (P.fit.e - P.init.e) * p;
+      fitPath.setAttribute('d', curve(g, e));
+      const [x, y] = plane(g, e), [x0, y0] = plane(P.init.g, P.init.e);
+      apply(fitDot, { cx: x, cy: y }); apply(trace, { x1: x0, y1: y0, x2: x, y2: y });
+    };
+    function draw() {
+      const W = ui.plot.clientWidth, H = 230;
+      geo = { X: f => 20 + f / (N - 1) * (W - 32), Y: h => H - 28 - h / 1.04 * (H - 40), px: W - PW - 6, py: 8 };
+      const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': `小球高度随帧变化：空心点是观测，${runs.length ? `虚线是第 ${builds} 次渲染` : '还没有渲染'}${fit ? '，橙色实线是 fit-4d 的结果' : ''}` });
+      svg.append(sv('line', { x1: 8, x2: W, y1: geo.Y(0), y2: geo.Y(0), stroke: 'var(--line-strong)' }));
+      [0, 12, 24, 36, 47].forEach(f => svg.append(text(geo.X(f), H - 10, f, { 'text-anchor': 'middle' })));
+      runs.slice(-3).forEach((r, i, a) => svg.append(sv('path', { d: curve(r.g, r.e), fill: 'none', stroke: i === a.length - 1 ? 'var(--ink-2)' : 'var(--line-strong)', 'stroke-width': i === a.length - 1 ? 2 : 1, 'stroke-dasharray': i === a.length - 1 ? '6 4' : null })));
+      if (fit != null) {
+        fitPath = sv('path', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 });
+        trace = sv('line', { stroke: 'var(--accent)', 'stroke-dasharray': '3 3' }); fitDot = sv('circle', { r: 4, fill: 'var(--accent)' });
+        svg.append(fitPath, sv('rect', { x: geo.px, y: geo.py, width: PW, height: PH, rx: 3, fill: '#fff', stroke: 'var(--line-strong)' }),
+          text(geo.px + PW - 5, geo.py + PH - 5, 'g', { 'text-anchor': 'end' }), text(geo.px + 5, geo.py + 13, 'e'), trace,
+          ...[P.init, ...runs].map(r => { const [cx, cy] = plane(r.g, r.e); return sv('circle', { cx, cy, r: 3.5, fill: '#fff', stroke: 'var(--c-base)', 'stroke-width': 1.5 }); }), fitDot);
+        moveFit(fit);
+      }
+      for (let f = 0; f < N; f++) svg.append(sv('circle', { cx: geo.X(f), cy: geo.Y(goal.at(f)), r: 2.5, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.25 }));
+      ui.plot.replaceChildren(svg);
+    }
+    // What a person would say after looking at a few stills: words only, never a number.
+    function hint(r) {
+      const s = sim(r.g, r.e), d = s.hits[0] - goal.hits[0], q = (r.e / P.truth.e) ** 2, say = [];
+      if (d > .5) say.push('落地好像偏晚'); else if (d < -.5) say.push('落地好像偏早');
+      if (q < .92) say.push('弹得好像低了点'); else if (q > 1.08) say.push('弹得好像高了点');
+      if (!say.length) return '看着差不多了？';
+      const k = [1, 2, 3].find(i => s.hits[i] != null && Math.abs(s.hits[i] - goal.hits[i]) < .5);
+      return say.join('，') + (k ? `；第 ${k + 1} 次落地倒是对上了。` : '。');
+    }
+    const hms = m => [Math.floor(m / 60), Math.floor(m % 60), Math.floor(m * 60 % 60)].map(x => String(x).padStart(2, '0')).join(':');
+    const side = solved => { [[ui.blind, solved], [ui.solved, !solved]].forEach(([n, off]) => { n.classList.toggle('is-off', off); n.inert = off; }); };
+    const sync = () => { ui.gout.textContent = (+ui.g.value).toFixed(1); ui.eout.textContent = (+ui.e.value).toFixed(2); };
+    ui.g.addEventListener('input', sync); ui.e.addEventListener('input', sync);
+    ui.run.addEventListener('click', () => {
+      if (busy) return;
+      const r = { g: +ui.g.value, e: +ui.e.value }, from = builds * P.build_min, name = ui.run.textContent;
+      busy = true; fit = null; side(false); ui.run.style.minWidth = ui.run.offsetWidth + 'px'; ui.run.disabled = ui.fit.disabled = true; ui.run.textContent = '渲染中…';
+      ui.read.textContent = '等待渲染。这段时间里你什么都看不到。';
+      if (runs.length) draw();
+      tween(1200, p => { ui.clock.textContent = hms(from + P.build_min * p); }, () => {
+        builds++; runs.push(r); busy = false;
+        ui.run.disabled = ui.fit.disabled = false; ui.run.textContent = name;
+        ui.count.textContent = `第 ${builds} 次 full build`;
+        const cap = P.budget_h * 60 / P.build_min;
+        ui.read.replaceChildren(strong(hint(r)), builds >= 12 ? `6 h 预算按每次约 5 min 算，最多也就 ${cap} 次，还没算思考时间。` : `你知道大概该往哪调，但不知道调多少，也不知道错的是 g、e，还是相机。`);
+        draw();
+      });
+    });
+    ui.fit.addEventListener('click', () => {
+      fit = 0; side(true); draw();
+      ui.versus.replaceChildren(strong(`你：${builds} 次 full build，${builds * P.build_min} min。`), code('fit-4d'), `：${P.fit.evals} 次评估，零渲染，还附带置信区间。`);
+      tween(1200, p => { if (fit == null) return; fit = p; moveFit(p); });
+    });
+    onResize(ui.plot, draw);
+
+    const T = P.trace, w = v => `--w:${v / T.unbound_edits * 100}%`;
+    ui.bars.append(...[['缺少测量依据的代码修改', T.unbound_edits, 'var(--c-base)'], ['有测量依据的代码修改', T.bound_edits, 'var(--ink)']].map(([s, v, c]) => el('div', {}, el('span', {}, s), el('i', { style: `${w(v)};--c:${c}` }), el('b', {}, String(v)))));
+    ui.kpi.append(...[['次 full build', T.full_builds], ['个一次性自测脚本', T.oneoff_scripts]].map(([s, v]) => el('div', {}, el('dt', {}, s), el('dd', { class: 'big' }, String(v)))));
+    const ck = data.p3_fit_demo.scenes.find(s => s.scene === 'CK_04');
+    ui.ck04.replaceChildren(code('fit-4d'), ` 在 CK_04 的弹跳段上评估 ${ck.objective_evaluations} 次，CPU 上 ${ck.wall_seconds.toFixed(2)} s，不渲染一帧：IoU ${ck.iou_before} → ${ck.iou_after}，J ${ck.objective_before.toFixed(2)} → ${ck.objective_after.toFixed(2)}。`);
+  }
+
+  /* P4: turn the knob end to end. The verdict does not move. */
+  function buildP4(root, P, data, extra) {
+    const ui = parts(root), K = P.knob, V = P.verdicts;
+    let lo = 0, hi = 0, open = false, dot, jx, jy;
+    const J = s => K.J[1] - (K.J[1] - K.J[0]) * (s - .16 * Math.sin(s * Math.PI * 2));
+    const paint = () => {
+      const s = ui.s.value / 100;
+      ui.j.textContent = Math.round(J(s)); ui.sout.textContent = s < .34 ? '低' : s < .67 ? '中' : '高';
+      ui.s.setAttribute('aria-valuetext', `行程 ${ui.s.value}%，J 约 ${ui.j.textContent}，判决 PARAM`);
+      if (dot) apply(dot, { cx: jx(s), cy: jy(J(s)) });
+    };
+    onResize(ui.jplot, () => {
+      const W = ui.jplot.clientWidth, H = 72;
+      jx = s => 6 + s * (W - 12); jy = v => H - 8 - v / 4000 * (H - 16);
+      dot = sv('circle', { r: 5, fill: 'var(--ink)', stroke: '#fff', 'stroke-width': 2 });
+      ui.jplot.replaceChildren(sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true' },
+        sv('line', { x1: 0, x2: W, y1: jy(0), y2: jy(0), stroke: 'var(--line-strong)' }), text(0, jy(0) - 5, '0'),
+        sv('path', { d: pathOf(60, i => [jx(i / 60), jy(J(i / 60))]), fill: 'none', stroke: 'var(--c-base)', 'stroke-width': 2 }),
+        text(W, jy(K.J[0]) + 20, `${K.J[0]}–${K.J[1]}`, { 'text-anchor': 'end' }), dot));
+      paint();
+    });
+    const order = ['PARAM', 'AMBIG', 'UNOBS', 'STRUCT'], total = order.reduce((a, k) => a + V.counts[k], 0);
+    let i = 0;
+    order.forEach(k => { for (let n = 0; n < V.counts[k]; n++, i++) ui.vmx.append(el('i', { class: 'v-' + k, style: `--d:${reduced ? 0 : i * 8}ms` })); });
+    ui.vmx.setAttribute('aria-label', `${total} 行判决：${order.map(k => `${k} ${V.counts[k]}`).join('，')}`);
+    ui.vkey.append(...order.map(k => el('span', {}, el('i', { class: 'v-' + k }), `${k} ${V.counts[k]}`)));
+    ui.vscope.textContent = V.scope;
+    const reveal = () => { if (open) return; open = true; ui.vmx.classList.add('is-on'); ui.vkey.classList.add('is-on'); ui.open.disabled = true; ui.open.textContent = '已展开 68 行'; };
+    ui.open.addEventListener('click', reveal);
+    ui.s.addEventListener('input', () => { lo = Math.min(lo, +ui.s.value); hi = Math.max(hi, +ui.s.value); paint(); if (hi - lo >= 60) reveal(); });
+    ui.s.addEventListener('change', () => {
+      if (hi - lo < 60) return;
+      ui.read.replaceChildren(strong(`你把 ${K.name} 从头拧到尾，J 只动了 ${((K.J[1] / K.J[0] - 1) * 100).toFixed(1)}%，判决还是 PARAM。`), `这一场跑了 ${K.minutes} min、${K.builds} 次 build，PARAM 出现了 ${K.param_lines} 次。`);
+    });
+    paint();
+    ui.sparks.append(...P.sparks.map(s => {
+      const bins = [...s.bins].map(Number), top = Math.max(...bins), first = bins.findIndex(b => b > 0);
+      return el('div', {}, code(s.scene), el('span', { class: 'sp', role: 'img', 'aria-label': `${s.scene} 前 ${s.pct}% 为 0` }, ...bins.map((b, j) => el('i', { class: j < first ? 'z' : null, style: `--h:${b / top * 100}%` }))), el('span', {}, `前 ${s.pct}% 记 0（${s.zero}/${s.total} 帧）`));
+    }));
+
+    const [boxRef, boxOurs] = $$('i', ui.shots);
+    const show = id => {
+      const c = P.cases[id], s = data.scenes.find(x => x.id === id), m = data.videos.find(x => x.scene === id);
+      [[boxRef, 0], [boxOurs, 2]].forEach(([n, p]) => { posterCrop(n, m, extra.video_geometry, p); n.style.backgroundImage = `url("./${m.poster}")`; });
+      ui.shots.href = '#gallery-' + id; ui.shots.setAttribute('aria-label', `${id} 重建对比`); ui.sid.textContent = id;
+      ui.arms.replaceChildren(...ARMS.map((a, j) => el('div', {}, el('dt', {}, a), el('dd', {}, f4([s.base, s.p12, s.p123][j])))));
+      ui.facts.replaceChildren(...c.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))));
+      ui.say.textContent = c.say;
+    };
+    radios(ui.scene, show); show('physics_iq_06');
+  }
+
+  /* P5: one number, then what it was made of */
+  function buildP5(root, P, data, extra) {
+    const ui = parts(root), s = data.scenes.find(x => x.id === P.scene), fam = extra.scene_families[P.scene];
+    const pp = ([a, b]) => (b - a) * 100;
+    ui.total.replaceChildren(`${f4(s.p12)} → ${f4(s.p123)}`, el('small', {}, `总分 ${signed(pp([s.p12, s.p123]), 2, ' pp')}，相对 P1+P2`));
+    ui.ask.textContent = `你刚改完一版，总分掉了 ${Math.abs(pp([s.p12, s.p123])).toFixed(2)} pp。下一步？`;
+    const f = k => fam[k].slice(1), Z = [-26, 40], at = v => (v - Z[0]) / (Z[1] - Z[0]) * 100;
+    const rows = [['overall', [s.p12, s.p123], 'is-all', 2], ['perceptual', f('perceptual'), '', 2], ['geo25d', f('geo25d'), '', 2], ['dyn2d', f('dyn2d'), '', 2], ...P.dyn2d_parts.map(([k, v]) => [k, v, 'is-sub', 1])];
+    ui.dv.style.setProperty('--z', at(0) + '%');
+    ui.dv.append(...rows.map(([k, v, cls, d]) => {
+      const x = pp(v), n = d === 1 ? 3 : 4;
+      return el('div', { class: `${cls}${x < 0 ? ' is-neg' : ''}` }, el('span', {}, k === 'overall' ? '总分' : code(k)),
+        el('span', { class: 't', 'aria-hidden': 'true' }, el('i', { style: `--l:${at(Math.min(0, x))}%;--w:${Math.abs(x) / (Z[1] - Z[0]) * 100}%` })),
+        el('span', { class: 'v' }, `${v[0].toFixed(n)} → ${v[1].toFixed(n)}`), el('span', { class: 'd' }, signed(x, d)));
+    }));
+    const what = (fam.perceptual[2] + fam.dyn2d[2] + fam.geo25d[1]) / 3;
+    ui.why.replaceChildren('单位 pp，相对 P1+P2。总分是 perceptual、geo25d、dyn2d 三项的平均，dyn2d 又是下面三个细项的平均：dynamic_iou 涨的 34.5 先在 dyn2d 里被轨迹（track2d_dtw）抵成 +2.68，再被 geo25d 的 −10.74 盖过，总分只剩 −2.25。', el('br'),
+      el('b', {}, '算术推演，不是实测：'), `若 2D 的改动留下、geo25d 保持在 ${fam.geo25d[1].toFixed(3)}，总分会是 ${f4(what)}。`);
+    const pick = radios(ui.view, v => look(v === 'parts'));
+    const say = {
+      back: ['回滚，会连 dynamic_iou 的翻倍一起丢掉。', '轮廓对准了，是这一版唯一的大进步（相对 P1+P2）。'],
+      keep: ['保留，会把 geo25d 掉的 10.7 pp 一直带着。', '后面每一版都从更差的深度出发。'],
+      none: ['这才是诚实的答案。', '一个 −2.25 分不出该留什么、该修什么。']
+    };
+    let choice;
+    function look(on) {
+      ui.veil.classList.toggle('is-off', on); ui.parts.inert = !on;
+      if (!on) return ui.read.replaceChildren('先选一个，再看这个数里面藏了什么。');
+      ui.read.replaceChildren(...(choice ? [strong(say[choice][0]), say[choice][1]] : []), '拆开看，该留的是轮廓，该修的是深度和轨迹。总分给不出这个答案。');
+    }
+    ui.choice.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      choice = b.dataset.v; $$('button', ui.choice).forEach(x => x.setAttribute('aria-pressed', x === b));
+      pick.set('parts', false); look(true);
+    });
+    const B = P.budget, per = Math.round(B.builds / B.scenes), cap = B.hours * 60 / B.build_min;
+    ui.slots.append(...Array.from({ length: cap }, (_, i) => el('i', { class: i < per ? 'on' : null })));
+    ui.slots.setAttribute('aria-label', `6 小时预算按 5 分钟切成 ${cap} 格，平均每场只用了约 ${per} 格看反馈`);
+    ui.slow.textContent = `每格 5 min。${B.scenes} 场一共做了 ${B.builds} 次 full build，平均每场约 ${per} 次，每次约 ${B.build_min} min。`;
+    ui.base.textContent = `${f4(s.base)} → ${f4(s.p123)}`;
+  }
+
+  function initStudio(safe) {
+    const build = { p1: buildP1, p2: buildP2, p3: buildP3, p4: buildP4, p5: buildP5 }, done = {};
+    let data, extra, cur = 'p1';
+    const show = name => {
+      cur = name;
+      if (done[name] || !data) return;
+      done[name] = true; safe(build[name], $('#gap-' + name), extra.problem_studio[name], data, extra);
+    };
+    return { show, ready(d, x) { data = d; extra = x; show(cur); } };
   }
 
   /* ---------- preview password gate ---------- */
@@ -692,6 +1031,14 @@
     safe(initNav); safe(paintTerminals); safe(initCopy); safe(initLightbox); safe(initVerdict); safe(legends);
     const pickAci = tabs($('#aci-tabs'));
     const pickRep = tabs($('#rep-tabs'));
+    const studio = initStudio(safe), pickGap = tabs($('#gap-tabs'), studio.show);
+    $('#gap-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setHash('#gap-' + b.dataset.tab); });
+    $('#gap-tabs').addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) setHash('#gap-' + document.activeElement.dataset.tab); });
+    // The whole row opens its tab, except when the reader is selecting text.
+    $('.gaps tbody').addEventListener('click', e => {
+      if (e.target.closest('a') || getSelection().toString()) return;
+      const a = $('th a', e.target.closest('tr')); if (a) a.click();
+    });
     $('#aci-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setHash('#aci-' + b.dataset.tab); });
     $('#aci-tabs').addEventListener('keyup', e => { if (/^Arrow|Home|End/.test(e.key)) setHash('#aci-' + document.activeElement.dataset.tab); });
     const hero = safe(() => new Stage($('#stage-hero'), { pills: true }));
@@ -702,6 +1049,7 @@
     function route(hash, smooth) {
       let m;
       if ((m = /^#aci-(p\d+)$/.exec(hash)) && pickAci(m[1])) { jump('aci', smooth); return true; }
+      if ((m = /^#gap-(p[1-5])$/.exec(hash)) && pickGap(m[1])) { jump('gap-tabs', smooth); return true; }
       if ((m = /^#gallery-(\w+)$/.exec(hash))) { pickScene(m[1]); jump('gallery', smooth); return true; }
       return false;
     }
@@ -723,10 +1071,12 @@
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;
-        safe(initSim, extra); safe(initDepth, extra); safe(initP3Metrics, extra); safe(initResults, data, extra); safe(miniTables, data, extra);
+        safe(initSim, extra); safe(initDepth, extra); safe(initP3Metrics, extra); safe(initResults, data, extra); safe(miniTables, data, extra); safe(() => studio.ready(data, extra));
         if (location.hash) requestAnimationFrame(() => requestAnimationFrame(() => { if (!route(location.hash)) jump(location.hash.slice(1)); }));
       })
       .catch(() => {
+        $$('.ps__grid').forEach(n => { n.hidden = true; });
+        if (location.hash) route(location.hash);
         ['#stage-hero', '#stage-gal', '#chart-main', '#chart-depth', '#sim-plot'].forEach(s => $(s).replaceChildren(
           el('p', { class: 'err' }, '数据加载失败，请通过 HTTP 打开本页（例如 ', el('code', {}, 'python3 -m http.server'), '）。')));
       });

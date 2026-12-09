@@ -48,6 +48,7 @@
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15M15.5 5.5 19 9M20 15H5M8.5 18.5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-left" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-right" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 72 16"><path d="M0 8h25M47 8h25M30 2.5l12 11M42 2.5l-12 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 4h7v7M11.5 4.5 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -138,42 +139,383 @@
       <tbody>
         <tr>
           <td class="g-id">P1</td>
-          <th scope="row"><a href="#aci-p1">时序盲</a><small lang="en">Temporal Blindness</small></th>
+          <th scope="row"><a href="#gap-p1">时序盲</a><small lang="en">Temporal Blindness</small><span class="g-go" aria-hidden="true">查看成因<svg class="ic"><use href="#i-right"/></svg></span></th>
           <td class="g-a" data-h="裸 Agent 的表现">几百帧视频只看十几张截图，抓不准撞击帧、起止帧，也分不清谁在动</td>
-          <td class="g-b" data-h="实测症状"><code>piq_11</code>：把发球器标成动态，总分 0.6997；只改这一个标签重新评分，变成 0.8506</td>
+          <td class="g-b" data-h="实测症状"><code>piq_11</code>：把几乎不动的发射管标成动态，总分 0.6997；只改这一个标签重新评分，变成 0.8506</td>
           <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
         </tr>
         <tr>
           <td class="g-id">P2</td>
-          <th scope="row"><a href="#aci-p2">单目 3D 失明</a><small lang="en">Single-View 3D Ambiguity</small></th>
+          <th scope="row"><a href="#gap-p2">单目 3D 失明</a><small lang="en">Single-View 3D Ambiguity</small><span class="g-go" aria-hidden="true">查看成因<svg class="ic"><use href="#i-right"/></svg></span></th>
           <td class="g-a" data-h="裸 Agent 的表现">从一张 2D 图猜焦距、位姿和尺寸，正面看着对，侧面漂浮、穿模</td>
           <td class="g-b" data-h="实测症状">4 个真实场景平均 <code>depth_error</code> 0.381；接上 P1+P2 后 0.275</td>
           <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
         </tr>
         <tr>
           <td class="g-id">P3</td>
-          <th scope="row"><a href="#aci-p3">盲猜参数</a><small lang="en">Unbound Inversion</small></th>
+          <th scope="row"><a href="#gap-p3">盲猜参数</a><small lang="en">Unbound Inversion</small><span class="g-go" aria-hidden="true">查看成因<svg class="ic"><use href="#i-right"/></svg></span></th>
           <td class="g-a" data-h="裸 Agent 的表现">改一个数，等约 5&nbsp;min 渲染，再用眼睛判断偏没偏</td>
           <td class="g-b" data-h="实测症状">9 场共 50 次 full build；缺少测量依据的代码修改 120 次，有依据的 29 次</td>
           <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
         </tr>
         <tr>
           <td class="g-id">P4</td>
-          <th scope="row"><a href="#aci-p45">结构坍塌</a><small lang="en">Structural Collapse</small></th>
-          <td class="g-a" data-h="裸 Agent 的表现">遇到液体、碎裂、布料，把复杂动态简化成刚体，或手抄大段 <code>keyframe</code></td>
+          <th scope="row"><a href="#gap-p4">结构坍塌</a><small lang="en">Structural Collapse</small><span class="g-go" aria-hidden="true">查看成因<svg class="ic"><use href="#i-right"/></svg></span></th>
+          <td class="g-a" data-h="裸 Agent 的表现">遇到液体、碎裂、布料，写得出 solver 或手抄大段 <code>keyframe</code>，但接口没法对账，连 P3 都反复判 <code>PARAM</code></td>
           <td class="g-b" data-h="实测症状"><code>physics_iq_06</code> 倒液体：<code>flow</code> 仅 0.126，9 场中唯一低于 Baseline</td>
           <td class="g-s"><i class="dot dot--warn"></i>研发中</td>
         </tr>
         <tr>
           <td class="g-id">P5</td>
-          <th scope="row"><a href="#aci-p45">反馈又慢又糊</a><small lang="en">Slow, Unattributed Feedback</small></th>
+          <th scope="row"><a href="#gap-p5">反馈又慢又糊</a><small lang="en">Slow, Unattributed Feedback</small><span class="g-go" aria-hidden="true">查看成因<svg class="ic"><use href="#i-right"/></svg></span></th>
           <td class="g-a" data-h="裸 Agent 的表现">只知道总分低，不知道丢在轮廓、深度还是哪一帧</td>
           <td class="g-b" data-h="实测症状"><code>robo360_05</code>：2D 轮廓变准、深度变差，两者抵消，总分看不出来</td>
           <td class="g-s"><i class="dot dot--open"></i>下一步</td>
         </tr>
       </tbody>
     </table>
-    <p class="note">P3 一行统计自 P1+P2 实验臂。</p>
+    <p class="note">P3 一行统计自 P1+P2 实验臂。点任意一行，看裸 Agent 在这一步具体卡在哪。</p>
+  </div>
+</section>
+
+<!-- Problem studio -->
+<section class="sec" id="problem-studio">
+  <div class="wrap">
+    <h2>代入裸 Agent：只给 <code>bash + ffmpeg + Blender</code>，4D 卡在哪</h2>
+    <p class="thesis">不是模型不够聪明，而是接口不是为 Agent 设计的。</p>
+    <p class="lead"><code>ffmpeg</code>、<code>bash</code>、Blender 都默认屏幕前坐着一个看过整段视频、能转视角、能看残差的人。下面五个小实验把你放到裸 Agent 的位置上——卡住你的地方，就是卡住它的地方。</p>
+
+    <table class="tools">
+      <caption class="vh">四件工具，原本是给谁用的</caption>
+      <thead><tr><th scope="col">工具</th><th scope="col">原本的使用者默认有什么</th><th scope="col">Agent 实际有什么</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>ffmpeg</code></th><td data-h="使用者默认有">看过整段视频，知道要剪哪里</td><td data-h="Agent 实际有">没看过。抽出来的几帧就是它的全部视力</td></tr>
+        <tr><th scope="row"><code>bash</code></th><td data-h="使用者默认有">文本进、文本出，错了有报错行号</td><td data-h="Agent 实际有">视频和 3D 不是文本，没有报错行号</td></tr>
+        <tr><th scope="row"><code>Blender CLI</code></th><td data-h="使用者默认有">有 viewport，一秒钟转到侧面</td><td data-h="Agent 实际有">headless，一个机位，看一眼约 5&nbsp;min</td></tr>
+        <tr><th scope="row">原始 <code>score</code></th><td data-h="使用者默认有">只要比较两个方法谁高</td><td data-h="Agent 实际有">要知道下一步改哪里，分数不说</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tabs" role="tablist" aria-label="五道断层" id="gap-tabs">
+      <button type="button" role="tab" id="t-gap-p1" aria-controls="gap-p1" aria-selected="true" data-tab="p1">P1 时序盲</button>
+      <button type="button" role="tab" id="t-gap-p2" aria-controls="gap-p2" aria-selected="false" data-tab="p2">P2 单目 3D 失明</button>
+      <button type="button" role="tab" id="t-gap-p3" aria-controls="gap-p3" aria-selected="false" data-tab="p3">P3 盲猜参数</button>
+      <button type="button" role="tab" id="t-gap-p4" aria-controls="gap-p4" aria-selected="false" data-tab="p4">P4 结构坍塌</button>
+      <button type="button" role="tab" id="t-gap-p5" aria-controls="gap-p5" aria-selected="false" data-tab="p5">P5 反馈又慢又糊</button>
+    </div>
+
+    <!-- gap P1 -->
+    <div class="panel ps" role="tabpanel" id="gap-p1" aria-labelledby="t-gap-p1" tabindex="-1">
+      <header class="ps__head">
+        <p class="status"><i class="dot dot--pos"></i><span>已验证 · <span lang="en">Temporal Blindness</span></span></p>
+        <p class="panel__line">本质：<code>ffmpeg</code> 是给人剪片子的，它按时间等距切，不知道哪一帧出了事。人会自己把整段看完，Agent 只拿到几张截图。</p>
+      </header>
+      <ol class="chain" aria-label="P1 裸环境的信息链">
+        <li class="chain__n"><span class="chain__k">输入</span><b><code>reference.mp4</code></b><small>100 帧 · 24 fps</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n"><span class="chain__k">工具</span><b><code>ffmpeg</code> 均匀抽帧</b><small>按时间等距切，不看内容</small></li>
+        <li class="chain__cut"><svg aria-hidden="true"><use href="#i-cut"/></svg><span class="brk"><b>丢失 92 帧</b><span class="vh">：</span>3 次撞击全落在两帧之间</span></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 拿到</span><b>8 张静态 PNG</b><small>没有速度，没有先后因果</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 只能</span><b>猜：何时撞？谁在动？</b></li>
+      </ol>
+      <div class="ps__grid">
+        <div class="card lab" id="lab-p1">
+          <div class="card__bar"><h3>你只有 <code>ffmpeg</code>：抽几帧，能看见撞击吗？</h3><span><code>CK_04</code> 实测轨迹 · 示意采样</span></div>
+          <div class="lab__body">
+            <div class="lab__ctl">
+              <div class="seg" role="radiogroup" aria-label="均匀抽帧数" data-x="budget">
+                <button type="button" role="radio" aria-checked="false" data-v="6">6 帧</button><button type="button" role="radio" aria-checked="true" data-v="8">8 帧</button><button type="button" role="radio" aria-checked="false" data-v="12">12 帧</button><button type="button" role="radio" aria-checked="false" data-v="16">16 帧</button>
+              </div>
+              <button type="button" class="btn btn--line" aria-pressed="false" data-x="reveal">揭开被剪掉的帧</button>
+            </div>
+            <div class="lab__plot lab__plot--p1" data-x="plot"></div>
+            <p class="lab__read" aria-live="polite" data-x="read"></p>
+            <p class="lab__note">均匀抽到哪几帧取决于命令写法（例如 <code>fps=2</code> 会落在另一组帧上）。要点是：撞击在哪一帧，抽之前并不知道，命中只能靠运气。</p>
+          </div>
+        </div>
+        <aside class="ps__evid">
+          <div class="card" id="ev-p1">
+            <div class="card__bar"><h3>一个静/动标签，值 15 个百分点</h3><span><code>piq_11</code> 实测</span></div>
+            <div class="lab__body">
+              <div class="lab__ctl"><code class="plain">launch_tube</code>
+                <div class="seg seg--s" role="radiogroup" aria-label="launch_tube 的标签" data-x="label">
+                  <button type="button" role="radio" aria-checked="true" data-v="dynamic">动态</button><button type="button" role="radio" aria-checked="false" data-v="static">静态</button>
+                </div>
+                <span class="lab__tag" data-x="who">Agent 实际写的</span>
+              </div>
+              <dl class="pair">
+                <div><dt>总分</dt><dd class="big" data-x="overall">&nbsp;</dd></div>
+                <div><dt><code>dynamic_iou</code></dt><dd class="big" data-x="iou">&nbsp;</dd></div>
+              </dl>
+              <p class="lab__tag" aria-live="polite" data-x="delta">&nbsp;</p>
+              <p class="ev__p">Baseline 的 Agent 把几乎不动的发射管写成了动态物体。渲染画面不变，只把它改成静态再评一次，总分就从 0.6997 变成 0.8506。动没动，是两帧之间的差，单看哪一张截图都看不出来。</p>
+              <p class="ev__p"><a class="tlink" href="#gallery-piq_11">看 <code>piq_11</code> 重建对比</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="ps__foot">
+        <dl class="qa"><dt>那就多抽几帧，或者把 240 帧全喂进去？</dt><dd>抽得再密，拿到的还是图。全喂进去，几万 token 先压上来；就算装得下，速度、加速度、撞击时刻也不在任何一张图里，要跨帧跟踪才算得出来。<code>CK_04</code> 的第一次落地在 t=9.31，落在两帧中间。<code>video-timeline</code> 的做法是先把整段视频测完，交给 Agent 一张约 200 token 的事件表。</dd></dl>
+        <a class="btn btn--line ps__go" href="#aci-p1">看 4D-ACI 怎么解 P1<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+
+    <!-- gap P2 -->
+    <div class="panel ps" role="tabpanel" id="gap-p2" aria-labelledby="t-gap-p2" tabindex="-1" hidden>
+      <header class="ps__head">
+        <p class="status"><i class="dot dot--pos"></i><span>已验证 · <span lang="en">Single-View 3D Ambiguity</span></span></p>
+        <p class="panel__line">本质：一张图只记录方向，不记录距离。Blender 要米制坐标，裸环境里没有工具把像素换成米，正面视角又永远显得“对了”。</p>
+      </header>
+      <ol class="chain" aria-label="P2 裸环境的信息链">
+        <li class="chain__n"><span class="chain__k">输入</span><b>一帧 2D 画面</b><small>像素只记录方向</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n"><span class="chain__k">工具</span><b>看图估计</b><small>焦距、俯角、物体大小全靠目测</small></li>
+        <li class="chain__cut"><svg aria-hidden="true"><use href="#i-cut"/></svg><span class="brk"><b>丢失深度 z</b><span class="vh">：</span>近而小、远而大，投影完全一样</span></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 拿到</span><b><code>bpy</code> 里的一组米制坐标</b><small>没有误差范围</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 只能</span><b>只从原视角渲染核对</b><small>正面对了就算对</small></li>
+      </ol>
+      <div class="ps__grid">
+        <div class="card lab" id="lab-p2">
+          <div class="card__bar"><h3>一张图里，近而小和远而大长得一模一样</h3><span>示意</span></div>
+          <div class="lab__body">
+            <div class="lab__ctl">
+              <label class="rng"><span>物体距离</span><input type="range" min="0.7" max="1.3" step="0.01" value="0.8" data-x="k"><output data-x="kout">×0.80</output></label>
+              <button type="button" class="btn btn--line" data-x="reset">回到 ×1.00</button>
+            </div>
+            <div class="views">
+              <figure><figcaption>主视角相机（裸 Agent 看到的）</figcaption><div class="view" data-x="front"></div></figure>
+              <figure><figcaption>侧视（真实 3D）</figcaption><div class="view"><div data-x="side"></div><div class="veil" data-x="veil"><button type="button" class="btn btn--line" data-x="orbit">绕到侧面</button></div></div></figure>
+            </div>
+            <p class="lab__read" aria-live="polite" data-x="read"></p>
+            <p class="lab__note">示意。相机高 0.746 m、俯角 36.0°、物体尺寸取自 <code>robo360_05</code> 的 <code>scene-3d</code> 输出；按针孔模型整体缩放，主视角投影严格不变。</p>
+          </div>
+        </div>
+        <aside class="ps__evid">
+          <div class="card">
+            <div class="card__bar"><h3>真实 <code>check-3d</code>：绕到侧面才看得见</h3><span><code>robo360_05</code> 实测</span></div>
+            <div class="lab__body">
+              <figure class="fig fig--mini">
+                <button class="zoom" type="button" data-zoom aria-label="放大 check-3d 原图"><img src="./assets/figures/p2_check3d_robo360.png" width="512" height="512" loading="lazy" decoding="async" alt="check-3d 输出的四视图：原视角、俯视、侧视、斜视，侧视图标出物体离地高度并给出 OUTLIERS 警告。"></button>
+                <figcaption><code>check-3d</code> 原图，<code>robo360_05</code>：侧视图标出离地高度，并给出 <code>OUTLIERS</code> 警告。 <button type="button" class="tlink" data-zoom-src="p2_analysis">查看 P2 完整分析图</button></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__bar"><h3>4 个真实场景的平均 <code>depth_error</code></h3><span>实测，越低越好</span></div>
+            <div class="lab__body">
+              <dl class="trio" data-x="depth"></dl>
+              <p class="ev__p">P3 回升的原因见 <a href="#gap-p5">P5</a>。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="ps__foot">
+        <dl class="qa"><dt>直接调一个 depth 模型，不就有 3D 了？</dt><dd>有了深度图，还没有尺子。原始 depth map 是相机坐标下的相对深度，Blender 要的是米制世界坐标，中间还隔着 2D 像素，三套坐标互不相认；几十万个浮点数也进不了上下文。<code>scene-3d</code> 交给 Agent 的是 Blender 直接能用的 <code>euler</code> 和 <code>lens_mm</code>，焦距带 <code>CI80</code>，背面注明 <code>!unobserved</code>。</dd></dl>
+        <a class="btn btn--line ps__go" href="#aci-p2">看 4D-ACI 怎么解 P2<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+
+    <!-- gap P3 -->
+    <div class="panel ps" role="tabpanel" id="gap-p3" aria-labelledby="t-gap-p3" tabindex="-1" hidden>
+      <header class="ps__head">
+        <p class="status"><i class="dot dot--pos"></i><span>已验证 · <span lang="en">Unbound Inversion</span></span></p>
+        <p class="panel__line">本质：Blender 只会正向渲染，不会反推参数。每试一个数要等一次完整渲染，再用眼睛判断偏没偏。</p>
+      </header>
+      <ol class="chain" aria-label="P3 裸环境的信息链">
+        <li class="chain__n"><span class="chain__k">输入</span><b>改一个数</b><small><code>g = 7.0 → 8.0</code></small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n"><span class="chain__k">工具</span><b><code>bash run_build.sh</code></b><small>完整渲染，约 5&nbsp;min</small></li>
+        <li class="chain__cut"><svg aria-hidden="true"><use href="#i-cut"/></svg><span class="brk"><b>丢失方向与幅度</b><span class="vh">：</span>没有残差、梯度、置信区间</span></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 拿到</span><b>几张截图</b><small><code>extract_frames.sh</code></small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 只能</span><b>目测：“好像还是低了点”</b><small>再改一个数，再等</small></li>
+      </ol>
+      <div class="ps__grid">
+        <div class="card lab" id="lab-p3">
+          <div class="card__bar"><h3>亲手做一次裸 Agent 盲调</h3><span>示意</span></div>
+          <div class="lab__body">
+            <div class="lab__two">
+              <label class="rng"><span>重力 <code class="plain">g</code></span><input type="range" min="5" max="15" step="0.1" value="7" data-x="g"><output data-x="gout">7.0</output></label>
+              <label class="rng"><span>弹性 <code class="plain">e</code></span><input type="range" min="0.3" max="0.95" step="0.01" value="0.6" data-x="e"><output data-x="eout">0.60</output></label>
+            </div>
+            <div class="lab__ctl lab__ctl--gap">
+              <button type="button" class="btn btn--ink" data-x="run">运行 Blender 完整渲染（+5 min）</button>
+              <button type="button" class="btn btn--line" data-x="fit" disabled>对比：4D-ACI <code class="plain">fit-4d</code></button>
+            </div>
+            <div class="lab__plot lab__plot--p3" data-x="plot"></div>
+            <p class="lkey"><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/></svg>观测到的小球高度</span><span><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h26" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="6 4"/></svg>你最近一次渲染</span><span><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h26" stroke="var(--accent)" stroke-width="2.5"/></svg>fit-4d</span></p>
+            <div class="swap">
+              <div data-x="blind">
+                <p class="clockrow"><span class="clock" data-x="clock">00:00:00</span><span data-x="count">还没有渲染</span></p>
+                <p class="nochips"><span>残差：无</span><span>梯度：无</span><span>置信区间：无</span></p>
+                <p class="lab__read lab__read--3" aria-live="polite" data-x="read">把虚线调到和空心点重合。滑块动了，曲线不会动：<strong>改完要等一次完整渲染才看得到。</strong></p>
+              </div>
+              <div data-x="solved" class="is-off" inert>
+                <div class="term"><pre tabindex="0"><code>fit-4d FIT_OK(2D)
+FAST cam=mine J=62.93864-&gt;0.73209 evals=118
+g=9.835 CI=[9.82813, 9.84163]
+e=0.8013 CI=[0.80108, 0.80161]</code></pre></div>
+                <p class="lab__read" aria-live="polite" data-x="versus"></p>
+              </div>
+            </div>
+            <p class="lab__note">小球为解析示意，目标 <code>g=9.81</code>、<code>e=0.80</code>，时钟按每次 full build 约 5 min 计。终端为 quickstart 的 CLI 原文节选：118 次评估，零渲染，整段 demo 在笔记本 CPU 上 19.8 s。参数平面里的路径为示意，只有终点来自 CLI。</p>
+          </div>
+        </div>
+        <aside class="ps__evid">
+          <div class="card">
+            <div class="card__bar"><h3>改了多少次，有多少次有依据</h3><span>P1+P2 实验臂，9 场</span></div>
+            <div class="lab__body">
+              <div class="hbars" data-x="bars"></div>
+              <dl class="pair pair--top" data-x="kpi"></dl>
+              <p class="lab__note">统计自 P1+P2 实验臂：已经有 P1、P2 工具，还没有 P3。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__bar"><h3>同一件事，换成零渲染拟合</h3><span><code>CK_04</code> 实测</span></div>
+            <div class="lab__body">
+              <p class="ev__p ev__p--0" data-x="ck04">&nbsp;</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="ps__foot">
+        <dl class="qa"><dt>Agent 不能自己写 Python / OpenCV / SciPy 来拟合吗？</dt><dd>能，而且它写了。P1+P2 实验臂里，<code>B_06</code> 一场写了 56 个一次性自测脚本，<code>robo360_05</code> 写了 40 个。麻烦在于每一场都要从零造一把尺子：先自己分割、跟踪、对齐坐标，再写优化。这把尺子没有噪声估计，也没人校准过；拟合收敛了，它分不清是参数对了，还是相机歪得刚好。<code>fit-4d</code> 把这一段固定下来，并且先验过尺子本身：锁定 holdout 上参数恢复 8/8，无误差样本误报 <code>STRUCT</code> 0/104。</dd></dl>
+        <a class="btn btn--line ps__go" href="#aci-p3">看 4D-ACI 怎么解 P3<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+
+    <!-- gap P4 -->
+    <div class="panel ps" role="tabpanel" id="gap-p4" aria-labelledby="t-gap-p4" tabindex="-1" hidden>
+      <header class="ps__head">
+        <p class="status"><i class="dot dot--warn"></i><span>研发中 · <span lang="en">Structural Collapse</span></span></p>
+        <p class="panel__line">本质：液体、碎裂、布料，Agent 认得出，也写得出 solver。卡住它的是对账：没有接口能把会分裂、会流动的东西和观测对上。</p>
+      </header>
+      <ol class="chain" aria-label="P4 裸环境的信息链">
+        <li class="chain__n"><span class="chain__k">输入</span><b>倒液体 / 碎裂 / 布料</b><small>物体数量和连通性在变</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n"><span class="chain__k">写程序</span><b>写 solver，或手抄 <code>keyframe</code></b><small>结构是 Agent 自己选的</small></li>
+        <li class="chain__cut"><svg aria-hidden="true"><use href="#i-cut"/></svg><span class="brk"><b>丢失对账</b><span class="vh">：</span>写出的结构和观测，没有东西能比</span></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 拿到</span><b>一段渲染视频</b><small>约 5 min 一次</small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 只能</span><b>目测：“看着像不像？”</b></li>
+      </ol>
+      <p class="chain__sub">接上 P3 之后仍断着：4 个结构场景 68 行判决里 54 行仍是 <code>PARAM</code>，仅 2 行 <code>STRUCT</code>（均在 <code>Z_12</code> 刚性碎片上）。</p>
+      <div class="ps__grid">
+        <div class="card lab" id="lab-p4">
+          <div class="card__bar"><h3>拧到头，判决不变（<code>B_06</code> 丝带堆叠）</h3><span>曲线示意 · 端点实测</span></div>
+          <div class="lab__body">
+            <p class="lab__ask">工具说：继续调参数。那就调。</p>
+            <label class="rng"><span><code class="plain">stiffness</code></span><input type="range" min="0" max="100" step="1" value="0" data-x="s" aria-valuetext="最低端"><output data-x="sout">低</output></label>
+            <div class="jrow">
+              <div class="jrow__n"><span class="big" data-x="j">&nbsp;</span><small>目标函数 <code class="plain">J</code></small></div>
+              <div class="jrow__p" data-x="jplot"></div>
+              <div class="jrow__v"><b><i class="dot dot--warn"></i>PARAM</b><small>“结构大致对，继续调标量”</small></div>
+            </div>
+            <p class="lab__read lab__read--3" aria-live="polite" data-x="read">从一端拖到另一端，看判决会不会变。</p>
+            <div class="vmx__h"><h4>接上 P3 之后的全部 68 行判决</h4><button type="button" class="btn btn--line" data-x="open">展开 68 行判决</button></div>
+            <div class="vmx" data-x="vmx" role="img"></div>
+            <div class="vmx__k" data-x="vkey"></div>
+            <p class="lab__note" data-x="vscope"></p>
+            <h4 class="lab__h4">分裂之前，对账恒为 0</h4>
+            <div class="sparks" data-x="sparks"></div>
+            <p class="lab__note"><code>check-4d</code> 内部读数 <code>DYN IoU(t)</code>，不是官方分数。物体分裂之前，参考掩膜是空的，这一段写成什么都记 0。</p>
+          </div>
+        </div>
+        <aside class="ps__evid">
+          <div class="card" id="ev-p4">
+            <div class="card__bar"><h3>两个真实结果</h3>
+              <div class="seg seg--s" role="radiogroup" aria-label="场景" data-x="scene">
+                <button type="button" role="radio" aria-checked="true" data-v="physics_iq_06">倒液体</button><button type="button" role="radio" aria-checked="false" data-v="Z_12">西瓜炸裂</button>
+              </div>
+            </div>
+            <div class="lab__body">
+              <a class="shots2" data-x="shots" href="#gallery-physics_iq_06">
+                <span><i></i><b>Reference</b></span><span><i></i><b>P1+P2+P3</b></span>
+              </a>
+              <p class="lab__tag"><code class="plain" data-x="sid">physics_iq_06</code> · 点画面看重建对比</p>
+              <dl class="trio" data-x="arms"></dl>
+              <dl class="facts" data-x="facts"></dl>
+              <p class="ev__p ev__p--lock" data-x="say"></p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__bar"><h3>为什么 P3 会说成 <code>PARAM</code></h3></div>
+            <div class="lab__body">
+              <p class="ev__p ev__p--0">残差集中在一个时间窗，才判 <code>STRUCT</code>；残差分散在全程，就判 <code>PARAM</code>。表示方式选错时，误差恰好是摊在全程的，于是“换个结构”被读成了“继续调参数”。 <a class="tlink" href="#aci-p3">看六种判决</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="ps__foot">
+        <dl class="qa"><dt>换一个更强的模型，它不就知道该用流体了吗？</dt><dd>它已经知道了。<code>physics_iq_06</code> 里 Agent 写的是浅水方程 solver 加粒子耦合，<code>t_rex_02</code> 里是 PBD 布料，<code>Z_12</code> 里是分层碎裂的瓜皮和果肉。写得出来，<code>physics_iq_06</code> 的总分还是掉到了 Baseline 以下。它缺的是一种量法，能量出自己写的 solver 和视频差在哪里。</dd></dl>
+        <a class="btn btn--line ps__go" href="#aci-p45">看 P4 的症状与研发计划<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
+
+    <!-- gap P5 -->
+    <div class="panel ps" role="tabpanel" id="gap-p5" aria-labelledby="t-gap-p5" tabindex="-1" hidden>
+      <header class="ps__head">
+        <p class="status"><i class="dot dot--open"></i><span>下一步 · <span lang="en">Slow, Unattributed Feedback</span></span></p>
+        <p class="panel__line">本质：分数是给排行榜用的，只说谁高谁低。Agent 要的是下一步改哪里，等约 5 min 换来的反馈却把轮廓、轨迹、深度全平均掉了。</p>
+      </header>
+      <ol class="chain" aria-label="P5 裸环境的信息链">
+        <li class="chain__n"><span class="chain__k">输入</span><b>改一处代码</b></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n"><span class="chain__k">工具</span><b>full build</b><small>约 5 min 一次</small></li>
+        <li class="chain__cut"><svg aria-hidden="true"><use href="#i-cut"/></svg><span class="brk"><b>丢失归因</b><span class="vh">：</span>哪一项、哪一帧、变好还是变差</span></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 拿到</span><b>视频，至多一个总分</b><small><code>0.7793 → 0.7568</code></small></li>
+        <li class="chain__a" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg></li>
+        <li class="chain__n is-agent"><span class="chain__k">Agent 只能</span><b>猜：回滚，还是保留？</b></li>
+      </ol>
+      <div class="ps__grid">
+        <div class="card lab" id="lab-p5">
+          <div class="card__bar"><h3>总分跷跷板：这次修改，你回滚还是保留？</h3><span><code>robo360_05</code> 实测 · 相对 P1+P2</span></div>
+          <div class="lab__body">
+            <p class="lab__note lab__note--top">实际运行中真值完全隔离，Agent 连总分也看不到，手里只有渲染视频；下面按最宽松假设：就算有人把总分告诉你。</p>
+            <div class="lab__ctl lab__ctl--split">
+              <p class="big" data-x="total">&nbsp;</p>
+              <div class="seg seg--s" role="radiogroup" aria-label="视角" data-x="view">
+                <button type="button" role="radio" aria-checked="true" data-v="score">裸 Agent 看到的</button><button type="button" role="radio" aria-checked="false" data-v="parts">分维度归因</button>
+              </div>
+            </div>
+            <p class="lab__ask" data-x="ask">这次修改让总分降了。你会怎么做？</p>
+            <div class="lab__ctl" data-x="choice">
+              <button type="button" class="btn btn--line" aria-pressed="false" data-v="back">回滚这次修改</button>
+              <button type="button" class="btn btn--line" aria-pressed="false" data-v="keep">保留，继续改别处</button>
+              <button type="button" class="btn btn--line" aria-pressed="false" data-v="none">不知道</button>
+            </div>
+            <div class="view view--dv">
+              <div data-x="parts" inert>
+                <div class="dv" data-x="dv"></div>
+                <p class="lab__note" data-x="why"></p>
+              </div>
+              <div class="veil" data-x="veil"><span>裸环境只给这一个数</span></div>
+            </div>
+            <p class="lab__read lab__read--3" aria-live="polite" data-x="read">先选一个，再看这个数里面藏了什么。</p>
+          </div>
+        </div>
+        <aside class="ps__evid">
+          <div class="card">
+            <div class="card__bar"><h3>又慢：一场 6 h，能看几次反馈</h3><span>P1+P2 实验臂，9 场</span></div>
+            <div class="lab__body">
+              <div class="slots" data-x="slots" role="img"></div>
+              <p class="ev__p" data-x="slow"></p>
+              <p class="ev__p">而且 <code>robo360_05</code> 掉得最多的是深度，原视角视频里恰好最看不出来。</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__bar"><h3>又糊：小改动会淹在波动里</h3></div>
+            <div class="lab__body"><p class="ev__p ev__p--0">同一设置重跑一次，总分会有约 0.01 的出入。和 Baseline 比，这一场是 <span data-x="base"></span>，这点差别看不出任何方向。</p></div>
+          </div>
+        </aside>
+      </div>
+      <div class="ps__foot">
+        <dl class="qa"><dt>把总分直接给 Agent 当反馈，让它自己爬坡呢？</dt><dd>三个原因走不通。第一，评分要用隐藏的真值，运行中交给 Agent 就是泄漏。第二，就算给了，一个标量指不出位置：上面的 −2.25 pp 里，藏着 <code>dynamic_iou</code> 的 +34.5 和 <code>geo25d</code> 的 −10.7。第三，同一设置重跑，总分自己就有约 0.01 的波动，小步改动会淹在里面。Agent 需要的是不碰真值、按轮廓、轨迹、光流、深度分开报的对账，再加一条不用等整段渲染的预览通道。</dd></dl>
+        <a class="btn btn--line ps__go" href="#aci-p45">看 P5 的现状与研发计划<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -235,6 +577,7 @@
     <!-- P1 -->
     <div class="panel" role="tabpanel" id="aci-p1" aria-labelledby="t-p1" tabindex="-1">
       <p class="panel__line">把整段视频测完，压成一张 Agent 一眼能读的节拍表。</p>
+      <p class="ps__back"><a class="tlink" href="#gap-p1">← 先看裸 Agent 在 P1 卡在哪</a></p>
       <div class="duo">
         <div class="card sim" id="sim">
           <div class="card__bar"><h3>Raw Environment 与 4D-ACI：同样 8 帧，抽在哪里</h3><span><code>CK_04</code></span></div>
@@ -297,6 +640,7 @@ depth/ΔZ → scene-3d; !unobserved: textureless interiors
     <!-- P2 -->
     <div class="panel" role="tabpanel" id="aci-p2" aria-labelledby="t-p2" tabindex="-1" hidden>
       <p class="panel__line">给单目视频一把 3D 尺子，再绕到侧面检查一遍。</p>
+      <p class="ps__back"><a class="tlink" href="#gap-p2">← 先看裸 Agent 在 P2 卡在哪</a></p>
       <div class="duo">
         <div class="duo__l">
           <div class="card raw">
@@ -363,6 +707,7 @@ TRUST pose MID | scale=moge3_metric_est
     <!-- P3 -->
     <div class="panel" role="tabpanel" id="aci-p3" aria-labelledby="t-p3" tabindex="-1" hidden>
       <p class="panel__line">Agent 写物理模型，工具负责拟合，并说清楚剩下的误差该怪谁。</p>
+      <p class="ps__back"><a class="tlink" href="#gap-p3">← 先看裸 Agent 在 P3 卡在哪</a></p>
       <div class="duo">
         <div class="duo__l">
           <div class="card raw">
@@ -474,6 +819,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
     <!-- P4-P5 -->
     <div class="panel" role="tabpanel" id="aci-p45" aria-labelledby="t-p45" tabindex="-1" hidden>
       <p class="panel__line">两道断层还没补上。下面写的是已经测到的症状和接下来要做的事。</p>
+      <p class="ps__back"><a class="tlink" href="#gap-p4">← 先看 P4 结构坍塌</a><a class="tlink" href="#gap-p5">← 先看 P5 反馈又慢又糊</a></p>
       <div class="duo duo--even">
         <article class="card plan">
           <p class="plan__s"><i class="dot dot--warn"></i>研发中 · 规划中</p>
@@ -583,7 +929,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       <div class="duo duo--even">
         <article class="card plan">
           <h4><code>physics_iq_06</code>：液体不是调参能解决的（→ P4）</h4>
-          <p>Baseline 0.6969，P1+P2 0.7116，P1+P2+P3 0.6722。<code>flow</code> 从 0.203 一路降到 0.126。固定拓扑的模型表示不了倒出来的液体，越拟合越偏。</p>
+          <p>Baseline 0.6969，P1+P2 0.7116，P1+P2+P3 0.6722。<code>flow</code> 从 0.203 降到 0.126。Agent 写出了浅水方程 solver，但现有接口缺乏对分裂、流动的动态对账与结构诊断，分裂前 40% 帧对账恒为 0，只能继续当成参数问题去调。</p>
           <table class="nums" data-mini="physics_iq_06"></table>
         </article>
         <article class="card plan">

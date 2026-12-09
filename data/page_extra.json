@@ -156,6 +156,44 @@
   "uniform": [0, 14, 28, 42, 57, 71, 85, 99],
   "chosen": [0, 9, 17, 25, 35, 52, 70, 99]
  },
+ "problem_studio": {
+  "p1": {
+   "budgets": [6, 8, 12, 16],
+   "default_budget": 8,
+   "hit_tol_frames": 1,
+   "sprite": {"src": "assets/figures/ck04_sprite.jpg", "cols": 10, "rows": 10, "cell": [96, 54]},
+   "relabel": {"scene": "piq_11", "object": "launch_tube", "dynamic": {"overall": 0.699696, "dynamic_iou": 0.083153}, "static": {"overall": 0.850615, "dynamic_iou": 0.974396}, "source": "Baseline 运行，只把 launch_tube 改成静态后重评分，渲染不变"}
+  },
+  "p2": {
+   "illustrative": true,
+   "cam_height_m": 0.746,
+   "tilt_deg": 36.0,
+   "obj_dist_m": 0.873,
+   "obj_wh_m": [0.178, 0.43],
+   "source": "robo360_05 scene-3d 输出"
+  },
+  "p3": {
+   "illustrative_sim": {"h0_m": 1.0, "fps": 24, "frames": 48},
+   "truth": {"g": 9.81, "e": 0.8},
+   "init": {"g": 7.0, "e": 0.6},
+   "bounds": {"g": [5, 15], "e": [0.3, 0.95]},
+   "fit": {"g": 9.8348, "e": 0.8013, "evals": 118},
+   "build_min": 5,
+   "budget_h": 6,
+   "trace": {"scope": "P1+P2 实验臂，9 场", "unbound_edits": 120, "bound_edits": 29, "full_builds": 50, "oneoff_scripts": 150}
+  },
+  "p4": {
+   "knob": {"scene": "B_06", "name": "stiffness", "J": [3545, 3560], "minutes": 276, "builds": 49, "param_lines": 21},
+   "verdicts": {"counts": {"PARAM": 54, "AMBIG": 7, "UNOBS": 5, "STRUCT": 2}, "scope": "P1+P2+P3 实验臂 · 4 个结构复杂场景（68 行判决）：physics_iq_06、Z_12、B_06、aloha_01。STRUCT 的 2 行都落在 Z_12 的一块刚性碎片上。"},
+   "sparks": [{"scene": "physics_iq_06", "bins": "0000002445566666", "pct": 40, "zero": 96, "total": 240}, {"scene": "B_06", "bins": "0000000265555555", "pct": 48, "zero": 126, "total": 260}, {"scene": "Z_12", "bins": "0000222333333333", "pct": 23, "zero": 19, "total": 81}],
+   "cases": {"physics_iq_06": {"facts": [["光流 flow（P1+P2+P3）", "0.126"], ["世界在动、视频没动的时段", "37%"], ["分裂之前对账恒为 0 的时段", "40%"]], "say": "9 场中唯一低于 Baseline 的场景。Agent 写了浅水方程 solver，却没有接口告诉它差在哪里。"}, "Z_12": {"facts": [["geo3d / dynamic_iou（P1+P2+P3）", "0.992 / 0.394"], ["世界在动、视频没动的时段", "46%"], ["第 15 帧动态面积，预测 / 观测", "36.8×"]], "say": "3D 几何几乎满分，碎片却飞得太多太远。总分高于 Baseline，低于 P1+P2。"}}
+  },
+  "p5": {
+   "scene": "robo360_05",
+   "dyn2d_parts": [["dynamic_iou", [0.347381, 0.691941]], ["flow_distribution", [0.648093, 0.611157]], ["track2d_dtw", [0.6893, 0.462]]],
+   "budget": {"hours": 6, "build_min": 5, "builds": 50, "scenes": 9}
+  }
+ },
  "video_geometry": {
   "w": 1280,
   "header": 62,
