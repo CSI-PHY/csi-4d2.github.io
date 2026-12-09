@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF9F6">
+<title>CSI-4D2 · 4D-ACI + physloop</title>
+<meta name="description" content="把单目视频变成 Agent 读得懂的测量，再用它检查 Agent 写出的 4D 世界。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSI-4D2 · 4D-ACI + physloop">
+<meta property="og:description" content="Observation-Bound Agent-Computer Interface for Programmatic 4D Reconstruction">
+<meta property="og:url" content="https://csi-phy.github.io/csi-4d2.github.io/">
+<meta property="og:image" content="https://csi-phy.github.io/csi-4d2.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="./styles.css">
+<link rel="preload" href="./data/site_data.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/page_extra.json" as="fetch" crossorigin>
+<script src="./app.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .92.5l8-5.2a.6.6 0 0 0 0-1l-8-5.2a.6.6 0 0 0-.92.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 2.5h2.8v11H4zM9.2 2.5H12v11H9.2z" fill="currentColor"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 16 16"><path d="M3 7.2V6.5a2.5 2.5 0 0 1 2.5-2.5H12M10 1.8 12.2 4 10 6.2M13 8.8v.7a2.5 2.5 0 0 1-2.5 2.5H4M6 14.2 3.8 12 6 9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15M15.5 5.5 19 9M20 15H5M8.5 18.5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 4h7v7M11.5 4.5 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="#top">CSI-4D2</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#top">概览</a>
+      <a href="#gaps">五道断层</a>
+      <a href="#aci">4D-ACI</a>
+      <a href="#gallery">重建对比</a>
+      <a href="#results">实验结果</a>
+      <a href="#reproduce">复现</a>
+    </nav>
+    <details class="nav__menu">
+      <summary>目录</summary>
+      <nav class="nav__panel" aria-label="目录">
+        <a href="#top">概览</a>
+        <a href="#gaps">五道断层</a>
+        <a href="#aci">4D-ACI</a>
+        <a href="#gallery">重建对比</a>
+        <a href="#results">实验结果</a>
+        <a href="#reproduce">复现</a>
+      </nav>
+    </details>
+    <a class="btn btn--line nav__code" href="https://github.com/CSI-PHY/CSI-4D2">Code<svg class="ic"><use href="#i-out"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__head">
+      <div>
+        <p class="status"><i class="dot dot--pos"></i>P1 + P2 + P3 已验证 · P4 / P5 研发中</p>
+        <h1>CSI-4D2</h1>
+        <p class="hero__sub" lang="en">Observation-Bound Agent-Computer Interface for Programmatic 4D Reconstruction</p>
+      </div>
+      <div>
+        <p class="lead">给 Agent 一段单目视频，它要写出一个能运行的 4D 世界。<code>4D-ACI</code> 把视频变成 Agent 读得懂的测量，再拿这些测量检查它写出的每一版世界。</p>
+        <p class="hero__cta">
+          <a class="btn btn--main" href="https://github.com/CSI-PHY/CSI-4D2">GitHub 代码库<svg class="ic"><use href="#i-out"/></svg></a>
+          <a class="tlink" href="#reproduce" data-open="agent">AI Agent 一键配置</a>
+          <a class="tlink" href="#score-table">结果总表</a>
+          <a class="tlink" href="#bibtex">BibTeX</a>
+        </p>
+      </div>
+    </div>
+
+    <dl class="kpis" id="hero-kpis" aria-label="关键结果">
+      <div><dt><b>8 个非流体场景，相对 Baseline 提升</b><span data-k="h1s"></span></dt><dd data-k="h1">&nbsp;</dd></div>
+      <div><dt><b><code>CK_04</code> 单场最高分</b><span data-k="h2s"></span></dt><dd data-k="h2">&nbsp;</dd></div>
+      <div><dt><b>场景采纳 <code>fit-4d</code></b><span data-k="h3s"></span></dt><dd data-k="h3">&nbsp;</dd></div>
+      <div><dt><b>zero-LLM L1 holdout</b><span>参数恢复 · STRUCT precision · 误报</span></dt><dd class="is-long" data-k="h4">&nbsp;</dd></div>
+    </dl>
+
+    <figure class="stage" id="stage-hero" aria-label="重建对比视频"></figure>
+    <p class="cap">刻度 E1–E6 是 <code>video-timeline</code> 从 <code>CK_04</code> 这段视频测出的事件。Agent 动手写代码前，先读到的就是它们。</p>
+  </div>
+</section>
+
+<!-- Gaps -->
+<section class="sec" id="gaps">
+  <div class="wrap">
+    <h2>代码 Agent 为什么写不好 4D 世界</h2>
+    <p class="lead">改代码时，报错会告诉 Agent 哪一行出了问题。重建 4D 世界时，它看到的是连续像素，写出的是离散代码，中间没有接口告诉它差在哪里。</p>
+
+    <div class="versus">
+      <div class="versus__row">
+        <h3>SWE-agent</h3>
+        <span class="versus__a">文本代码</span><svg class="versus__x"><use href="#i-swap"/></svg><span class="versus__b">文本报错</span>
+        <p>同一种语言，错误定位到行号</p>
+      </div>
+      <div class="versus__row is-ours">
+        <h3>Programmatic 4D</h3>
+        <span class="versus__a">连续时空像素 + 3D 物理</span><svg class="versus__x"><use href="#i-swap"/></svg><span class="versus__b">离散程序代码</span>
+        <p>两种语言，反馈是一段渲染视频</p>
+      </div>
+    </div>
+
+    <table class="gaps">
+      <caption class="vh">五道系统性断层</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">断层</th><th scope="col">裸 Agent 的表现</th><th scope="col">实测症状</th><th scope="col">状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="g-id">P1</td>
+          <th scope="row"><a href="#aci-p1">时序盲</a><small lang="en">Temporal Blindness</small></th>
+          <td class="g-a" data-h="裸 Agent 的表现">几百帧视频只看十几张截图，抓不准撞击帧、起止帧，也分不清谁在动</td>
+          <td class="g-b" data-h="实测症状"><code>piq_11</code>：把发球器标成动态，总分 0.6997；只改这一个标签重新评分，变成 0.8506</td>
+          <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
+        </tr>
+        <tr>
+          <td class="g-id">P2</td>
+          <th scope="row"><a href="#aci-p2">单目 3D 失明</a><small lang="en">Single-View 3D Ambiguity</small></th>
+          <td class="g-a" data-h="裸 Agent 的表现">从一张 2D 图猜焦距、位姿和尺寸，正面看着对，侧面漂浮、穿模</td>
+          <td class="g-b" data-h="实测症状">4 个真实场景平均 <code>depth_error</code> 0.381；接上 P1+P2 后 0.275</td>
+          <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
+        </tr>
+        <tr>
+          <td class="g-id">P3</td>
+          <th scope="row"><a href="#aci-p3">盲猜参数</a><small lang="en">Unbound Inversion</small></th>
+          <td class="g-a" data-h="裸 Agent 的表现">改一个数，等约 5&nbsp;min 渲染，再用眼睛判断偏没偏</td>
+          <td class="g-b" data-h="实测症状">9 场共 50 次 full build；缺少测量依据的代码修改 120 次，有依据的 29 次</td>
+          <td class="g-s"><i class="dot dot--pos"></i>已验证</td>
+        </tr>
+        <tr>
+          <td class="g-id">P4</td>
+          <th scope="row"><a href="#aci-p45">结构坍塌</a><small lang="en">Structural Collapse</small></th>
+          <td class="g-a" data-h="裸 Agent 的表现">遇到液体、碎裂、布料，把复杂动态简化成刚体，或手抄大段 <code>keyframe</code></td>
+          <td class="g-b" data-h="实测症状"><code>physics_iq_06</code> 倒液体：<code>flow</code> 仅 0.126，9 场中唯一低于 Baseline</td>
+          <td class="g-s"><i class="dot dot--warn"></i>研发中</td>
+        </tr>
+        <tr>
+          <td class="g-id">P5</td>
+          <th scope="row"><a href="#aci-p45">反馈又慢又糊</a><small lang="en">Slow, Unattributed Feedback</small></th>
+          <td class="g-a" data-h="裸 Agent 的表现">只知道总分低，不知道丢在轮廓、深度还是哪一帧</td>
+          <td class="g-b" data-h="实测症状"><code>robo360_05</code>：2D 轮廓变准、深度变差，两者抵消，总分看不出来</td>
+          <td class="g-s"><i class="dot dot--open"></i>下一步</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">P3 一行统计自 P1+P2 实验臂。</p>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="sec" id="architecture">
+  <div class="wrap">
+    <h2>把工具接上，和把接口做对，是两件事</h2>
+    <p class="lead">暴露模型 API 只是把原始输出搬给 Agent。<code>4D-ACI</code> 决定它读到什么，<code>physloop</code> infra 保证读到的东西可缓存、可替换、可对账。</p>
+
+    <table class="cmp">
+      <caption class="vh">Naive Tool Wrapping 与 4D-ACI + physloop Infra 对照</caption>
+      <thead><tr><td></td><th scope="col">Naive Tool Wrapping</th><th scope="col">4D-ACI + physloop Infra</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">输出</th>
+          <td class="no" data-h="Naive Tool Wrapping"><svg class="ic"><use href="#i-no"/></svg><span class="vh">不足：</span>几万行 tracker 坐标、没有标尺的 depth map、上百张 PNG，直接撑爆上下文</td>
+          <td class="ok" data-h="4D-ACI + physloop Infra"><svg class="ic"><use href="#i-ok"/></svg><span class="vh">做法：</span><strong>Progressive Disclosure</strong>16 行摘要 → ≤16 行数字表 → ≤6 格局部放大，按需展开</td></tr>
+        <tr><th scope="row">坐标</th>
+          <td class="no" data-h="Naive Tool Wrapping"><svg class="ic"><use href="#i-no"/></svg><span class="vh">不足：</span>2D 像素、相机相对深度、Blender 米制坐标，三套尺子互不相认</td>
+          <td class="ok" data-h="4D-ACI + physloop Infra"><svg class="ic"><use href="#i-ok"/></svg><span class="vh">做法：</span><strong>Shared ref ↔ world Frame</strong><code>obs/</code> 与 <code>world/</code> 走同一个投影算子，可以直接叠图、算残差</td></tr>
+        <tr><th scope="row">模型</th>
+          <td class="no" data-h="Naive Tool Wrapping"><svg class="ic"><use href="#i-no"/></svg><span class="vh">不足：</span>每问一次重跑一次 GPU，且绑死在某个模型上</td>
+          <td class="ok" data-h="4D-ACI + physloop Infra"><svg class="ic"><use href="#i-ok"/></svg><span class="vh">做法：</span><strong>Pluggable Backends</strong>感知只算一次写入只读缓存；<code>MoGe-3 ⇄ Marigold / VDA</code> 随时替换，命令不变</td></tr>
+        <tr><th scope="row">闭环</th>
+          <td class="no" data-h="Naive Tool Wrapping"><svg class="ic"><use href="#i-no"/></svg><span class="vh">不足：</span>只能读参考视频，Agent 写出的世界没人检查</td>
+          <td class="ok" data-h="4D-ACI + physloop Infra"><svg class="ic"><use href="#i-ok"/></svg><span class="vh">做法：</span><strong>Agent ↻ world/</strong>每次 build 后自动和 <code>obs/</code> 对账，指出下一步改什么</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="fig fig--arch">
+      <div class="fig__bar">
+        <span>4D-ACI + physloop 架构</span>
+        <div class="seg seg--s" role="radiogroup" aria-label="架构图语言" id="arch-lang">
+          <button type="button" role="radio" aria-checked="true" data-v="cn">中文版</button>
+          <button type="button" role="radio" aria-checked="false" data-v="en">English</button>
+        </div>
+      </div>
+      <button class="zoom" type="button" data-zoom id="arch-btn" aria-label="放大架构图">
+        <img id="arch-img" src="./assets/figures/architecture_cn.png" width="1344" height="756" loading="lazy" decoding="async" data-fig="architecture_cn" alt="架构图从视频输入开始，依次展示观测、写程序、参数反演和验证，再将反馈送回 Agent。">
+      </button>
+      <figcaption data-lang="cn">4D-ACI + physloop 总览。P1–P3 的 9 个 primitives 已实现，<code>check-4d</code> 归在 P3；图中标注的 Synthesize (P4) 与 Verify (P5) 表示最终分工，目前仍在研发。点击放大。</figcaption>
+      <figcaption data-lang="en" hidden>4D-ACI + physloop 总览（英文版）。P1–P3 的 9 个 primitives 已实现，<code>check-4d</code> 归在 P3；图中标注的 Solves P4 &amp; P5 与 <code>via-points</code> 表示最终分工，目前仍在研发。点击放大。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ACI -->
+<section class="sec" id="aci">
+  <div class="wrap">
+    <h2>9 个 typed primitives</h2>
+    <p class="lead">三个问题，每个三条命令。每条命令只读冻结的 <code>obs/</code> 缓存，文本输出 ≤480 tokens，用法错了会直接告诉 Agent 怎么改。</p>
+
+    <div class="tabs" role="tablist" aria-label="4D-ACI primitives" id="aci-tabs">
+      <button type="button" role="tab" id="t-p1" aria-controls="aci-p1" aria-selected="true" data-tab="p1">P1 · 看清时间</button>
+      <button type="button" role="tab" id="t-p2" aria-controls="aci-p2" aria-selected="false" data-tab="p2">P2 · 量准空间</button>
+      <button type="button" role="tab" id="t-p3" aria-controls="aci-p3" aria-selected="false" data-tab="p3">P3 · 反演参数</button>
+      <button type="button" role="tab" id="t-p45" aria-controls="aci-p45" aria-selected="false" data-tab="p45">P4–P5 · 前沿</button>
+    </div>
+
+    <!-- P1 -->
+    <div class="panel" role="tabpanel" id="aci-p1" aria-labelledby="t-p1" tabindex="-1">
+      <p class="panel__line">把整段视频测完，压成一张 Agent 一眼能读的节拍表。</p>
+      <div class="duo">
+        <div class="card sim" id="sim">
+          <div class="card__bar"><h3>Raw Environment 与 4D-ACI：同样 8 帧，抽在哪里</h3><span><code>CK_04</code></span></div>
+          <div class="sim__body">
+            <div class="seg" role="radiogroup" aria-label="抽帧方式" id="sim-seg">
+              <button type="button" role="radio" aria-checked="true" data-v="uniform">均匀抽 8 帧</button>
+              <button type="button" role="radio" aria-checked="false" data-v="chosen">看过 timeline 再抽</button>
+            </div>
+            <div class="sim__plot" id="sim-plot"></div>
+            <p class="sim__read" id="sim-read" aria-live="polite"><strong>命中 0/3 次撞击。</strong>最近的一帧也差 3.4 帧以上。</p>
+          </div>
+        </div>
+        <div class="term">
+          <div class="term__bar"><h3>4D-ACI</h3><span>CLI 原文 · CK_04 timeline.txt</span><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>[CK_04 100f@24fps 1280x720 | px,px/f,y↓ | dis+cotracker3]
+OBJ A f0–99 @(556,236) area=8.2% vmax=3.9
+spd A f0–99 ▂▄▅█|▅▃▂|▁▃▅|▃▁|▂▃▅▁▃▄▄▄▅|▁|▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁· (|=event)
+SEG A 0–9 ay=+0.65±0.05 rms=0.76px
+SEG A 10–24 ay=+0.65±0.01 rms=0.26px
+SEG A 25–35 ay=+0.68±0.02 rms=0.36px
+SEG A 37–51 ay=-0.07±0.02 rms=0.55px
+E1 IMPACT t=9.31 A vy +7.3→-5.1 e=0.70 HI
+E2 APEX t=17.23 A HI
+E3 IMPACT t=24.56 A vy +4.7→-3.5 e=0.73 HI
+E4 APEX t=29.61 A HI
+E5 IMPACT t=52.01 A vx +5.6→-0.3 e=0.05 MID
+E6 SETTLE t=56.00 A HI
+more (+1 obj +2 seg): use --all for full list
+depth/ΔZ → scene-3d; !unobserved: textureless interiors
+[t1 | objs A,B | 6 evt total (0 LOW) | zoom 0/12 | next: track-read --obj A]</code></pre>
+        </div>
+      </div>
+      <div class="scroll"><table class="prims">
+        <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>video-timeline</code></th><td>先看全局：谁在动、何时撞、多快</td><td>约 16 行 / 200 tokens，开局预填</td><td><code>OBJ</code> <code>spd</code> <code>SEG</code> <code>E1..En</code></td></tr>
+          <tr><th scope="row"><code>track-read</code></th><td>再查数字：逐帧坐标、速度、间距</td><td>每次 ≤16 行</td><td><code>cx cy vx vy</code> <code>--pair</code> <code>--pt</code></td></tr>
+          <tr><th scope="row"><code>frame-zoom</code></th><td>最后看图：只放大事件附近</td><td>≤6 格/次，12 次/场</td><td><code>raw / mask / flow / diff / trail</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="evid">
+        <figure class="fig">
+          <button class="zoom zoom--crop" type="button" data-zoom aria-label="放大 P1 分析图">
+            <img src="./assets/figures/p1_analysis.png" width="4200" height="2640" loading="lazy" decoding="async" data-fig="p1_analysis" alt="四个面板展示配对家族分数、CK_04 随帧变化的轨迹、九场时序工具调用与五场真实场景的动静错拍。">
+          </button>
+          <figcaption>左：裸 Agent 的外观分和几何分不低，动态分明显掉队；合成场景 <code>dyn3d</code> 从 0.612 升到 0.808（图中 C1 即 P1+P2，n=4）。右：<code>CK_04</code> 的轨迹拟合与抽帧位置。点击看全图；全图左下角 <code>fit-4d</code> 0/4 是早期版本的记录，本轮为 9/9。</figcaption>
+        </figure>
+        <div class="why">
+          <h3>为什么这是 ACI</h3>
+          <ul>
+            <li><strong>先粗后细</strong>几万 token 的视频先变成约 200 token 的摘要，要细节再查。</li>
+            <li><strong>不确定就写出来</strong>加速度带误差，事件标 <code>HI / MID / LOW</code>，测不准的区域注明 <code>!unobserved</code>。</li>
+            <li><strong>Agent 能纠正 CV</strong>分割拆碎了可以 <code>--merge</code>，漏检了可以 <code>--seed</code>。</li>
+            <li><strong>自带下一步</strong>每次输出以 <code>next:</code> 结尾。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="panel" role="tabpanel" id="aci-p2" aria-labelledby="t-p2" tabindex="-1" hidden>
+      <p class="panel__line">给单目视频一把 3D 尺子，再绕到侧面检查一遍。</p>
+      <div class="duo">
+        <div class="duo__l">
+          <div class="card raw">
+            <div class="card__bar"><h3>Raw Environment</h3><span>示意</span></div>
+<pre tabindex="0"><code>$ ffmpeg -i reference.mp4 -vf fps=1 frame_%02d.png
+# 看图估计：焦距大概 50 mm？俯角 30° 左右？
+bpy.ops.object.camera_add(location=(0, -1.0, 0.8))
+$ bash run_build.sh
+# 正面看着差不多，就当对了。侧面没有看。</code></pre>
+          </div>
+          <div class="why">
+            <h3>为什么这是 ACI</h3>
+            <ul>
+              <li><strong>直接说 Blender 的语言</strong>给 <code>euler</code>、<code>lens_mm</code>，不用 Agent 换算坐标系。</li>
+              <li><strong>盲区写在输出里</strong>焦距带 <code>CI80</code>，细长物体标 <code>THIN_UNRESOLVED</code>，背面注明看不见。</li>
+              <li><strong>双向查询</strong>像素可以落到 3D 平面，3D 点也能投回像素。</li>
+              <li><strong>防止正面骗人</strong>验收强制包含侧视和俯视。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="term">
+          <div class="term__bar"><h3>4D-ACI</h3><span>CLI 原文 · robo360_05 scene3d.txt</span><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>[240f@24fps 1280x960 | moge3 8kf | m]
+CAM fx,fy=1.49e+03,1.49e+03 cx,cy=640,480 fov_x=46.4deg CI80=[20.4,72.4]deg
+POSE Z-up loc=0.0195,-0.83,0.746 tilt_down=36.0deg
+Blender euler xyz=53.8,-4.8,0 lens_mm=42.01 AUTO sensor 36
+PLANES P0 SUPPORT 0.0deg | P1 RAMP 2.2deg | P2 RAMP 61.1deg
+STATIC
+OBJ xy@f0 X,Y(front) h_bot WxH dist near state
+A 438,214 -0.0726,0.0429 -0.00157 0.178,0.43 0.952 1 front shell
+B 574,654 0.0334,-0.0931 0.0246 0.132,0.056 0.996 2 front shell
+C 226,618 N/A N/A N/A N/A N/A THIN_UNRESOLVED
+TRUST pose MID | scale=moge3_metric_est
+!unobserved: back sides, thickness; front shell only
+[s3d | probe-3d --ray x,y@f --z 0 | --xyz X,Y,Z@f | check-3d]</code></pre>
+        </div>
+      </div>
+      <div class="scroll"><table class="prims">
+        <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>scene-3d</code></th><td>定相机、地面和物体位置</td><td>约 13 行，开局预填</td><td><code>fov_x CI80</code> <code>POSE</code> <code>PLANES</code> <code>lens_mm</code></td></tr>
+          <tr><th scope="row"><code>probe-3d</code></th><td>点哪测哪：2D→3D 或 3D→2D</td><td>秒级，读缓存</td><td><code>--pt</code> <code>--ray</code> <code>--xyz</code> <code>--obj</code></td></tr>
+          <tr><th scope="row"><code>check-3d</code></th><td>四视图验收：原视角、俯视、侧视、斜视</td><td>12 张/场</td><td><code>s_raw</code> <code>OUTLIERS</code> 离地高度</td></tr>
+        </tbody>
+      </table></div>
+      <div class="evid evid--p2">
+        <figure class="fig">
+          <button class="zoom" type="button" data-zoom aria-label="放大 check-3d 原图">
+            <img src="./assets/figures/p2_check3d_robo360.png" width="512" height="512" loading="lazy" decoding="async" data-fig="p2_check3d_robo360" alt="check-3d 输出的四视图：原视角、俯视、侧视、斜视，侧视图标出物体离地高度并给出 OUTLIERS 警告。">
+          </button>
+          <figcaption><code>check-3d</code> 原图，<code>robo360_05</code>：侧视图标出离地高度，并给出 <code>OUTLIERS</code> 警告。</figcaption>
+        </figure>
+        <div class="card chartcard">
+          <h3>接上 P1+P2，4 个真实场景的深度误差全部下降</h3>
+          <div class="legend" data-legend></div>
+          <div class="chart" id="chart-depth"></div>
+          <p>4 场均值：Baseline 0.381，P1+P2 0.275，P1+P2+P3 0.367。P3 只拟合 2D 线索，深度出现回升，见<a href="#failures">结果一节的边界说明</a>。</p>
+        </div>
+      </div>
+      <p class="note">默认 backend <code>MoGe-3</code> 与 benchmark 的 <code>geo25d</code> 评分同源，这部分增益可能偏高；独立 backend 的消融尚未完成。
+        <button type="button" class="tlink" data-zoom-src="p2_analysis">查看 P2 完整分析图</button></p>
+    </div>
+
+    <!-- P3 -->
+    <div class="panel" role="tabpanel" id="aci-p3" aria-labelledby="t-p3" tabindex="-1" hidden>
+      <p class="panel__line">Agent 写物理模型，工具负责拟合，并说清楚剩下的误差该怪谁。</p>
+      <div class="duo">
+        <div class="duo__l">
+          <div class="card raw">
+            <div class="card__bar"><h3>Raw Environment</h3><span>示意</span></div>
+<pre tabindex="0"><code># motion.py:  g = 7.0  →  8.0
+$ bash run_build.sh            # 等约 5 min
+$ bash extract_frames.sh 0,13,23,33
+# 弹得好像还是低了点，再调大试试。
+# 是参数错，相机歪，还是模型本身不对？不知道。</code></pre>
+          </div>
+          <div class="why">
+            <h3>为什么这是 ACI</h3>
+            <ul>
+              <li><strong>只准反演标量</strong>最多 6 个。想塞进一张 keyframe 表，会直接报 <code>TABLE_PARAM</code>。</li>
+              <li><strong>判决就是路由</strong>六种结果对应六种动作。</li>
+              <li><strong>不把 2D 当 3D</strong>成功也只叫 <code>FIT_OK(2D)</code>。</li>
+              <li><strong>观测与代码隔离</strong>Agent 的代码在沙盒里跑，看不到观测和视频。</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="term">
+            <div class="term__bar"><h3>4D-ACI</h3><span>CLI 原文节选 · demo_quickstart.py，笔记本 CPU</span><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>$ physloop check-4d --obs obs --world world --solution solution --expected-frames 48 --expected-fps 24
+  check-4d PARAM F=48/48 fps=24.0/24.0 render=OK
+  DYN IoU=0.182 UNMATCHED=0/0 REST&gt;0=0
+  1=A PARAM sil=14.847 dt=6.001px IoU=0.168 evt=['WEAK', 'WEAK'] REST=0 IMPLIED_G=0.714 FRAME_OFFSET=0 VAL suffix=no_power !unobserved
+
+$ physloop fit-4d --obs obs --world world --cam mine --solution solution --fn motion:simulate --bind ball=A --free g:5:15,e:0.3:0.95
+  fit-4d FIT_OK(2D)
+  FAST cam=mine J=62.93864-&gt;0.73209 evals=118
+  g=9.835 CI=[9.82813, 9.84163]
+  e=0.8013 CI=[0.80108, 0.80161]
+  ball=A FIT_OK(2D) sil=0.597 dt=0.408px IoU=0.86 evt=['WEAK', 'OK'] REST=0 IMPLIED_G=1.003 FRAME_OFFSET=0 VAL suffix=no_power !unobserved
+
+  param    truth  initial  recovered  rel.err
+  g        9.810    7.000     9.8348    0.25%
+  e        0.800    0.600     0.8013    0.17%</code></pre>
+          </div>
+          <p class="note">你也能跑：整段 demo 在一台笔记本 CPU 上实测 19.8&nbsp;s，无需 GPU 和 checkpoint。<a href="#reproduce" data-open="quick">看安装命令</a></p>
+        </div>
+      </div>
+      <div class="scroll"><table class="prims">
+        <thead><tr><th scope="col">命令</th><th scope="col">作用</th><th scope="col">预算</th><th scope="col">关键字段</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>fit-plan</code></th><td>先看能拟合什么</td><td>≤300 tokens</td><td><code>leaves</code> <code>sigma</code> <code>events</code> <code>DoF</code></td></tr>
+          <tr><th scope="row"><code>fit-4d</code></th><td>零渲染拟合 ≤6 个标量，给出置信区间</td><td>≤480 tokens，秒级</td><td><code>verdict</code> <code>J₀→J</code> <code>θ*</code> <code>CI</code></td></tr>
+          <tr><th scope="row"><code>check-4d</code></th><td>build 后对账：世界、观测、拟合值是否一致</td><td><code>--brief</code> ≤144 / 完整 ≤480 tokens</td><td><code>STATIC_DRIFT</code> <code>REST&gt;0</code> <code>FRAME_OFFSET</code> <code>GATE</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="verdict" id="verdict">
+        <h3>一个 loss 说不清的事，用六种判决说清</h3>
+        <p>按下面的顺序判断，命中即停。</p>
+        <div class="verdict__grid">
+          <div class="verdict__list" role="radiogroup" aria-label="判决" id="verdict-list">
+            <button type="button" role="radio" aria-checked="false" data-v="UNOBS"><span>1</span><i class="dot dot--mute"></i>UNOBS</button>
+            <button type="button" role="radio" aria-checked="false" data-v="FIT_OK"><span>2</span><i class="dot dot--pos"></i>FIT_OK(2D)</button>
+            <button type="button" role="radio" aria-checked="false" data-v="REGISTER"><span>3</span><i class="dot dot--warn"></i>REGISTER</button>
+            <button type="button" role="radio" aria-checked="true" data-v="STRUCT"><span>4</span><i class="dot dot--warn"></i>STRUCT</button>
+            <button type="button" role="radio" aria-checked="false" data-v="PARAM"><span>5</span><i class="dot dot--warn"></i>PARAM</button>
+            <button type="button" role="radio" aria-checked="false" data-v="AMBIG"><span>6</span><i class="dot dot--mute"></i>AMBIG</button>
+          </div>
+          <div class="verdict__cards" aria-live="polite">
+            <dl data-v="UNOBS"><dt>触发条件</dt><dd>可见帧 &lt;8，或面积 &lt;0.05%，或没有可用线索</dd><dt>Agent 下一步</dt><dd class="is-act">放弃拟合，用常识补全并注明</dd><dt>真实样例</dt><dd><code>piq_11</code> 的 leaf <code>C.1</code> 只有 3 帧可见，低于 8 帧门槛</dd></dl>
+            <dl data-v="FIT_OK"><dt>触发条件</dt><dd>残差 ≤1.25× 噪声预算，留出帧没有变差</dd><dt>Agent 下一步</dt><dd class="is-act">保留参数。只代表 2D 对上了，3D 仍是 <code>!unobserved</code></dd><dt>真实样例</dt><dd><code>CK_04</code> 弹跳：IoU 0.449 → 0.951，117 次评估，3.19 s</dd></dl>
+            <dl data-v="REGISTER"><dt>触发条件</dt><dd>相机、焦距或时间平移能解释 ≥70% 的超额误差</dd><dt>Agent 下一步</dt><dd class="is-act">先修相机或时间轴，别动物理参数</dd><dt>真实样例</dt><dd>同一段 <code>CK_04</code> 拟合前：<code>nuisance=pose</code>，提示是位置没对上</dd></dl>
+            <dl data-v="STRUCT" class="is-on"><dt>触发条件</dt><dd>残差 &gt;1.5× 预算，≥60% 集中在一个时间窗，且有第二条线索佐证</dd><dt>Agent 下一步</dt><dd class="is-act">换运动模型：漏了事件、部件，或运动类型不对</dd><dt>真实样例</dt><dd>L1 校准对照：<code>rms</code> 都是 17.17 px，结构错的那组判 <code>STRUCT</code>，参数错的那组判 <code>PARAM</code></dd></dl>
+            <dl data-v="PARAM"><dt>触发条件</dt><dd>残差 &gt;1.5× 预算，但分散在全程</dd><dt>Agent 下一步</dt><dd class="is-act">结构大致对，继续调标量或放宽边界</dd><dt>真实样例</dt><dd>quickstart 拟合前：<code>g=7.0</code> 猜错，<code>PARAM</code>，IoU 0.168</dd></dl>
+            <dl data-v="AMBIG"><dt>触发条件</dt><dd>线索之间互相矛盾</dd><dt>Agent 下一步</dt><dd class="is-act">再收集证据，别相信这次拟合</dd><dt>真实样例</dt><dd><code>piq_11</code> 滚动：J 159.84 → 6.39，数字好看了，工具仍拒绝说成功</dd></dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="evid evid--p3">
+        <figure class="fig">
+          <button class="zoom" type="button" data-zoom aria-label="放大 P3 拟合图">
+            <img src="./assets/figures/p3_real_fit_overlay.png" width="4200" height="2160" loading="lazy" decoding="async" data-fig="p3_real_fit_overlay" alt="两个场景的参考帧上叠加观测质心、拟合前后的运动轨迹，并列出目标值与 IoU。">
+          </button>
+          <figcaption>两段归档视频上的拟合。橙色虚线为人为偏移的初值，绿线为拟合结果；同窗演示，不代表留出预测。<code>CK_04</code> 判 <code>FIT_OK(2D)</code>，<code>piq_11</code> 判 <code>AMBIG</code>。 <button type="button" class="tlink" data-zoom-src="p3_visual_proof">查看 P3 完整验证图</button></figcaption>
+        </figure>
+        <div>
+          <h3>建完也要对账</h3>
+          <div class="term">
+            <div class="term__bar"><h3>check-4d</h3><span>CLI 原文 · piq_11</span><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>check-4d PARAM F=240/240 fps=30.0/30.0 render=OK IoU=0.111 U=4/1 REST&gt;0=0
+STATIC_DRIFT launch_tube disp=3.6%diag active=19/239 leaf_iou=0.03
+next: lock launch_tube static (constant pose all frames, keep mesh, omit from world/dynamics/), rebuild, re-run check-4d
+TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
+          </div>
+          <p class="note">一个几乎不动的底座被写成了动态物体，<code>dynamic_iou</code> 只剩 0.085。P1+P2+P3 正式运行里，这一项是 0.9925。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- P4-P5 -->
+    <div class="panel" role="tabpanel" id="aci-p45" aria-labelledby="t-p45" tabindex="-1" hidden>
+      <p class="panel__line">两道断层还没补上。下面写的是已经测到的症状和接下来要做的事。</p>
+      <div class="duo duo--even">
+        <article class="card plan">
+          <p class="plan__s"><i class="dot dot--warn"></i>研发中 · 规划中</p>
+          <h3>P4 结构坍塌</h3>
+          <p>液体、碎裂、布料这类场景，问题出在表示方式，调参数救不了。<code>physics_iq_06</code> 从 Baseline 0.6969 降到 0.6722，<code>flow</code> 只有 0.126。</p>
+          <p>下一步让工具能提出拓扑变化的模型候选。</p>
+        </article>
+        <article class="card plan">
+          <p class="plan__s"><i class="dot dot--open"></i>下一步 · 规划中</p>
+          <h3>P5 快速归因</h3>
+          <p><code>robo360_05</code> 相对 P1+P2，<code>dynamic_iou</code> 从 0.347 升到 0.692，<code>geo25d</code> 从 0.896 降到 0.789，总分反而低了 2.25 pp。</p>
+          <p>下一步把误差按轮廓、轨迹、光流、深度分开报。现在每次 full build 约 5&nbsp;min，还需要一条快速预览通道，让 Agent 不等整段渲染就知道哪里变差。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <h2>重建对比</h2>
+    <p class="lead">同一个模型、同样 6 小时上限，从左到右：参考视频、没有 ACI 的 Baseline、接上 P1+P2+P3 的结果。</p>
+    <div class="seg" role="radiogroup" aria-label="场景筛选" id="gal-filter">
+      <button type="button" role="radio" aria-checked="true" data-v="all">全部</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Synthetic">Synthetic</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Real">Real</button>
+    </div>
+    <div class="shots" role="radiogroup" aria-label="场景" id="gal-cards"></div>
+    <figure class="stage" id="stage-gal" aria-label="重建对比视频"></figure>
+    <div class="galinfo" id="gal-info">
+      <div class="galinfo__t">
+        <h3 data-g="title">&nbsp;</h3>
+        <p data-g="cn"></p>
+        <p class="galinfo__en" data-g="en" lang="en"></p>
+      </div>
+      <div class="scroll"><table class="nums" id="gal-table"></table></div>
+    </div>
+    <p class="note"><code>Z_12</code>、<code>robo360_05</code>、<code>physics_iq_06</code> 三场的对比视频还在整理，分数见<a href="#score-table">结果总表</a>。</p>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <h2>实验结果与边界</h2>
+    <p class="lead">4DCodeBench <code>dev40</code> 的 9 个场景，<code>GPT-6 Astra [max]</code>，每场 6 小时上限，每格来自一次从零开始的运行。</p>
+
+    <div class="scope">
+      <div class="seg" role="radiogroup" aria-label="统计口径" id="scope">
+        <button type="button" role="radio" aria-checked="true" data-v="non_fluid_8">8 个非流体场景<span class="seg__x">（P1–P3 范围）</span></button>
+        <button type="button" role="radio" aria-checked="false" data-v="all_9">全部 9 场</button>
+      </div>
+      <p><code>physics_iq_06</code> 是倒液体，归 P4，也是唯一低于 Baseline 的场景。两种口径都在这里。</p>
+    </div>
+
+    <dl class="kpis" id="res-kpis" aria-live="polite">
+      <div><dt><b>平均分 Baseline → Ours</b><span data-k="r1s"></span></dt><dd class="is-long" data-k="r1">&nbsp;</dd></div>
+      <div><dt><b>相对提升</b><span data-k="r2s"></span></dt><dd data-k="r2">&nbsp;</dd></div>
+      <div><dt><b>误差降低</b><span>误差 = 1 − score</span></dt><dd data-k="r3">&nbsp;</dd></div>
+      <div><dt><b>高于 Baseline</b><span>其中 2 场基本持平</span></dt><dd data-k="r4">&nbsp;</dd></div>
+    </dl>
+
+    <div class="card chartcard chartcard--main">
+      <div class="chartcard__h">
+        <h3>逐场得分，从 Baseline 到 P1+P2+P3</h3>
+        <div class="legend" data-legend></div>
+      </div>
+      <div class="chart" id="chart-main"></div>
+    </div>
+
+    <h3 class="sub" id="score-table">逐场表</h3>
+    <div class="scroll"><table class="nums nums--full" id="table-main"></table></div>
+
+    <div class="fam">
+      <div>
+        <h3 class="sub">子项均值</h3>
+        <p>合成场景收益最清楚：平均分 0.7908 → 0.8481 → 0.8649，<code>geo3d</code> 0.8963 → 0.9616，<code>dyn3d</code> 0.6119 → 0.8306。</p>
+        <p>真实场景的 <code>geo25d</code> 在接上 P1+P2 后升高，再接 P3 又回落大半，原因见下面的失败分析。</p>
+      </div>
+      <div class="scroll"><table class="nums" id="table-fam"></table></div>
+    </div>
+
+    <div class="l1">
+      <h3 class="sub">不靠 LLM，也能验证工具本身</h3>
+      <p>锁定的 analytic holdout，<code>seed=12083</code>，全程没有模型调用。</p>
+      <dl class="kpis kpis--5" id="l1-kpis">
+        <div><dt><b>1× 参数恢复</b></dt><dd data-k="l1">&nbsp;</dd></div>
+        <div><dt><b>STRUCT precision</b><span data-k="l2s"></span></dt><dd data-k="l2">&nbsp;</dd></div>
+        <div><dt><b>无误差样本误报 STRUCT</b></dt><dd data-k="l3">&nbsp;</dd></div>
+        <div><dt><b>相机 / 时间扰动误判 STRUCT</b></dt><dd data-k="l4">&nbsp;</dd></div>
+        <div><dt><b>3D 逐步不退化</b></dt><dd data-k="l5">&nbsp;</dd></div>
+      </dl>
+      <p class="note">STRUCT precision 样本很少，95% CI 为 54.1–100%。</p>
+    </div>
+
+    <div id="failures" class="fails">
+      <h3 class="sub">还没解决的两件事</h3>
+      <div class="duo duo--even">
+        <article class="card plan">
+          <h4><code>physics_iq_06</code>：液体不是调参能解决的（→ P4）</h4>
+          <p>Baseline 0.6969，P1+P2 0.7116，P1+P2+P3 0.6722。<code>flow</code> 从 0.203 一路降到 0.126。固定拓扑的模型表示不了倒出来的液体，越拟合越偏。</p>
+          <table class="nums" data-mini="physics_iq_06"></table>
+        </article>
+        <article class="card plan">
+          <h4><code>robo360_05</code>：2D 对上了，深度丢了（→ P4 / P5）</h4>
+          <p>相对 P1+P2，<code>dynamic_iou</code> 0.347 → 0.692，<code>geo25d</code> 0.896 → 0.789，总分 −2.25 pp，与 Baseline 持平。P3 主要拟合 2D 线索，会拿深度换轮廓。</p>
+          <table class="nums" data-mini="robo360_05"></table>
+        </article>
+      </div>
+      <p>整个 Real split（n=5）上，P1+P2+P3 比 P1+P2 低 0.0059，<code>geo25d</code> 从 0.8315 降到 0.7932。P3 目前主要帮到合成场景。</p>
+    </div>
+
+    <div class="caveats">
+      <h3 class="sub">读数字前请注意</h3>
+      <ul>
+        <li>表中每格来自一次运行，没有误差条。<code>CK_04</code> 和 <code>piq_11</code> 另有一次试跑，分差约 0.01，因此 ±0.01 以内的差异不宜解读。</li>
+        <li><code>B_24</code> 的 Baseline 分受 scorer 自动配准影响，<code>dyn3d</code> 只有 0.144。改用另一配准候选后，该场提升约从 +20.4 pp 变为 +16.0 pp，8 场平均提升约从 +9.13% 变为 +8.3%。</li>
+        <li>P2 默认 backend <code>MoGe-3</code> 与 <code>geo25d</code> 评分同源，独立 backend 的消融尚未完成。</li>
+        <li>9 个场景都在开发集内，这里没有留出测试集上的结果。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Reproduce -->
+<section class="sec" id="reproduce">
+  <div class="wrap">
+    <h2>三十秒跑起来</h2>
+    <p class="lead">不需要 GPU，不需要 checkpoint，也不需要 LLM 账号。</p>
+    <div class="tabs" role="tablist" aria-label="复现方式" id="rep-tabs">
+      <button type="button" role="tab" id="t-agent" aria-controls="rep-agent" aria-selected="true" data-tab="agent">让 Agent 装</button>
+      <button type="button" role="tab" id="t-quick" aria-controls="rep-quick" aria-selected="false" data-tab="quick">30 秒 Quickstart</button>
+      <button type="button" role="tab" id="t-gpu" aria-controls="rep-gpu" aria-selected="false" data-tab="gpu">完整 GPU 场景</button>
+    </div>
+    <div class="panel rep" role="tabpanel" id="rep-agent" aria-labelledby="t-agent">
+      <p>把这句话贴给 Claude Code、Codex 或 Cursor。</p>
+      <div class="term term--wrap">
+        <div class="term__bar"><h3>Prompt</h3><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>Clone https://github.com/CSI-PHY/CSI-4D2, then read AGENT_SETUP.md and configure this repository for my machine, then run doctor.py and demo_quickstart.py until green.</code></pre>
+      </div>
+    </div>
+    <div class="panel rep" role="tabpanel" id="rep-quick" aria-labelledby="t-quick" hidden>
+      <p>合成小球 demo。故意给错 <code>g</code> 和 <code>e</code>，看工具找回来。19.8&nbsp;s 为笔记本实测，不含安装。</p>
+      <div class="term">
+        <div class="term__bar"><h3>Shell</h3><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>git clone https://github.com/CSI-PHY/CSI-4D2.git &amp;&amp; cd CSI-4D2
+bash scripts/setup.sh
+source .venv/bin/activate
+python scripts/demo_quickstart.py</code></pre>
+      </div>
+    </div>
+    <div class="panel rep" role="tabpanel" id="rep-gpu" aria-labelledby="t-gpu" hidden>
+      <p>需要 Linux + NVIDIA GPU、Blender，以及已登录的 agent CLI。</p>
+      <div class="term">
+        <div class="term__bar"><h3>Shell</h3><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>bash scripts/setup.sh --gpu --video
+source .venv/bin/activate
+python scripts/download_models.py --all
+python scripts/doctor.py --strict
+bash scripts/run_scene_local.sh path/to/reference.mp4 \
+    --tag demo --variant inverse --backbone claude --gpu 0 --timeout 21600</code></pre>
+      </div>
+    </div>
+    <p class="links">
+      <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2">GitHub</a>
+      <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/blob/main/AGENT_SETUP.md">AGENT_SETUP.md</a>
+      <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/blob/main/docs/ACI_REFERENCE.md">ACI Reference</a>
+      <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/blob/main/docs/REPRODUCIBILITY.md">Reproducibility</a>
+    </p>
+
+    <div class="card bib term--paper" id="bibtex">
+      <div class="card__bar"><h3>BibTeX</h3><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>@misc{csi4d2_2026,
+  title  = {CSI-4D2: Observation-Bound Agent-Computer Interface for Programmatic 4D Reconstruction},
+  author = {{CSI-PHY Contributors}},
+  year   = {2026},
+  howpublished = {\url{https://github.com/CSI-PHY/CSI-4D2}}
+}</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>CSI-4D2 · MIT License · 数据更新于 2026-12-09</span>
+    <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2">CSI-PHY/CSI-4D2</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox" aria-label="图片放大">
+  <button type="button" class="lb__x" aria-label="关闭"><svg class="ic"><use href="#i-no"/></svg></button>
+  <div class="lb__scroll"><img alt=""></div>
+  <p class="lb__cap"></p>
+</dialog>
+<div class="tip" id="tip" role="status" hidden></div>
+<noscript><p class="nojs">视频、图表和切换面板需要 JavaScript。</p></noscript>
+</body>
+</html>

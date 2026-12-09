@@ -1,0 +1,146 @@
+{
+ "scene_order": {
+  "Synthetic": ["CK_04", "B_24", "B_06", "Z_12"],
+  "Real": ["piq_11", "robo360_05", "aloha_01", "t_rex_02", "physics_iq_06"]
+ },
+ "hero_scenes": ["CK_04", "B_24", "piq_11", "aloha_01", "B_06", "t_rex_02"],
+ "scene_titles": {
+  "CK_04": "饼干弹跳断裂",
+  "B_24": "台球碰撞",
+  "B_06": "丝带堆叠",
+  "Z_12": "西瓜炸裂",
+  "piq_11": "小球滚动",
+  "robo360_05": "机械臂夹取",
+  "aloha_01": "双臂系鞋带",
+  "t_rex_02": "灵巧手叠布",
+  "physics_iq_06": "倒液体"
+ },
+ "scope_extra": {
+  "non_fluid_8": {
+   "median_pp": 4.4,
+   "family_means": {
+    "perceptual": {
+     "n": 8,
+     "v": [0.8871, 0.8833, 0.8954]
+    },
+    "dyn2d": {
+     "n": 8,
+     "v": [0.587, 0.6704, 0.6681]
+    },
+    "geo3d": {
+     "n": 4,
+     "v": [0.8963, 0.8979, 0.9616]
+    },
+    "dyn3d": {
+     "n": 4,
+     "v": [0.6119, 0.8076, 0.8306]
+    },
+    "geo25d": {
+     "n": 4,
+     "v": [0.7566, 0.8033, 0.7716]
+    }
+   }
+  },
+  "all_9": {
+   "median_pp": 4.1
+  }
+ },
+ "scene_families": {
+  "CK_04": {
+   "perceptual": [0.9713, 0.9692, 0.9751],
+   "dyn2d": [0.8229, 0.893, 0.9476],
+   "geo3d": [0.9663, 0.9842, 0.9886],
+   "dyn3d": [0.7213, 0.8589, 0.893]
+  },
+  "B_24": {
+   "perceptual": [0.9833, 0.9868, 0.9897],
+   "dyn2d": [0.9447, 0.9166, 0.8609],
+   "geo3d": [0.6401, 0.6417, 0.8916],
+   "dyn3d": [0.1442, 0.7913, 0.7848]
+  },
+  "B_06": {
+   "perceptual": [0.9077, 0.9242, 0.9205],
+   "dyn2d": [0.732, 0.7279, 0.7058],
+   "geo3d": [0.9861, 0.9731, 0.9741],
+   "dyn3d": [0.7603, 0.7453, 0.788]
+  },
+  "Z_12": {
+   "perceptual": [0.8637, 0.8925, 0.8764],
+   "dyn2d": [0.3939, 0.4371, 0.3935],
+   "geo3d": [0.9925, 0.9927, 0.9921],
+   "dyn3d": [0.8216, 0.8349, 0.8566]
+  },
+  "piq_11": {
+   "perceptual": [0.8453, 0.8663, 0.8178],
+   "dyn2d": [0.3241, 0.7912, 0.7912],
+   "geo25d": [0.9297, 0.957, 0.9507]
+  },
+  "robo360_05": {
+   "perceptual": [0.8826, 0.8805, 0.8935],
+   "dyn2d": [0.5744, 0.5616, 0.5884],
+   "geo25d": [0.8126, 0.896, 0.7886]
+  },
+  "aloha_01": {
+   "perceptual": [0.8097, 0.7391, 0.8663],
+   "dyn2d": [0.5095, 0.5533, 0.5654],
+   "geo25d": [0.6901, 0.7078, 0.6994]
+  },
+  "t_rex_02": {
+   "perceptual": [0.8337, 0.8076, 0.824],
+   "dyn2d": [0.3943, 0.4825, 0.4921],
+   "geo25d": [0.5938, 0.6525, 0.6478]
+  },
+  "physics_iq_06": {
+   "perceptual": [0.8657, 0.86, 0.8215],
+   "dyn2d": [0.3234, 0.3305, 0.3154],
+   "geo25d": [0.9015, 0.9443, 0.8796]
+  }
+ },
+ "events": {
+  "CK_04": [
+   ["E1", "IMPACT", 9.31, "落地，弹起保留 70% 速度"],
+   ["E2", "APEX", 17.23, "第一次弹跳到最高点"],
+   ["E3", "IMPACT", 24.56, "第二次落地，e=0.73"],
+   ["E4", "APEX", 29.61, "第二次弹跳到最高点"],
+   ["E5", "IMPACT", 52.01, "横向撞击，e=0.05"],
+   ["E6", "SETTLE", 56.0, "停住"]
+  ]
+ },
+ "depth_error": {
+  "rows": {
+   "piq_11": [0.1406, 0.0859, 0.0986],
+   "physics_iq_06": [0.1971, 0.1113, 0.2409],
+   "robo360_05": [0.3747, 0.2081, 0.4228],
+   "t_rex_02": [0.8123, 0.6949, 0.7044]
+  },
+  "mean": [0.3812, 0.2751, 0.3667]
+ },
+ "ck04_motion": {
+  "frames": 100,
+  "segments": [
+   [0, 9, 0.323997, 1.25111, 176.469681],
+   [10, 24, 0.32338, -11.144697, 291.922742],
+   [25, 35, 0.342194, -20.266129, 504.624198],
+   [37, 51, -0.033434, 4.518243, 99.723291],
+   [53, 75, 0.031777, -4.378204, 386.859058],
+   [76, 99, -0.002874, 0.754967, 195.839227]
+  ],
+  "impacts": [9.31, 24.56, 52.01],
+  "uniform": [0, 14, 28, 42, 57, 71, 85, 99],
+  "chosen": [0, 9, 17, 25, 35, 52, 70, 99]
+ },
+ "video_geometry": {
+  "w": 1280,
+  "header": 62,
+  "panel": 416,
+  "gap": 16
+ },
+ "scene_takeaways_en": {
+  "CK_04": "A cookie drops into a box, bounces, and snaps in two. The only scene above 0.95.",
+  "B_24": "The cue ball breaks the rack. The largest gain of the set comes from 3D motion and geometry, while 2D motion slips.",
+  "piq_11": "A ball rolls up to a ramp and comes back. 2D motion is far above Baseline and level with P1+P2; appearance is what costs the lead.",
+  "aloha_01": "Two arms try to tie a shoelace bow. Appearance improves most, but lace and gripper details still differ from the reference.",
+  "B_06": "A ribbon folds onto a plate. 3D motion improves while 3D geometry and 2D motion drop, so the total barely moves.",
+  "t_rex_02": "Dexterous hands fold a checked cloth. 2D motion and depth geometry improve; appearance slips slightly."
+ }
+}
