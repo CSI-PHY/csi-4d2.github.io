@@ -294,18 +294,20 @@
   });
 
   /* Public-12, separate from the earlier dev40 cohort. */
-  function initPublic12(astra, neon4, extra) {
+  function initPublic12(scores, extra) {
     const models = {
-      astra: { rows: astra, name: 'GPT-6-Astra', effort: 'max', file: 'public12', dir: '', note: $('#uf-baseline').textContent },
-      neon4: { rows: neon4, name: 'Gemini-4-Neon', effort: 'xhigh', file: 'public12-neon4', dir: 'neon4/',
-        note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。两种模型的已出分场景不同，均值不能直接横向比较。' }
+      astra: { name: 'GPT-6-Astra', effort: 'max', note: $('#uf-baseline').textContent },
+      neon4: { name: 'Gemini-4-Neon', effort: 'xhigh',
+        note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。各模型已出分场景不同，均值不能直接横向比较。' },
+      opus55: { name: 'Claude Opus 5.5', effort: 'High',
+        note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。' }
     };
     let current, dispose;
     function show(key) {
       if (current === key) return;
       if (dispose) dispose();
       current = key;
-      const model = models[key];
+      const model = { ...models[key], ...scores[key] };
       for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, .uf-table tbody, .uf-table tfoot')) node.replaceChildren();
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
@@ -321,14 +323,15 @@
     }
     const picker = radios($('#uf-model'), key => {
       const url = new URL(location.href);
-      if (key === 'neon4') url.searchParams.set('model', key);
+      if (key !== 'astra') url.searchParams.set('model', key);
       else url.searchParams.delete('model');
       url.hash = 'public12';
       history.replaceState(null, '', url);
       show(key);
     });
     function restore() {
-      const key = new URLSearchParams(location.search).get('model') === 'neon4' ? 'neon4' : 'astra';
+      const requested = new URLSearchParams(location.search).get('model');
+      const key = Object.hasOwn(models, requested) ? requested : 'astra';
       picker.set(key, false);
       show(key);
     }
@@ -340,8 +343,10 @@
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const paired = rows.filter(r => Number.isFinite(r.raw) && Number.isFinite(r.uf));
     const complete = paired.length === rows.length;
-    $('#uf-progress').textContent = '已出分 ' + paired.length + ' / ' + rows.length +
-      (complete ? ' 场' : ' 场 · 未出分场景留空，均值和胜场仅统计已出分的配对。');
+    const single = paired.length === 1;
+    $('#uf-progress').textContent = '已出分 ' + paired.length + ' / ' + rows.length + ' 场' +
+      (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
+        complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。');
     const mean = (a, key) => a.reduce((sum, r) => sum + r[key], 0) / a.length;
     const pp = (raw, uf) => signed((uf - raw) * 100, 2);
     const relative = (raw, uf) => signed((uf / raw - 1) * 100, 2, '%');
@@ -354,7 +359,7 @@
       summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(uf)),
         el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
-      for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(uf)], ['平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
+      for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(uf)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
         $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', {}, value)));
       }
     }
@@ -479,7 +484,7 @@
       visibility.observe(fig);
     }
     for (const [split, list] of [['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')], [complete ? '全部' : '已出分', paired]]) {
-      if (list.length) table.tFoot.append(scoreRow(split + '均值 (' + list.length + ')', aggregate(list)));
+      if (!single && list.length) table.tFoot.append(scoreRow(split + '均值 (' + list.length + ')', aggregate(list)));
     }
     return () => {
       pauseAll();
@@ -1398,9 +1403,14 @@
     });
 
     const readData = n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    Promise.all([readData('site_data'), readData('page_extra'), readData('public12').catch(() => null), readData('public12-neon4').catch(() => null)])
-      .then(([data, extra, public12, neon4]) => {
-        safe(initPublic12, public12, neon4, extra);
+    const scores = Promise.all($$('#uf-model button').map(async button => {
+      const key = button.dataset.v;
+      const file = key === 'astra' ? 'public12' : 'public12-' + key;
+      return [key, { file, dir: key === 'astra' ? '' : key + '/', rows: await readData(file).catch(() => null) }];
+    }));
+    Promise.all([readData('site_data'), readData('page_extra'), scores])
+      .then(([data, extra, public12]) => {
+        safe(initPublic12, Object.fromEntries(public12), extra);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PF_09",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "physics_iq_06",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "t_rex_02",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "piq_11",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "Z_12",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "B_06",
+    "domain": "synthetic",
+    "raw": 0.7994265293789558,
+    "uf": 0.8304090888090333,
+    "height": 360,
+    "frames": 260,
+    "fps": 24
+  },
+  {
+    "id": "CK_04",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "B_24",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "robo360_05",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "abc_130k_01",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "CK_02",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "aloha_01",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  }
+]

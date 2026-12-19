@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="./styles.css?v=public12-neon4">
+<link rel="stylesheet" href="./styles.css?v=public12-opus55">
 <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
-<script src="./app.js?v=public12-neon4" defer></script>
+<script src="./app.js?v=public12-opus55" defer></script>
 </head>
 <body>
 
@@ -89,7 +89,7 @@
   <div class="wrap">
     <div class="hero__head">
       <div>
-        <a class="status uf-link" href="#public12"><i class="dot dot--pos"></i>Unified Final · GPT-6-Astra / Gemini-4-Neon ↘</a>
+        <a class="status uf-link" href="#public12"><i class="dot dot--pos"></i>Unified Final · Astra / Neon / Opus 5.5 ↘</a>
         <h1>CSI-4D2</h1>
         <p class="hero__sub" lang="en">Observation-Bound Agent-Computer Interface for Programmatic 4D Reconstruction</p>
       </div>
@@ -883,8 +883,9 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
         <h2 id="uf-title">GPT-6-Astra + 4D-Agent</h2>
       </div>
       <div class="seg" id="uf-model" role="radiogroup" aria-label="选择对比模型">
-        <button type="button" role="radio" aria-checked="true" data-v="astra">GPT-6-Astra</button>
-        <button type="button" role="radio" aria-checked="false" data-v="neon4">Gemini-4-Neon</button>
+        <button type="button" role="radio" aria-checked="true" data-v="astra" aria-label="GPT-6-Astra"><span>GPT-</span>6-Astra</button>
+        <button type="button" role="radio" aria-checked="false" data-v="neon4" aria-label="Gemini-4-Neon"><span>Gemini-</span>4-Neon</button>
+        <button type="button" role="radio" aria-checked="false" data-v="opus55" aria-label="Claude Opus 5.5"><span>Claude </span>Opus 5.5</button>
       </div>
     </div>
     <p class="lead">同一模型（<span id="uf-effort">max</span>），每场上限 6 小时。对比 Raw baseline 与接入 4D-Agent（Unified Final）后的重建结果。</p>

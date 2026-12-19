@@ -864,6 +864,7 @@ html:has(.lb[open]){overflow:hidden}
 @media(max-width:560px){
   #uf-model{width:100%;margin-bottom:0}
   #uf-model button{flex:1;padding-inline:4px;font-size:13px;text-align:center}
+  #uf-model button span{display:none}
   .uf-head{gap:14px}
   .uf-head h2{font-size:clamp(19px,6.35vw,28px)}
   .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
