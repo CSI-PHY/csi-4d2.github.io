@@ -913,7 +913,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
     </div>
     <p class="note" id="uf-note">点击场景名查看视频。Overall 越高越好，均值按场景等权计算。Δ 为两组原始得分之差乘以 100，单位为百分点（pp）。</p>
     <p class="note" id="uf-baseline">本表仅覆盖 12 个公开场景。沿用已归档的 Raw 基线，其中 <code>Z_12</code> 的记录标注为两次取优。</p>
-    <p class="note">评分器 <code>4DCodeBench@6c466be</code> · <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/tree/v1.2.0-unified-final">Unified Final v1.2.0</a> · <a class="tlink" id="uf-download" href="./data/public12.json" download>下载原始分数</a></p>
+    <p class="note">评分器 <code>4DCodeBench@6c466be</code> · <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/tree/v1.2.0-unified-final">Unified Final v1.2.0</a> · <a class="tlink" href="#reproduce" data-open="public12">复现 Astra 和 Neon 结果</a> · <a class="tlink" id="uf-download" href="./data/public12.json" download>下载原始分数</a></p>
     <div class="uf-heading" id="uf-videos">
       <h3>同步视频对比</h3>
       <a class="tlink" href="#public12">返回表格 ↑</a>
@@ -1141,14 +1141,25 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
 <!-- Reproduce -->
 <section class="sec" id="reproduce">
   <div class="wrap">
-    <h2>三十秒跑起来</h2>
-    <p class="lead">不需要 GPU，不需要 checkpoint，也不需要 LLM 账号。</p>
+    <h2>复现 Unified Final</h2>
+    <p class="lead">用 Python 3.10 或更新版本即可离线复算 Public-12 成绩。重新生成场景需要 GPU 和模型账号。</p>
     <div class="tabs" role="tablist" aria-label="复现方式" id="rep-tabs">
-      <button type="button" role="tab" id="t-agent" aria-controls="rep-agent" aria-selected="true" data-tab="agent">让 Agent 装</button>
+      <button type="button" role="tab" id="t-public12" aria-controls="rep-public12" aria-selected="true" data-tab="public12">Public-12 复算</button>
+      <button type="button" role="tab" id="t-agent" aria-controls="rep-agent" aria-selected="false" data-tab="agent">让 Agent 装</button>
       <button type="button" role="tab" id="t-quick" aria-controls="rep-quick" aria-selected="false" data-tab="quick">30 秒 Quickstart</button>
       <button type="button" role="tab" id="t-gpu" aria-controls="rep-gpu" aria-selected="false" data-tab="gpu">完整 GPU 场景</button>
     </div>
-    <div class="panel rep" role="tabpanel" id="rep-agent" aria-labelledby="t-agent">
+    <div class="panel rep" role="tabpanel" id="rep-public12" aria-labelledby="t-public12">
+      <p>在 <code>main</code> 上核验已公布的逐场评分，再分别计算 GPT-6-Astra 和 Gemini-4-Neon 的配对均值、涨幅和胜场。缺分场景不参与计算。</p>
+      <div class="term">
+        <div class="term__bar"><h3>Shell</h3><button type="button" class="copy">复制</button></div>
+<pre tabindex="0"><code>git clone https://github.com/CSI-PHY/CSI-4D2.git &amp;&amp; cd CSI-4D2
+python3 scripts/public12.py verify
+python3 scripts/public12.py report</code></pre>
+      </div>
+      <p><a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/blob/main/docs/REPRODUCIBILITY.md#3-public-12-with-unified-final">查看两种模型的运行配置和逐场重跑命令 ↗</a></p>
+    </div>
+    <div class="panel rep" role="tabpanel" id="rep-agent" aria-labelledby="t-agent" hidden>
       <p>把这句话贴给 Claude Code、Codex 或 Cursor。</p>
       <div class="term term--wrap">
         <div class="term__bar"><h3>Prompt</h3><button type="button" class="copy">复制</button></div>
@@ -1199,7 +1210,7 @@ bash scripts/run_scene_local.sh path/to/reference.mp4 \
 
 <footer class="foot">
   <div class="wrap">
-    <span>CSI-4D2 · MIT License · 数据更新于 2026-12-09</span>
+    <span>CSI-4D2 · MIT License · 数据更新于 2026-12-19</span>
     <span class="foot__links">
       <button type="button" class="tlink" id="relock">锁定预览</button>
       <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2">CSI-PHY/CSI-4D2</a>
