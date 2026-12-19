@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=public12">
 <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=public12" defer></script>
 </head>
 <body>
 
@@ -61,8 +61,9 @@
       <a href="#top">概览</a>
       <a href="#gaps">五道断层</a>
       <a href="#aci">4D-ACI</a>
-      <a href="#gallery">重建对比</a>
-      <a href="#results">实验结果</a>
+      <a href="#public12">Public-12 结果</a>
+      <a href="#gallery">早期对比</a>
+      <a href="#results">早期实验</a>
       <a href="#reproduce">复现</a>
     </nav>
     <details class="nav__menu">
@@ -71,8 +72,9 @@
         <a href="#top">概览</a>
         <a href="#gaps">五道断层</a>
         <a href="#aci">4D-ACI</a>
-        <a href="#gallery">重建对比</a>
-        <a href="#results">实验结果</a>
+        <a href="#public12">Public-12 结果</a>
+        <a href="#gallery">早期对比</a>
+        <a href="#results">早期实验</a>
         <a href="#reproduce">复现</a>
       </nav>
     </details>
@@ -87,7 +89,7 @@
   <div class="wrap">
     <div class="hero__head">
       <div>
-        <p class="status"><i class="dot dot--pos"></i>P1 + P2 + P3 已验证 · P4 / P5 研发中</p>
+        <a class="status uf-link" href="#public12"><i class="dot dot--pos"></i>Unified Final · GPT-6-Astra · Public-12 结果 ↘</a>
         <h1>CSI-4D2</h1>
         <p class="hero__sub" lang="en">Observation-Bound Agent-Computer Interface for Programmatic 4D Reconstruction</p>
       </div>
@@ -96,13 +98,15 @@
         <p class="hero__cta">
           <a class="btn btn--main" href="https://github.com/CSI-PHY/CSI-4D2">GitHub 代码库<svg class="ic"><use href="#i-out"/></svg></a>
           <a class="tlink" href="#reproduce" data-open="agent">AI Agent 一键配置</a>
-          <a class="tlink" href="#score-table">结果总表</a>
+          <a class="tlink" href="#public12">Public-12 表格与视频</a>
           <a class="tlink" href="#bibtex">BibTeX</a>
         </p>
       </div>
     </div>
 
-    <dl class="kpis" id="hero-kpis" aria-label="关键结果">
+    <p class="uf-highlight" id="uf-highlight" hidden></p>
+    <p class="note hero__legacy">早期实验 · P1–P3 与参数反演验证</p>
+    <dl class="kpis" id="hero-kpis" aria-label="早期实验结果">
       <div><dt><b>8 个非流体场景，相对 Baseline 提升</b><span data-k="h1s"></span></dt><dd data-k="h1">&nbsp;</dd></div>
       <div><dt><b><code>CK_04</code> 单场最高分</b><span data-k="h2s"></span></dt><dd data-k="h2">&nbsp;</dd></div>
       <div><dt><b>场景采纳 <code>fit-4d</code></b><span data-k="h3s"></span></dt><dd data-k="h3">&nbsp;</dd></div>
@@ -871,9 +875,41 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
 </section>
 
 <!-- Gallery -->
+<section class="sec" id="public12" aria-labelledby="uf-title">
+  <div class="wrap">
+    <p class="uf-eyebrow">4DCodeBench <span>／</span> Public-12</p>
+    <h2 id="uf-title">GPT-6-Astra + 4D-Agent</h2>
+    <p class="lead">同一模型（max），每场上限 6 小时。对比 Raw baseline 与接入 4D-Agent（Unified Final）后的重建结果。</p>
+    <dl id="uf-overview" class="kpis" aria-label="Public-12 总体结果"></dl>
+    <div class="uf-heading">
+      <h3>逐场得分</h3>
+      <a class="tlink" href="#uf-videos">查看同步视频 ↓</a>
+    </div>
+    <div class="scroll">
+      <table class="nums uf-table" aria-label="Public-12 各场景 Overall 得分">
+        <thead><tr>
+          <th scope="col">场景</th><th scope="col">Raw<span> baseline</span></th>
+          <th scope="col" class="is-ours">+4D-Agent</th><th scope="col">Δ (pp)</th>
+          <th scope="col" class="uf-rel">相对提升</th>
+        </tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+    </div>
+    <p class="note" id="uf-note">点击场景名查看视频。Overall 越高越好，均值按场景等权计算。Δ 为两组原始得分之差乘以 100，单位为百分点（pp）。</p>
+    <p class="note">本表仅覆盖 12 个公开场景。沿用已归档的 Raw 基线，其中 <code>Z_12</code> 的记录标注为两次取优。</p>
+    <p class="note">评分器 <code>4DCodeBench@6c466be</code> · <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/tree/v1.2.0-unified-final">Unified Final v1.2.0</a> · <a class="tlink" href="./data/public12.json" download>下载原始分数</a></p>
+    <div class="uf-heading" id="uf-videos">
+      <h3>同步视频对比</h3>
+      <a class="tlink" href="#public12">返回表格 ↑</a>
+    </div>
+    <p class="note">点击画面同步播放或暂停，拖动进度条逐帧查看。点击列名可单独打开视频。</p>
+    <div id="uf-rows"></div>
+  </div>
+</section>
+
 <section class="sec" id="gallery">
   <div class="wrap">
-    <h2>重建对比</h2>
+    <h2>早期重建对比 · P1–P3</h2>
     <p class="lead">同一个模型、同样 6 小时上限，从左到右：参考视频、没有 ACI 的 Baseline、接上 P1+P2+P3 的结果。</p>
     <div class="seg" role="radiogroup" aria-label="场景筛选" id="gal-filter">
       <button type="button" role="radio" aria-checked="true" data-v="all">全部 (9)</button>
@@ -905,7 +941,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
 <!-- Results -->
 <section class="sec" id="results">
   <div class="wrap">
-    <h2>实验结果与边界</h2>
+    <h2>早期实验结果与边界 · dev40</h2>
     <p class="lead">4DCodeBench <code>dev40</code> 的 9 个场景，<code>GPT-6 Astra [max]</code>，每场 6 小时上限，每格来自一次从零开始的运行。</p>
 
     <div class="scope">

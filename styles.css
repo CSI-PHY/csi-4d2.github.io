@@ -803,6 +803,81 @@ code.plain{background:none; padding:0}
 .lb :focus-visible{outline-color:#fff}
 html:has(.lb[open]){overflow:hidden}
 
+/* Public-12 */
+.uf-link{width:fit-content;text-decoration:none;color:var(--pos)}
+.uf-link:hover{text-decoration:underline}
+.uf-highlight a{margin-top:28px;border-block:1px solid var(--line-strong);padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;text-decoration:none;font-weight:500;color:var(--ink)}
+.uf-highlight b,.uf-highlight strong{font:500 clamp(16px,2vw,22px)/1.4 var(--mono)}
+.uf-highlight strong,.uf-scene strong,#uf-overview>div:nth-child(3) dd{color:var(--pos)}
+.uf-highlight span{margin-left:auto;color:var(--accent-ink);font-size:14px}
+.uf-highlight a:hover span{text-decoration:underline}
+.hero__legacy{margin-top:28px}
+.hero__legacy+.kpis{margin-top:8px}
+.uf-eyebrow{font:500 15px/1.6 var(--mono);color:var(--accent-ink);margin-bottom:10px}
+.uf-eyebrow span{color:var(--line-strong)}
+#uf-overview{margin-top:28px}
+.uf-heading,.uf-scene figcaption,.uf-controls,.uf-label,.uf-label a{display:flex;align-items:center}
+.uf-heading{margin:44px 0 12px;justify-content:space-between;font-size:14px}
+.uf-table{border-collapse:collapse;width:100%}
+.uf-table tbody th,.uf-table tfoot th{text-align:left;font-weight:500}
+.uf-table tbody th a{font:500 14px/1.6 var(--mono);display:block}
+.uf-table tbody th small{font-family:var(--sans);display:inline-block}
+.uf-table tbody tr:hover{background:var(--sunken)}
+.uf-table tfoot tr:last-child>*{font-weight:600;background:var(--sunken)}
+.uf-table tfoot tr:last-child th{padding-left:8px}
+.uf-bar{display:inline-block;width:clamp(52px,12vw,166px);margin-right:16px;background:var(--line);vertical-align:middle}
+.uf-bar i{display:block;height:5px;background:currentColor}
+#uf-note{margin:16px 0 4px}
+.uf-scene{padding-top:22px;margin-top:26px;border-top:1px solid var(--line-strong)}
+.uf-scene figcaption{color:var(--ink);gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.uf-scene b{font:600 18px/1.4 var(--mono)}
+.uf-scene strong{font:500 15px/1.4 var(--mono)}
+.uf-scene figcaption a{margin-left:auto}
+.uf-scene:target b{color:var(--accent-ink)}
+.uf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.uf-grid video{width:100%;height:auto;background:var(--sunken);cursor:pointer;border-radius:var(--r-s)}
+.uf-label{gap:4px;justify-content:space-between;line-height:1.6;font-size:14px;padding-bottom:6px}
+.uf-label a{color:var(--ink);text-decoration:none;gap:5px}
+.uf-label a:hover{text-decoration:underline}
+.uf-label .ic{width:12px;height:12px;color:var(--ink-3)}
+.uf-label span{font:500 14px/1.6 var(--mono);color:var(--ink-2)}
+.uf-grid>div:last-child .uf-label :is(a,span){font-weight:600;color:var(--pos)}
+.uf-controls{gap:14px;margin-top:10px}
+.uf-controls input{min-width:0;flex:1;accent-color:var(--ink);cursor:pointer;height:32px}
+.uf-controls .ctl__f{min-width:9ch;text-align:right}
+@media(max-width:800px){
+  #uf-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #uf-overview>div:nth-child(odd){border-left:none;padding-left:0}
+  #uf-overview>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .uf-label{flex-direction:column;align-items:start;gap:0}
+  .uf-bar,.uf-rel,.uf-table thead span,.uf-table tbody th small{display:none}
+  .uf-highlight a{gap:8px 14px}
+  .uf-highlight span{margin:0}
+}
+@media(max-width:560px){
+  .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
+  .uf-highlight b{grid-row:2}
+  .uf-highlight span{grid-area:1 / 2;font-size:12px}
+  #uf-overview dd{font-size:clamp(18px,5.4vw,26px)}
+  #uf-overview>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
+  #uf-overview>div:nth-child(even){padding-left:12px}
+  #uf-overview>div:nth-child(-n+2){border-top:none}
+  #uf-overview dt{font-size:13px}
+  #public12 .uf-table tbody th small{display:none}
+  .uf-table :is(th,td),.uf-table tbody th a{font-size:clamp(10px,3vw,13px);letter-spacing:-.03em}
+  .uf-table :is(th,td):not(:first-child){padding-left:4px}
+  .uf-table tbody th a{padding:4px 0}
+  .uf-scene figcaption{gap:6px 10px;font-size:12px}
+  .uf-scene b,.uf-scene strong{font-size:13px}
+  .uf-scene figcaption span{display:none}
+  .uf-grid{gap:4px}
+  .uf-label,.uf-label span{font-size:clamp(10px,3vw,13px)}
+  .uf-label .ic{display:none}
+  .uf-controls{gap:6px}
+  .uf-controls .ctl__f{font-size:11px}
+  .uf-controls .seg button{padding:4px 6px;font-size:12px}
+}
+
 /* responsive */
 @media (max-width:1239px){.hero__sub{font-size:28px}}
 @media (max-width:1199px){:root{--sec:88px}}
