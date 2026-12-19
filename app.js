@@ -69,7 +69,7 @@
     const stick = () => nav.classList.toggle('is-stuck', scrollY > 8);
     addEventListener('scroll', stick, { passive: true }); stick();
     const links = $$('.nav__links a');
-    const ids = { top: '#top', gaps: '#gaps', 'problem-studio': '#gaps', architecture: '#gaps', aci: '#aci', public12: '#public12', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
+    const ids = { top: '#top', gaps: '#gaps', 'problem-studio': '#gaps', architecture: '#gaps', aci: '#aci', public12: '#public12', video2world: '#video2world', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => a.getAttribute('href') === ids[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -308,7 +308,7 @@
       if (dispose) dispose();
       current = key;
       const model = { ...models[key], ...scores[key] };
-      for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, .uf-table tbody, .uf-table tfoot')) node.replaceChildren();
+      for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
       $('#uf-download').href = './data/' + model.file + '.json';
@@ -339,42 +339,133 @@
     addEventListener('popstate', restore);
   }
 
+  function initVideo2World(data) {
+    if (!data) {
+      $('#v2w-progress').textContent = 'Video2World 数据加载失败，请刷新重试。';
+      return;
+    }
+    const models = { astra: 'GPT-6-Astra', neon4: 'Gemini-4-Neon', opus55: 'Claude Opus 5.5' };
+    const efforts = { astra: 'max', neon4: 'xhigh' };
+    const titles = { bowl_hand: '抓取碗', cabinet_door_right: '操作右侧柜门', orange_hand: '抓取橙子' };
+    const score = n => (100 * n).toFixed(2);
+    let model, version, dispose;
+    function show(key, rc) {
+      if (key === model && rc === version) return;
+      if (dispose) dispose();
+      model = key;
+      version = rc;
+      const name = models[key], label = rc.toUpperCase();
+      const rows = data.rows.map(({ id, scene, scores, width, frames, fps }) => ({
+        id, width, height: width, frames, fps, raw: scores[key].raw, agent: scores[key][rc],
+        title: titles[scene], detail: scene, context: name + ' · ' + label,
+        base: './assets/videos/video2world/' + id + '/',
+        rawFile: key + '-raw', agentFile: key + '-' + rc
+      }));
+      const paired = rows.filter(isPaired);
+      $('#v2w-title').textContent = name + ' + 4D-Agent';
+      $('#v2w-description').textContent = efforts[key]
+        ? '同一模型（' + efforts[key] + '），对比接入 4D-Agent 前后在三个机械臂操作场景中的表现。'
+        : '展示 Claude Opus 5.5 的历史 Raw 基线。该批次未记录推理档位。';
+      $('#v2w-progress').textContent = label + ' 已配对 ' + paired.length + ' / ' + rows.length + ' 场' +
+        (paired.length ? '' : ' · 暂无该版本的正式结果，表中仅列出 Raw 分数。');
+      $('#v2w-column').textContent = label;
+      $('#v2w-release').textContent = 'vNext ' + label + ' · ' + data.versions[rc];
+      const summary = $('#v2w-overview');
+      summary.replaceChildren();
+      const { raw, agent } = aggregate(paired.length ? paired : rows);
+      const wins = paired.filter(r => r.agent > r.raw).length;
+      const stats = [
+        ['Raw baseline', score(raw)],
+        ['+4D-Agent ' + label, agent == null ? '—' : score(agent)],
+        ['平均变化', agent == null ? '—' : pp(raw, agent) + ' pp', direction(raw, agent)],
+        ['优于 Raw 的场景', agent == null ? '—' : wins + '/' + paired.length]
+      ];
+      for (const [title, value, cls] of stats) summary.append(el('div', {}, el('dt', {}, title), el('dd', { class: cls }, value)));
+      const averages = [['均值 (' + (paired.length || rows.length) + ')', paired.length ? paired : rows]];
+      dispose = renderComparisons('v2w', '#video2world', rows, averages, score);
+    }
+    function choose(key, rc) {
+      const url = new URL(location.href);
+      if (key === 'astra') url.searchParams.delete('v2w');
+      else url.searchParams.set('v2w', key);
+      if (rc === 'rc2') url.searchParams.delete('version');
+      else url.searchParams.set('version', rc);
+      url.hash = 'video2world';
+      history.replaceState(null, '', url);
+      show(key, rc);
+    }
+    const modelPicker = radios($('#v2w-model'), key => choose(key, version));
+    const versionPicker = radios($('#v2w-version'), rc => choose(model, rc));
+    function restore() {
+      const query = new URLSearchParams(location.search);
+      const key = Object.hasOwn(models, query.get('v2w')) ? query.get('v2w') : 'astra';
+      const rc = query.get('version') === 'rc1' ? 'rc1' : 'rc2';
+      modelPicker.set(key, false);
+      versionPicker.set(rc, false);
+      show(key, rc);
+    }
+    restore();
+    addEventListener('popstate', restore);
+  }
+
+  const isPaired = r => Number.isFinite(r.raw) && Number.isFinite(r.agent);
+  const pp = (raw, agent) => signed((agent - raw) * 100, 2);
+  const direction = (raw, agent) => agent == null || agent === raw ? '' : agent > raw ? 'pos' : 'neg';
+  function aggregate(rows) {
+    const mean = key => rows.length && rows.every(r => Number.isFinite(r[key]))
+      ? rows.reduce((sum, r) => sum + r[key], 0) / rows.length : null;
+    return { raw: mean('raw'), agent: mean('agent') };
+  }
+
   function renderPublic12({ rows, name, dir }, extra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
-    const paired = rows.filter(r => Number.isFinite(r.raw) && Number.isFinite(r.uf));
+    const scenes = rows.map(row => ({
+      ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
+      base: './assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
+    }));
+    const paired = scenes.filter(isPaired);
     const complete = paired.length === rows.length;
     const single = paired.length === 1;
     $('#uf-progress').textContent = '已出分 ' + paired.length + ' / ' + rows.length + ' 场' +
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
         complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。');
-    const mean = (a, key) => a.reduce((sum, r) => sum + r[key], 0) / a.length;
-    const pp = (raw, uf) => signed((uf - raw) * 100, 2);
-    const relative = (raw, uf) => signed((uf / raw - 1) * 100, 2, '%');
-    const aggregate = a => ({ raw: mean(a, 'raw'), uf: mean(a, 'uf') });
-    const { raw, uf } = aggregate(paired);
-    const wins = paired.filter(r => r.uf > r.raw).length;
+    const { raw, agent } = aggregate(paired);
+    const wins = paired.filter(r => r.agent > r.raw).length;
     if (paired.length) {
-      const gain = pp(raw, uf) + ' pp';
+      const gain = pp(raw, agent) + ' pp';
       const summary = $('#uf-highlight');
-      summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(uf)),
+      summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
         el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
-      for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(uf)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
+      for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
         $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', {}, value)));
       }
     }
-    const maxDelta = Math.max(.01, ...paired.map(r => Math.abs(r.uf - r.raw)));
-    function scoreRow(title, { raw, uf }) {
-      const ok = Number.isFinite(raw) && Number.isFinite(uf);
-      const cls = ok && uf !== raw ? (uf > raw ? 'pos' : 'neg') : '';
+    const averages = single ? [] : [
+      ['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')],
+      [complete ? '全部' : '已出分', paired]
+    ].map(([split, list]) => [split + '均值 (' + list.length + ')', list]);
+    return renderComparisons('uf', '#public12', scenes, averages, f4);
+  }
+
+  // Each benchmark owns its table, playback state and cleanup, including on model switches.
+  function renderComparisons(prefix, section, rows, averages, format) {
+    const table = $(section + ' .uf-table');
+    const container = $('#' + prefix + '-rows');
+    table.tBodies[0].replaceChildren();
+    table.tFoot.replaceChildren();
+    container.replaceChildren();
+    const maxDelta = Math.max(.01, ...rows.filter(isPaired).map(r => Math.abs(r.agent - r.raw)));
+    function scoreRow(title, { raw, agent }) {
+      const ok = isPaired({ raw, agent });
+      const cls = ok ? direction(raw, agent) : '';
       const bar = el('i', { 'aria-hidden': 'true' });
-      if (ok) bar.style.width = (Math.abs(uf - raw) / maxDelta * 100) + '%';
+      if (ok) bar.style.width = (Math.abs(agent - raw) / maxDelta * 100) + '%';
       return el('tr', {}, el('th', { scope: 'row' }, title),
-        el('td', {}, raw == null ? '' : f4(raw)), el('td', { class: 'is-ours' }, uf == null ? '' : f4(uf)),
-        el('td', { class: cls }, ok ? el('span', { class: 'uf-bar' }, bar) : null, ok ? pp(raw, uf) : ''),
-        el('td', { class: 'uf-rel ' + cls }, ok && raw ? relative(raw, uf) : ''));
+        el('td', {}, raw == null ? '' : format(raw)), el('td', { class: 'is-ours' }, agent == null ? '' : format(agent)),
+        el('td', { class: cls }, ok ? el('span', { class: 'uf-bar' }, bar) : null, ok ? pp(raw, agent) : ''),
+        el('td', { class: 'uf-rel ' + cls }, ok && raw ? signed((agent / raw - 1) * 100, 2, '%') : ''));
     }
-    const table = $('.uf-table');
     const players = new Map();
     const visibility = new IntersectionObserver(entries => {
       for (const e of entries) if (!e.isIntersecting) players.get(e.target)?.();
@@ -383,35 +474,44 @@
     const onVisibility = () => { if (document.hidden) pauseAll(); };
     document.addEventListener('visibilitychange', onVisibility);
     for (const row of rows) {
-      const { id, domain, raw, uf, fps, frames, height } = row;
-      const ready = paired.includes(row);
-      const label = el(ready ? 'a' : 'span', ready ? { href: '#uf-' + id } : {}, id);
-      label.append(el('small', {}, domain === 'real' ? '真实' : '合成'));
+      const { id, raw, agent, fps, frames, width = 640, height, base, rawFile, agentFile } = row;
+      const ready = isPaired(row);
+      const playable = ready || (prefix === 'v2w' && Number.isFinite(raw));
+      const anchor = prefix + '-' + id;
+      const caption = row.context ? id.toUpperCase() + ' · ' + row.title : id;
+      const label = el(playable ? 'a' : 'span', playable ? { href: '#' + anchor } : {}, caption);
+      label.append(el('small', {}, row.detail));
       const tr = scoreRow(label, row);
-      tr.classList.toggle('uf-pending', !ready);
+      tr.classList.toggle('uf-pending', !playable);
       table.tBodies[0].append(tr);
-      if (!ready) continue;
+      if (!playable) continue;
 
       const grid = el('div', { class: 'uf-grid' });
-      const videos = [['input', '输入', null], ['raw', 'Raw baseline', raw], ['agent', '+4D-Agent', uf]].map(([key, title, value]) => {
-        const src = './assets/videos/public12/' + dir + id + '/' + key;
-        const video = el('video', { width: 640, height, poster: src + '.jpg', preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
+      const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw]];
+      if (ready) columns.push([agentFile, '+4D-Agent', agent]);
+      const videos = columns.map(([file, title, value]) => {
+        const src = base + file;
+        const video = el('video', { width, height, poster: src + '.jpg', preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
         video.muted = true;
         const link = el('a', { href: src + '.mp4', target: '_blank', rel: 'noopener', title: '单独打开 ' + title }, title, icon('out'));
-        grid.append(el('div', {}, el('div', { class: 'uf-label' }, link, el('span', {}, value == null ? fps + ' fps' : f4(value))), video));
+        const info = row.context ? (frames / fps).toFixed(1) + ' s' : fps + ' fps';
+        grid.append(el('div', {}, el('div', { class: 'uf-label' }, link, el('span', {}, value == null ? info : format(value))), video));
         video.src = link.href;
         return video;
       });
+      if (!ready) grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, '+4D-Agent'),
+        el('div', { class: 'v2w-placeholder' }, '暂无回放')));
       const play = el('button', { type: 'button', class: 'ctl__b', 'aria-label': '同步播放' }, icon('play'));
       const range = el('input', { type: 'range', min: 0, max: frames - 1, value: 0, 'aria-label': id + ' 同步视频帧' });
       const frame = el('span', { class: 'ctl__f' });
       const speed = el('div', { class: 'seg seg--s', role: 'radiogroup', 'aria-label': '播放速度' },
         ...[.5, 1].map(v => el('button', { type: 'button', role: 'radio', 'data-v': v, 'aria-checked': v === 1 }, v + '×')));
       const message = el('p', { class: 'note', role: 'status' });
-      const fig = el('figure', { id: 'uf-' + id, class: 'uf-scene' + (uf < raw ? ' uf-loss' : ''), 'aria-label': id + ' 同步对比' },
-        el('figcaption', {}, el('b', {}, id), el('span', {}, names[id]), el('strong', {}, pp(raw, uf) + ' pp'), el('a', { href: '#public12' }, '表格 ↑')),
+      const fig = el('figure', { id: anchor, class: 'uf-scene' + (ready && agent < raw ? ' uf-loss' : ''), 'aria-label': id + ' 同步对比' },
+        el('figcaption', {}, el('b', {}, caption), el('span', {}, row.context || row.title),
+          ready ? el('strong', {}, pp(raw, agent) + ' pp') : null, el('a', { href: section }, '表格 ↑')),
         grid, el('div', { class: 'uf-controls' }, play, range, frame, speed), message);
-      $('#uf-rows').append(fig);
+      container.append(fig);
 
       let playing = false, generation = 0, rate = 1;
       const paint = n => {
@@ -483,14 +583,14 @@
       players.set(fig, pause);
       visibility.observe(fig);
     }
-    for (const [split, list] of [['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')], [complete ? '全部' : '已出分', paired]]) {
-      if (!single && list.length) table.tFoot.append(scoreRow(split + '均值 (' + list.length + ')', aggregate(list)));
+    for (const [title, list] of averages) {
+      if (list.length) table.tFoot.append(scoreRow(title, aggregate(list)));
     }
     return () => {
       pauseAll();
       visibility.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      for (const v of $$('#uf-rows video')) {
+      for (const v of $$('video', container)) {
         v.removeAttribute('src');
         v.load();
       }
@@ -1408,9 +1508,10 @@
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
       return [key, { file, dir: key === 'astra' ? '' : key + '/', rows: await readData(file).catch(() => null) }];
     }));
-    Promise.all([readData('site_data'), readData('page_extra'), scores])
-      .then(([data, extra, public12]) => {
+    Promise.all([readData('site_data'), readData('page_extra'), scores, readData('video2world').catch(() => null)])
+      .then(([data, extra, public12, v2w]) => {
         safe(initPublic12, Object.fromEntries(public12), extra);
+        safe(initVideo2World, v2w);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;

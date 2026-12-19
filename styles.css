@@ -803,7 +803,7 @@ code.plain{background:none; padding:0}
 .lb :focus-visible{outline-color:#fff}
 html:has(.lb[open]){overflow:hidden}
 
-/* Public-12 */
+/* Public-12 and Video2World */
 .uf-link{width:fit-content;text-decoration:none;color:var(--pos)}
 .uf-link:hover{text-decoration:underline}
 .uf-highlight a{margin-top:28px;border-block:1px solid var(--line-strong);padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;text-decoration:none;font-weight:500;color:var(--ink)}
@@ -816,10 +816,18 @@ html:has(.lb[open]){overflow:hidden}
 .uf-eyebrow{font:500 15px/1.6 var(--mono);color:var(--accent-ink);margin-bottom:10px}
 .uf-eyebrow span{color:var(--line-strong)}
 .uf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
-#uf-model{flex:none;margin-bottom:4px}
-#uf-model button{font-weight:500;min-height:36px}
-#uf-progress{color:var(--ink-2);font-size:14px;margin-top:12px}
-#uf-overview{margin-top:16px}
+.uf-head .seg{flex:none;margin-bottom:4px}
+.uf-head .seg button{font-weight:500;min-height:36px}
+#uf-progress,#v2w-progress{color:var(--ink-2);font-size:14px;margin-top:12px}
+#uf-overview,#v2w-overview{margin-top:16px}
+.v2w-options,.v2w-version{display:flex;align-items:center;gap:12px}
+.v2w-options{margin-top:16px;justify-content:space-between}
+.v2w-options .lead{margin:0}
+.v2w-version{flex:none;color:var(--ink-2);font:500 14px/1.6 var(--mono)}
+#v2w-overview .pos{color:var(--pos)}
+#v2w-overview .neg{color:var(--accent-ink)}
+.v2w-placeholder{aspect-ratio:1;display:grid;place-items:center;border:1px dashed var(--line-strong);border-radius:var(--r-s);color:var(--ink-3);font-size:13px}
+.uf-grid .v2w-empty .uf-label{color:var(--ink-3)}
 .uf-pending th{color:var(--ink-3);font:400 14px/1.6 var(--mono)}
 .uf-pending th small{font-family:var(--sans)}
 .uf-scene.uf-loss strong,.uf-loss .uf-grid>div:last-child .uf-label :is(a,span){color:var(--accent-ink)}
@@ -834,7 +842,7 @@ html:has(.lb[open]){overflow:hidden}
 .uf-table tfoot tr:last-child th{padding-left:8px}
 .uf-bar{display:inline-block;width:clamp(52px,12vw,166px);margin-right:16px;background:var(--line);vertical-align:middle}
 .uf-bar i{display:block;height:5px;background:currentColor}
-#uf-note{margin:16px 0 4px}
+#uf-note,#v2w-note{margin:16px 0 4px}
 .uf-scene{padding-top:22px;margin-top:26px;border-top:1px solid var(--line-strong)}
 .uf-scene figcaption{color:var(--ink);gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .uf-scene b{font:600 18px/1.4 var(--mono)}
@@ -853,35 +861,39 @@ html:has(.lb[open]){overflow:hidden}
 .uf-controls input{min-width:0;flex:1;accent-color:var(--ink);cursor:pointer;height:32px}
 .uf-controls .ctl__f{min-width:9ch;text-align:right}
 @media(max-width:800px){
-  #uf-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #uf-overview>div:nth-child(odd){border-left:none;padding-left:0}
-  #uf-overview>div:nth-child(n+3){border-top:1px solid var(--line)}
+  :is(#uf-overview,#v2w-overview){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#uf-overview,#v2w-overview)>div:nth-child(odd){border-left:none;padding-left:0}
+  :is(#uf-overview,#v2w-overview)>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .v2w-options{align-items:start;flex-direction:column}
+  .v2w-empty .uf-label{min-height:3.2em;box-sizing:content-box}
   .uf-label{flex-direction:column;align-items:start;gap:0}
   .uf-bar,.uf-rel,.uf-table thead span,.uf-table tbody th small{display:none}
   .uf-highlight a{gap:8px 14px}
   .uf-highlight span{margin:0}
 }
 @media(max-width:560px){
-  #uf-model{width:100%;margin-bottom:0}
-  #uf-model button{flex:1;padding-inline:4px;font-size:13px;text-align:center}
-  #uf-model button span{display:none}
+  .uf-head .seg{width:100%;margin-bottom:0}
+  .uf-head .seg button{flex:1;padding-inline:4px;font-size:13px;text-align:center}
+  .uf-head .seg button span{display:none}
   .uf-head{gap:14px}
   .uf-head h2{font-size:clamp(19px,6.35vw,28px)}
   .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
   .uf-highlight b{grid-row:2}
   .uf-highlight span{grid-area:1 / 2;font-size:12px}
-  #uf-overview dd{font-size:clamp(18px,5.4vw,26px)}
-  #uf-overview>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
-  #uf-overview>div:nth-child(even){padding-left:12px}
-  #uf-overview>div:nth-child(-n+2){border-top:none}
-  #uf-overview dt{font-size:13px}
-  #public12 .uf-table tbody th small{display:none}
+  :is(#uf-overview,#v2w-overview) dd{font-size:clamp(18px,5.4vw,26px)}
+  :is(#uf-overview,#v2w-overview)>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
+  :is(#uf-overview,#v2w-overview)>div:nth-child(even){padding-left:12px}
+  :is(#uf-overview,#v2w-overview)>div:nth-child(-n+2){border-top:none}
+  :is(#uf-overview,#v2w-overview) dt{font-size:13px}
+  :is(#public12,#video2world) .uf-table tbody th small{display:none}
+  .v2w-placeholder{font-size:11px}
   .uf-table :is(th,td),.uf-table tbody th a{font-size:clamp(10px,3vw,13px);letter-spacing:-.03em}
   .uf-table :is(th,td):not(:first-child){padding-left:4px}
   .uf-table tbody th a{padding:4px 0}
   .uf-scene figcaption{gap:6px 10px;font-size:12px}
   .uf-scene b,.uf-scene strong{font-size:13px}
   .uf-scene figcaption span{display:none}
+  #v2w-rows figcaption span{display:block;order:1;flex-basis:100%;color:var(--ink-2)}
   .uf-grid{gap:4px}
   .uf-label,.uf-label span{font-size:clamp(10px,3vw,13px)}
   .uf-label .ic{display:none}
