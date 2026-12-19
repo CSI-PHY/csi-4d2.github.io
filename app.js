@@ -1552,7 +1552,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['video2world', 'physcodegym'].includes(n) ? '?v=pcg-1219-cb7076b0' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['video2world', 'physcodegym'].includes(n) ? '?v=pcg-1219-1de854ea' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
