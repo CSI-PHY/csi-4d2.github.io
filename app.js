@@ -1638,7 +1638,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=rc2-fdbaafae' : ['video2world', 'physcodegym'].includes(n) ? '?v=pcg-1219-97ff7eb6' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-75483fd5f1cb' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-75483fd5f1cb' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
