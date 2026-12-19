@@ -815,7 +815,14 @@ html:has(.lb[open]){overflow:hidden}
 .hero__legacy+.kpis{margin-top:8px}
 .uf-eyebrow{font:500 15px/1.6 var(--mono);color:var(--accent-ink);margin-bottom:10px}
 .uf-eyebrow span{color:var(--line-strong)}
-#uf-overview{margin-top:28px}
+.uf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#uf-model{flex:none;margin-bottom:4px}
+#uf-model button{font-weight:500;min-height:36px}
+#uf-progress{color:var(--ink-2);font-size:14px;margin-top:12px}
+#uf-overview{margin-top:16px}
+.uf-pending th{color:var(--ink-3);font:400 14px/1.6 var(--mono)}
+.uf-pending th small{font-family:var(--sans)}
+.uf-scene.uf-loss strong,.uf-loss .uf-grid>div:last-child .uf-label :is(a,span){color:var(--accent-ink)}
 .uf-heading,.uf-scene figcaption,.uf-controls,.uf-label,.uf-label a{display:flex;align-items:center}
 .uf-heading{margin:44px 0 12px;justify-content:space-between;font-size:14px}
 .uf-table{border-collapse:collapse;width:100%}
@@ -855,6 +862,10 @@ html:has(.lb[open]){overflow:hidden}
   .uf-highlight span{margin:0}
 }
 @media(max-width:560px){
+  #uf-model{width:100%;margin-bottom:0}
+  #uf-model button{flex:1;padding-inline:4px;font-size:13px;text-align:center}
+  .uf-head{gap:14px}
+  .uf-head h2{font-size:clamp(19px,6.35vw,28px)}
   .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
   .uf-highlight b{grid-row:2}
   .uf-highlight span{grid-area:1 / 2;font-size:12px}

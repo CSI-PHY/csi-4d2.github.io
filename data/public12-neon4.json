@@ -1,0 +1,98 @@
+[
+  {
+    "id": "PF_09",
+    "domain": "synthetic",
+    "raw": 0.7755614848719615,
+    "uf": 0.769998152003685,
+    "height": 360,
+    "frames": 181,
+    "fps": 24
+  },
+  {
+    "id": "physics_iq_06",
+    "domain": "real",
+    "raw": 0.6442380105733799,
+    "uf": 0.6996779255141128,
+    "height": 360,
+    "frames": 240,
+    "fps": 30
+  },
+  {
+    "id": "t_rex_02",
+    "domain": "real",
+    "raw": 0.6584511516139637,
+    "uf": 0.6883970284055557,
+    "height": 360,
+    "frames": 151,
+    "fps": 24
+  },
+  {
+    "id": "piq_11",
+    "domain": "real",
+    "raw": 0.7239633709201856,
+    "uf": 0.7169230811390435,
+    "height": 360,
+    "frames": 240,
+    "fps": 30
+  },
+  {
+    "id": "Z_12",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "B_06",
+    "domain": "synthetic",
+    "raw": 0.8769005411406112,
+    "uf": 0.8863656986777978,
+    "height": 360,
+    "frames": 260,
+    "fps": 24
+  },
+  {
+    "id": "CK_04",
+    "domain": "synthetic",
+    "raw": 0.9431680351999394,
+    "uf": 0.94670944997833,
+    "height": 360,
+    "frames": 100,
+    "fps": 24
+  },
+  {
+    "id": "B_24",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "robo360_05",
+    "domain": "real",
+    "raw": 0.7386656527358858,
+    "uf": 0.7964319100779713,
+    "height": 480,
+    "frames": 240,
+    "fps": 24
+  },
+  {
+    "id": "abc_130k_01",
+    "domain": "real",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "CK_02",
+    "domain": "synthetic",
+    "raw": null,
+    "uf": null
+  },
+  {
+    "id": "aloha_01",
+    "domain": "real",
+    "raw": 0.665254705536027,
+    "uf": 0.7116844362898355,
+    "height": 480,
+    "frames": 276,
+    "fps": 24
+  }
+]

@@ -294,9 +294,54 @@
   });
 
   /* Public-12, separate from the earlier dev40 cohort. */
-  function initPublic12(rows, extra) {
+  function initPublic12(astra, neon4, extra) {
+    const models = {
+      astra: { rows: astra, name: 'GPT-6-Astra', effort: 'max', file: 'public12', dir: '', note: $('#uf-baseline').textContent },
+      neon4: { rows: neon4, name: 'Gemini-4-Neon', effort: 'xhigh', file: 'public12-neon4', dir: 'neon4/',
+        note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。两种模型的已出分场景不同，均值不能直接横向比较。' }
+    };
+    let current, dispose;
+    function show(key) {
+      if (current === key) return;
+      if (dispose) dispose();
+      current = key;
+      const model = models[key];
+      for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, .uf-table tbody, .uf-table tfoot')) node.replaceChildren();
+      $('#uf-title').textContent = model.name + ' + 4D-Agent';
+      $('#uf-effort').textContent = model.effort;
+      $('#uf-download').href = './data/' + model.file + '.json';
+      $('#uf-download').hidden = !model.rows;
+      $('#uf-baseline').textContent = model.note;
+      $('#uf-highlight').hidden = true;
+      if (!model.rows) {
+        $('#uf-progress').textContent = model.name + ' 数据加载失败，请刷新重试。';
+        return;
+      }
+      dispose = renderPublic12(model, extra);
+    }
+    const picker = radios($('#uf-model'), key => {
+      const url = new URL(location.href);
+      if (key === 'neon4') url.searchParams.set('model', key);
+      else url.searchParams.delete('model');
+      url.hash = 'public12';
+      history.replaceState(null, '', url);
+      show(key);
+    });
+    function restore() {
+      const key = new URLSearchParams(location.search).get('model') === 'neon4' ? 'neon4' : 'astra';
+      picker.set(key, false);
+      show(key);
+    }
+    restore();
+    addEventListener('popstate', restore);
+  }
+
+  function renderPublic12({ rows, name, dir }, extra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const paired = rows.filter(r => Number.isFinite(r.raw) && Number.isFinite(r.uf));
+    const complete = paired.length === rows.length;
+    $('#uf-progress').textContent = '已出分 ' + paired.length + ' / ' + rows.length +
+      (complete ? ' 场' : ' 场 · 未出分场景留空，均值和胜场仅统计已出分的配对。');
     const mean = (a, key) => a.reduce((sum, r) => sum + r[key], 0) / a.length;
     const pp = (raw, uf) => signed((uf - raw) * 100, 2);
     const relative = (raw, uf) => signed((uf / raw - 1) * 100, 2, '%');
@@ -306,7 +351,7 @@
     if (paired.length) {
       const gain = pp(raw, uf) + ' pp';
       const summary = $('#uf-highlight');
-      summary.append(el('a', { href: '#public12' }, 'Public-12 · Unified Final', el('b', {}, f4(raw) + ' → ' + f4(uf)),
+      summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(uf)),
         el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
       for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(uf)], ['平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
@@ -321,27 +366,30 @@
       if (ok) bar.style.width = (Math.abs(uf - raw) / maxDelta * 100) + '%';
       return el('tr', {}, el('th', { scope: 'row' }, title),
         el('td', {}, raw == null ? '' : f4(raw)), el('td', { class: 'is-ours' }, uf == null ? '' : f4(uf)),
-        el('td', { class: cls }, el('span', { class: 'uf-bar' }, bar), ok ? pp(raw, uf) : ''),
+        el('td', { class: cls }, ok ? el('span', { class: 'uf-bar' }, bar) : null, ok ? pp(raw, uf) : ''),
         el('td', { class: 'uf-rel ' + cls }, ok && raw ? relative(raw, uf) : ''));
     }
     const table = $('.uf-table');
     const players = new Map();
     const visibility = new IntersectionObserver(entries => {
-      for (const e of entries) if (!e.isIntersecting) players.get(e.target)();
+      for (const e of entries) if (!e.isIntersecting) players.get(e.target)?.();
     });
     const pauseAll = () => players.forEach(stop => stop());
-    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAll(); });
+    const onVisibility = () => { if (document.hidden) pauseAll(); };
+    document.addEventListener('visibilitychange', onVisibility);
     for (const row of rows) {
       const { id, domain, raw, uf, fps, frames, height } = row;
       const ready = paired.includes(row);
       const label = el(ready ? 'a' : 'span', ready ? { href: '#uf-' + id } : {}, id);
       label.append(el('small', {}, domain === 'real' ? '真实' : '合成'));
-      table.tBodies[0].append(scoreRow(label, row));
+      const tr = scoreRow(label, row);
+      tr.classList.toggle('uf-pending', !ready);
+      table.tBodies[0].append(tr);
       if (!ready) continue;
 
       const grid = el('div', { class: 'uf-grid' });
       const videos = [['input', '输入', null], ['raw', 'Raw baseline', raw], ['agent', '+4D-Agent', uf]].map(([key, title, value]) => {
-        const src = './assets/videos/public12/' + id + '/' + key;
+        const src = './assets/videos/public12/' + dir + id + '/' + key;
         const video = el('video', { width: 640, height, poster: src + '.jpg', preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
         video.muted = true;
         const link = el('a', { href: src + '.mp4', target: '_blank', rel: 'noopener', title: '单独打开 ' + title }, title, icon('out'));
@@ -355,7 +403,7 @@
       const speed = el('div', { class: 'seg seg--s', role: 'radiogroup', 'aria-label': '播放速度' },
         ...[.5, 1].map(v => el('button', { type: 'button', role: 'radio', 'data-v': v, 'aria-checked': v === 1 }, v + '×')));
       const message = el('p', { class: 'note', role: 'status' });
-      const fig = el('figure', { id: 'uf-' + id, class: 'uf-scene', 'aria-label': id + ' 同步对比' },
+      const fig = el('figure', { id: 'uf-' + id, class: 'uf-scene' + (uf < raw ? ' uf-loss' : ''), 'aria-label': id + ' 同步对比' },
         el('figcaption', {}, el('b', {}, id), el('span', {}, names[id]), el('strong', {}, pp(raw, uf) + ' pp'), el('a', { href: '#public12' }, '表格 ↑')),
         grid, el('div', { class: 'uf-controls' }, play, range, frame, speed), message);
       $('#uf-rows').append(fig);
@@ -430,9 +478,19 @@
       players.set(fig, pause);
       visibility.observe(fig);
     }
-    for (const [name, list] of [['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')], ['全部', paired]]) {
-      if (list.length) table.tFoot.append(scoreRow(name + '均值 (' + list.length + ')', aggregate(list)));
+    for (const [split, list] of [['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')], [complete ? '全部' : '已出分', paired]]) {
+      if (list.length) table.tFoot.append(scoreRow(split + '均值 (' + list.length + ')', aggregate(list)));
     }
+    return () => {
+      pauseAll();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      for (const v of $$('#uf-rows video')) {
+        v.removeAttribute('src');
+        v.load();
+      }
+      players.clear();
+    };
   }
 
   function initHero(st, data, extra) {
@@ -1340,10 +1398,9 @@
     });
 
     const readData = n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-    Promise.all([readData('site_data'), readData('page_extra'), readData('public12').catch(() => null)])
-      .then(([data, extra, public12]) => {
-        if (public12) safe(initPublic12, public12, extra);
-        else $('#uf-note').textContent = 'Public-12 数据加载失败，请刷新重试。';
+    Promise.all([readData('site_data'), readData('page_extra'), readData('public12').catch(() => null), readData('public12-neon4').catch(() => null)])
+      .then(([data, extra, public12, neon4]) => {
+        safe(initPublic12, public12, neon4, extra);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;
