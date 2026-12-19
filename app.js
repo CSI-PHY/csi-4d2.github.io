@@ -419,6 +419,13 @@
       const summaryLabel = paired.length ? '配对均值' : submitted.length ? label + ' 均值' : 'Raw 均值';
       const averages = [[summaryLabel + ' (' + available.length + ')', available]];
       dispose = renderComparisons(prefix, '#' + section, rows, averages, score);
+      const repeat = data.rows[0]?.astraRepeat;
+      if (pcg && key === 'astra' && rc === 'rc2' && Number.isFinite(repeat?.score)) {
+        const p = rows[0];
+        const link = el('a', { class: 'tlink', href: p.base + 'astra-repeat.mp4', target: '_blank', rel: 'noopener' }, '查看 Raw、首次和复测视频 ↗');
+        const note = el('p', { class: 'note' }, 'P01 独立复测 ' + score(repeat.score) + '，较首次 ' + pp(p.agent, repeat.score) + ' pp，较 Raw ' + pp(p.raw, repeat.score) + ' pp。复测不计入均值。', ' ', link);
+        $('#pcg-p01').append(note);
+      }
     }
     function choose(key, rc) {
       const url = new URL(location.href);
@@ -1638,7 +1645,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-1869b1e10749' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-1869b1e10749' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-87761634de8e' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-87761634de8e' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

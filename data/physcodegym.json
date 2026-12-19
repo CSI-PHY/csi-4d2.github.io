@@ -31,7 +31,12 @@
       "frames": 240,
       "fps": 30,
       "width": 640,
-      "height": 360
+      "height": 360,
+      "astraRepeat": {
+        "score": 0.7294547810553034,
+        "frames": 240,
+        "fps": 30
+      }
     },
     {
       "id": "p02",
