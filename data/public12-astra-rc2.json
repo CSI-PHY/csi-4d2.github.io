@@ -1,0 +1,57 @@
+{
+  "release": "123c7b15",
+  "rows": [
+    {
+      "id": "PF_09",
+      "rc2": null
+    },
+    {
+      "id": "physics_iq_06",
+      "rc2": null
+    },
+    {
+      "id": "t_rex_02",
+      "rc2": null
+    },
+    {
+      "id": "piq_11",
+      "rc2": null
+    },
+    {
+      "id": "Z_12",
+      "rc2": null
+    },
+    {
+      "id": "B_06",
+      "rc2": null
+    },
+    {
+      "id": "CK_04",
+      "rc2": null
+    },
+    {
+      "id": "B_24",
+      "rc2": 0.8641468091790364,
+      "video": true,
+      "frames": 200,
+      "fps": 24,
+      "source": "RC2 canary"
+    },
+    {
+      "id": "robo360_05",
+      "rc2": null
+    },
+    {
+      "id": "abc_130k_01",
+      "rc2": null
+    },
+    {
+      "id": "CK_02",
+      "rc2": null
+    },
+    {
+      "id": "aloha_01",
+      "rc2": null
+    }
+  ]
+}

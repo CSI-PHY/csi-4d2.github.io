@@ -868,6 +868,53 @@ html:has(.lb[open]){overflow:hidden}
 .uf-controls{gap:14px;margin-top:10px}
 .uf-controls input{min-width:0;flex:1;accent-color:var(--ink);cursor:pointer;height:32px}
 .uf-controls .ctl__f{min-width:9ch;text-align:right}
+
+/* Public-12 includes a second, separately paired Astra baseline comparison. */
+.uf-rc2-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:24px 0 12px;font-size:14px}
+.uf-rc2-head b{font:600 15px/1.6 var(--mono)}
+.uf-rc2-head p{color:var(--ink-2);margin-right:auto}
+#uf-rc2-overview .pos{color:var(--pos)}
+#uf-rc2-overview .neg,#public12 .uf-scene strong.neg,#public12 .uf-grid>div.neg .uf-label :is(a,span){color:var(--accent-ink)}
+#public12.has-rc2 .uf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#public12.has-rc2 .uf-grid video{object-fit:contain}
+#public12.has-rc2 .uf-grid>div:nth-child(3) .uf-label :is(a,span){font-weight:600;color:var(--pos)}
+#public12.has-rc2 .uf-grid .uf-rc2-empty .uf-label :is(a,span){font-weight:400;color:var(--ink-3)}
+.uf-rc2-empty .uf-label{color:var(--ink-3)}
+.uf-rc2-placeholder{border:1px dashed var(--line-strong);border-radius:var(--r-s);display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+#public12.has-rc2 .uf-table tr>:nth-child(6){border-left:1px solid var(--line)}
+#public12.has-rc2 .uf-rel{padding-right:20px}
+#public12.has-rc2 .uf-bar{width:clamp(48px,6vw,88px);margin-right:10px}
+#public12.has-rc2 .uf-table tfoot tr:nth-child(3)>*{font-weight:600}
+.uf-compact{display:none}
+@media(max-width:1060px){
+  #public12.has-rc2 .uf-bar,#public12.has-rc2 .uf-table tbody th small{display:none}
+}
+@media(max-width:860px){
+  #public12.has-rc2 .uf-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  #public12.has-rc2 .uf-label{flex-direction:row;align-items:center}
+  #public12.has-rc2 .uf-table tr>:nth-child(4){padding-right:12px}
+  #public12.has-rc2 .uf-table :is(.uf-rel,thead span){display:none}
+}
+@media(max-width:680px){
+  #public12.has-rc2 .uf-table tr>:nth-child(4),#public12.has-rc2 .uf-rc2-delta{display:none}
+  #public12.has-rc2 .uf-table tr>:nth-child(3){padding-right:6px}
+  #public12.has-rc2 .uf-table tr>:nth-child(6){padding-left:6px}
+  #public12.has-rc2 .uf-table .uf-compact{display:block;font:400 .92em/1.4 var(--mono)}
+  #public12.has-rc2 .uf-table .uf-compact::before{content:attr(data-delta)}
+  #public12.has-rc2 .uf-table thead th.is-ours::after{content:"较 Raw (pp)";display:block;color:var(--ink-3);font:400 10px/1.4 var(--sans)}
+  #public12.has-rc2 .uf-table td{vertical-align:top}
+  #public12.has-rc2 .uf-rc2-head p{order:1;flex-basis:100%}
+  #public12.has-rc2 .uf-rc2-head{column-gap:8px}
+}
+@media(max-width:560px){
+  #uf-rc2-overview dd{font-size:clamp(18px,5.4vw,26px)}
+  #uf-rc2-overview dt{font-size:13px}
+  #uf-rc2-overview>div{padding:12px 0}
+  #uf-rc2-overview>div:nth-child(even){padding-left:12px}
+  #public12.has-rc2 .uf-rc2-head{font-size:12px}
+  #public12.has-rc2 .uf-grid{column-gap:8px}
+  #public12.has-rc2 .uf-table tfoot tr:last-child th{padding-left:0}
+}
 @media(max-width:980px){
   #physcodegym .uf-table tbody th small{display:none}
 }

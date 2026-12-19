@@ -295,6 +295,8 @@
 
   /* Public-12, separate from the earlier dev40 cohort. */
   function initPublic12(scores, extra) {
+    const description = $('#uf-description').textContent;
+    const unit = $('#uf-unit').textContent;
     const models = {
       astra: { name: 'GPT-6-Astra', effort: 'max', note: $('#uf-baseline').textContent },
       neon4: { name: 'Gemini-4-Neon', effort: 'xhigh',
@@ -308,7 +310,20 @@
       if (dispose) dispose();
       current = key;
       const model = { ...models[key], ...scores[key] };
-      for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
+      for (const node of $$('#uf-overview, #uf-rc2-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
+      const compare = key === 'astra' && !!model.rows;
+      $('#public12').classList.toggle('has-rc2', compare);
+      $('#uf-rc2').hidden = !compare;
+      $('#uf-description').textContent = compare ? '对比 Raw baseline 与 4D-Agent 的两个版本，Unified Final（UF）和 vNext RC2。' : description;
+      $('#uf-unit').textContent = compare ? '差值以百分点（pp）表示。B_24 复用同版 RC2 先行测试。未出分的场景留空，RC2 仅统计同场配对。' : unit;
+      $('#uf-column').textContent = compare ? 'UF' : '+4D-Agent';
+      $('#uf-delta').textContent = compare ? 'UF − Raw' : 'Δ (pp)';
+      for (const th of $$('#public12 .uf-rc2-col')) th.remove();
+      if (compare) $('#public12 .uf-table thead tr').append(
+        el('th', { scope: 'col', class: 'uf-rc2-col is-ours' }, 'RC2'),
+        el('th', { scope: 'col', class: 'uf-rc2-col uf-rc2-delta' }, 'RC2 − Raw'),
+        el('th', { scope: 'col', class: 'uf-rc2-col' }, 'RC2 − UF')
+      );
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
       $('#uf-download').href = './data/' + model.file + '.json';
@@ -438,16 +453,56 @@
     return { raw: mean('raw'), agent: mean('agent') };
   }
 
-  function renderPublic12({ rows, name, dir }, extra) {
+  function renderRC2Summary(rows, available) {
+    const matched = rows.filter(r => isPaired(r) && Number.isFinite(r.rc2));
+    const video = matched.find(r => r.rc2Clip);
+    const shortcut = $('#uf-rc2-video');
+    shortcut.hidden = !video;
+    if (video) {
+      shortcut.href = '#uf-' + video.id;
+      shortcut.textContent = video.id + ' 四路对比 ↓';
+    }
+    $('#uf-rc2-download').hidden = !available;
+    $('#uf-rc2-overview').hidden = !matched.length;
+    const { raw, agent: uf } = aggregate(matched);
+    $('#uf-rc2-progress').textContent = available
+      ? '已配对 ' + matched.length + ' / ' + rows.length + ' 场' + (matched.length ? ' · 同场 UF ' + f4(uf) : '')
+      : 'RC2 分数加载失败，请刷新重试。';
+    if (!matched.length) return;
+    const rc2 = matched.reduce((sum, r) => sum + r.rc2, 0) / matched.length;
+    const wins = key => matched.filter(r => r.rc2 > r[key]).length + '/' + matched.length + ' 胜';
+    const stats = [
+      ['同场 Raw', f4(raw)], ['+4D-Agent RC2', f4(rc2)],
+      ['较 Raw · ' + wins('raw'), pp(raw, rc2) + ' pp', direction(raw, rc2)],
+      ['较 UF · ' + wins('agent'), pp(uf, rc2) + ' pp', direction(uf, rc2)]
+    ];
+    for (const [label, value, cls] of stats) {
+      $('#uf-rc2-overview').append(el('div', {}, el('dt', {}, label), el('dd', { class: cls }, value)));
+    }
+  }
+
+  function renderPublic12({ rows, name, dir, rc2Data }, extra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const scenes = rows.map(row => ({
       ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
       base: './assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
     }));
+    const compare = rc2Data !== undefined;
+    if (compare) {
+      const available = rc2Data?.release === '123c7b15' && Array.isArray(rc2Data.rows);
+      const records = new Map(available ? rc2Data.rows.map(r => [r.id, r]) : []);
+      for (const scene of scenes) {
+        const entry = records.get(scene.id);
+        const score = entry?.rc2;
+        scene.rc2 = Number.isFinite(score) && score >= 0 && score <= 1 ? score : null;
+        if (scene.rc2 != null && entry.video === true) scene.rc2Clip = entry;
+      }
+      renderRC2Summary(scenes, available);
+    }
     const paired = scenes.filter(isPaired);
     const complete = paired.length === rows.length;
     const single = paired.length === 1;
-    $('#uf-progress').textContent = '已出分 ' + paired.length + ' / ' + rows.length + ' 场' +
+    $('#uf-progress').textContent = (compare ? 'Unified Final · ' : '') + '已出分 ' + paired.length + ' / ' + rows.length + ' 场' +
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
         complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。');
     const { raw, agent } = aggregate(paired);
@@ -458,7 +513,7 @@
       summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
         el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
-      for (const [label, value] of [['Raw baseline', f4(raw)], ['+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
+      for (const [label, value] of [['Raw baseline', f4(raw)], [compare ? '+4D-Agent UF' : '+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
         $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', {}, value)));
       }
     }
@@ -466,26 +521,42 @@
       ['真实', paired.filter(r => r.domain === 'real')], ['合成', paired.filter(r => r.domain === 'synthetic')],
       [complete ? '全部' : '已出分', paired]
     ].map(([split, list]) => [split + '均值 (' + list.length + ')', list]);
-    return renderComparisons('uf', '#public12', scenes, averages, f4);
+    const matched = paired.filter(r => Number.isFinite(r.rc2));
+    if (matched.length && matched.length < paired.length) averages.push(['RC2 配对 (' + matched.length + ')', matched]);
+    return renderComparisons('uf', '#public12', scenes, averages, f4, compare);
   }
 
   // Each benchmark owns its table, playback state and cleanup, including on model switches.
-  function renderComparisons(prefix, section, rows, averages, format) {
+  function renderComparisons(prefix, section, rows, averages, format, compare = false) {
     const table = $(section + ' .uf-table');
     const container = $('#' + prefix + '-rows');
     table.tBodies[0].replaceChildren();
     table.tFoot.replaceChildren();
     container.replaceChildren();
     const maxDelta = Math.max(.01, ...rows.filter(isPaired).map(r => Math.abs(r.agent - r.raw)));
-    function scoreRow(title, { raw, agent }) {
+    function scoreRow(title, { raw, agent, rc2 }) {
       const ok = isPaired({ raw, agent });
       const cls = ok ? direction(raw, agent) : '';
       const bar = el('i', { 'aria-hidden': 'true' });
       if (ok) bar.style.width = (Math.abs(agent - raw) / maxDelta * 100) + '%';
-      return el('tr', {}, el('th', { scope: 'row' }, title),
+      const tr = el('tr', {}, el('th', { scope: 'row' }, title),
         el('td', {}, raw == null ? '' : format(raw)), el('td', { class: 'is-ours' }, agent == null ? '' : format(agent)),
         el('td', { class: cls }, ok ? el('span', { class: 'uf-bar' }, bar) : null, ok ? pp(raw, agent) : ''),
         el('td', { class: 'uf-rel ' + cls }, ok && raw ? signed((agent / raw - 1) * 100, 2, '%') : ''));
+      if (compare) {
+        const scored = Number.isFinite(rc2);
+        const delta = base => scored && Number.isFinite(base) ? pp(base, rc2) : '';
+        const compact = (text, color) => el('small', {
+          class: 'uf-compact ' + color, 'data-delta': text, 'aria-label': '较 Raw ' + text + ' pp'
+        });
+        if (ok) tr.cells[2].append(compact(pp(raw, agent), cls));
+        tr.append(
+          el('td', { class: 'is-ours' }, scored ? format(rc2) : '', scored ? compact(delta(raw), direction(raw, rc2)) : null),
+          el('td', { class: 'uf-rc2-delta ' + direction(raw, rc2) }, delta(raw)),
+          el('td', { class: direction(agent, rc2) }, delta(agent))
+        );
+      }
+      return tr;
     }
     const players = new Map();
     const visibility = new IntersectionObserver(entries => {
@@ -508,16 +579,24 @@
       if (!playable) continue;
 
       const grid = el('div', { class: 'uf-grid' });
-      const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw], [agentFile, '+4D-Agent', agent]];
+      const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw], [agentFile, compare ? '4D-Agent UF' : '+4D-Agent', agent]];
+      if (compare) columns.push(['rc2', '4D-Agent RC2', row.rc2]);
       const tracks = [];
       for (const [file, title, value] of columns) {
+        if (file === 'rc2' && !row.rc2Clip) {
+          const empty = el('div', { class: 'uf-rc2-placeholder' }, value == null ? '待出分' : '暂无回放');
+          empty.style.aspectRatio = width + ' / ' + height;
+          grid.append(el('div', { class: 'uf-rc2-empty' },
+            el('div', { class: 'uf-label' }, title, el('span', {}, value == null ? '' : format(value))), empty));
+          continue;
+        }
         if (file !== 'input' && value == null) {
           grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, title),
             el('div', { class: 'v2w-placeholder' }, '暂无回放')));
           continue;
         }
         const src = base + file, cache = clips ? '?v=native' : '';
-        const clip = clips ? clips[file] : row;
+        const clip = clips ? clips[file] : file === 'rc2' ? { ...row, ...row.rc2Clip } : row;
         const duration = clip.frames / clip.fps;
         const v = el('video', { width, height, poster: src + '.jpg' + cache, preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
         v.muted = true;
@@ -527,7 +606,7 @@
         const status = clips ? el('span') : null;
         const meta = clips ? el('div', { class: 'clip-time' }, duration.toFixed(1) + ' s', status) : null;
         if (clips && file === 'input') label.lastChild.textContent = clip.fps + ' fps';
-        grid.append(el('div', {}, label, v, meta));
+        grid.append(el('div', compare && file === 'rc2' ? { class: direction(raw, value) } : {}, label, v, meta));
         v.src = link.href;
         tracks.push({ v, duration, last: duration - .5 / clip.fps, status });
       }
@@ -535,7 +614,7 @@
       // time bases without changing a single source frame or playback rate.
       const master = tracks.reduce((a, b) => a.duration >= b.duration ? a : b);
       const hz = clips ? 15 : fps;
-      const end = clips ? Math.round(master.duration * hz) : frames - 1;
+      const end = clips ? Math.round(master.duration * hz) : compare ? Math.round(master.duration * hz) - 1 : frames - 1;
       const play = el('button', { type: 'button', class: 'ctl__b', 'aria-label': '同步播放' }, icon('play'));
       const range = el('input', { type: 'range', min: 0, max: end, value: 0, 'aria-label': id + (clips ? ' 同步时间' : ' 同步视频帧') });
       const frame = el('span', { class: clips ? 'v2w-clock' : 'ctl__f' });
@@ -544,14 +623,16 @@
       const message = el('p', { class: 'note', role: 'status' });
       const fig = el('figure', { id: anchor, class: 'uf-scene' + (ready && agent < raw ? ' uf-loss' : ''), 'aria-label': id + ' 同步对比' },
         el('figcaption', {}, el('b', {}, caption), el('span', {}, row.context || row.title),
-          ready ? el('strong', {}, pp(raw, agent) + ' pp') : null, el('a', { href: section }, '表格 ↑')),
+          ready ? el('strong', {}, (compare ? 'UF ' : '') + pp(raw, agent) + ' pp') : null,
+          compare && row.rc2 != null ? el('strong', { class: direction(raw, row.rc2) }, 'RC2 ' + pp(raw, row.rc2) + ' pp') : null,
+          el('a', { href: section }, '表格 ↑')),
         grid, el('div', { class: 'uf-controls' }, play, range, frame, speed), message);
       container.append(fig);
 
       let playing = false, generation = 0, rate = 1;
       function paint(n) {
         range.value = n;
-        frame.textContent = clips ? (n / hz).toFixed(1) + ' / ' + master.duration.toFixed(1) + ' s' : (n + 1) + ' / ' + frames;
+        frame.textContent = clips ? (n / hz).toFixed(1) + ' / ' + master.duration.toFixed(1) + ' s' : (n + 1) + ' / ' + (end + 1);
         range.setAttribute('aria-valuetext', frame.textContent);
         if (clips) for (const { status, duration } of tracks) {
           const text = n / hz >= duration ? '已结束' : '';
@@ -634,7 +715,12 @@
       visibility.observe(fig);
     }
     for (const [title, list] of averages) {
-      if (list.length) table.tFoot.append(scoreRow(title, aggregate(list)));
+      if (!list.length) continue;
+      const means = aggregate(list);
+      if (compare && list.every(r => Number.isFinite(r.rc2))) {
+        means.rc2 = list.reduce((sum, r) => sum + r.rc2, 0) / list.length;
+      }
+      table.tFoot.append(scoreRow(title, means));
     }
     return () => {
       pauseAll();
@@ -1552,11 +1638,14 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['video2world', 'physcodegym'].includes(n) ? '?v=pcg-1219-97ff7eb6' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=rc2-fdbaafae' : ['video2world', 'physcodegym'].includes(n) ? '?v=pcg-1219-97ff7eb6' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
-      return [key, { file, dir: key === 'astra' ? '' : key + '/', rows: await readData(file).catch(() => null) }];
+      const [rows, rc2Data] = await Promise.all([
+        readData(file).catch(() => null), key === 'astra' ? readData('public12-astra-rc2').catch(() => null) : undefined
+      ]);
+      return [key, { file, dir: key === 'astra' ? '' : key + '/', rows, rc2Data }];
     }));
     Promise.all([readData('site_data'), readData('page_extra'), scores,
       readData('video2world').catch(() => null), readData('physcodegym').catch(() => null)])
