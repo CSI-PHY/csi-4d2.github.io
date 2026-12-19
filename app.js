@@ -371,32 +371,38 @@
       }));
       const paired = rows.filter(isPaired);
       const baseline = rows.filter(r => Number.isFinite(r.raw));
+      const submitted = rows.filter(r => Number.isFinite(r.agent));
       node('title').textContent = name + ' + 4D-Agent';
       if (pcg) {
-        node('description').textContent = (key === 'neon4' ? '同一模型（xhigh），每场上限 3 小时。' : '') +
+        node('description').textContent = (key === 'opus55' ? '' : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），每场上限 3 小时。') +
           '对比接入 4D-Agent 前后在碰撞、旋转和倾倒三个场景中的表现。';
       } else {
         node('description').textContent = key === 'opus55'
-          ? '展示 Claude Opus 5.5 的历史 Raw 基线。该批次未记录推理档位。'
+          ? (submitted.length ? '对比 Claude Opus 5.5 接入 4D-Agent 前后的机械臂操作结果。' : '展示 Claude Opus 5.5 的历史 Raw 基线。') + '历史 Raw 未记录推理档位。'
           : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），对比接入 4D-Agent 前后在三个机械臂操作场景中的表现。';
       }
-      node('progress').textContent = label + ' 已配对 ' + paired.length + ' / ' + rows.length + ' 场' +
-        (paired.length ? '' : baseline.length ? ' · 该版本暂未出分，表中仅列出 Raw 分数。' : ' · 暂无正式结果，仅展示输入视频。');
+      const progress = label + ' 已出分 ' + submitted.length + ' / ' + rows.length + ' 场';
+      const note = paired.length === rows.length ? '全部已配对' :
+        paired.length ? '仅统计已配对的 ' + paired.length + ' 场，其他场景保留已出分的数据。' :
+        submitted.length ? '等待同场 Raw 分数，暂不计算涨幅和胜场。' :
+        baseline.length ? '目前仅展示 Raw 基线。' : '暂无正式结果，仅展示输入视频。';
+      node('progress').textContent = progress + ' · ' + note;
       node('column').textContent = label;
       node('release').textContent = 'vNext ' + label + (data.versions[rc] ? ' · ' + data.versions[rc] : '');
       const summary = node('overview');
       summary.replaceChildren();
-      const available = paired.length ? paired : baseline;
+      const available = paired.length ? paired : submitted.length ? submitted : baseline;
       const { raw, agent } = aggregate(available);
       const wins = paired.filter(r => r.agent > r.raw).length;
       const stats = [
         ['Raw baseline', score(raw)],
         ['+4D-Agent ' + label, score(agent)],
-        ['平均变化', agent == null ? '—' : pp(raw, agent) + ' pp', direction(raw, agent)],
-        ['优于 Raw 的场景', agent == null ? '—' : wins + '/' + paired.length]
+        [paired.length === 1 ? '单场变化' : '平均变化', paired.length ? pp(raw, agent) + ' pp' : '—', paired.length ? direction(raw, agent) : ''],
+        ['优于 Raw 的场景', paired.length ? wins + '/' + paired.length : '—']
       ];
       for (const [title, value, cls] of stats) summary.append(el('div', {}, el('dt', {}, title), el('dd', { class: cls }, value)));
-      const averages = [['均值 (' + available.length + ')', available]];
+      const summaryLabel = paired.length ? '配对均值' : submitted.length ? label + ' 均值' : 'Raw 均值';
+      const averages = [[summaryLabel + ' (' + available.length + ')', available]];
       dispose = renderComparisons(prefix, '#' + section, rows, averages, score);
     }
     function choose(key, rc) {
@@ -1546,7 +1552,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'video2world' ? '?v=native' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['video2world', 'physcodegym'].includes(n) ? '?v=rc2-1219' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

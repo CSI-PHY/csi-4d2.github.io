@@ -5,7 +5,7 @@
   "evaluation": "evaluate-run --skip-judge",
   "versions": {
     "rc1": "134f1f23",
-    "rc2": null
+    "rc2": "123c7b15"
   },
   "rows": [
     {
@@ -45,7 +45,7 @@
         "astra": {
           "raw": null,
           "rc1": null,
-          "rc2": null
+          "rc2": 0.5617430727596275
         },
         "opus55": {
           "raw": null,
@@ -70,7 +70,7 @@
         "astra": {
           "raw": null,
           "rc1": null,
-          "rc2": null
+          "rc2": 0.6517959341458008
         },
         "opus55": {
           "raw": null,
