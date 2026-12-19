@@ -1,0 +1,87 @@
+{
+  "benchmark": "PhysCodeGym",
+  "subset": "Step 1",
+  "metric": "S_mot (0–1), displayed as 100 × S_mot",
+  "evaluation": "evaluate-run --skip-judge",
+  "versions": {
+    "rc1": "134f1f23",
+    "rc2": null
+  },
+  "rows": [
+    {
+      "id": "p01",
+      "scene": "newgap_billiard_black_table",
+      "scores": {
+        "neon4": {
+          "raw": 0.6454538473445128,
+          "rc1": 0.7173748002447237,
+          "rc2": null
+        },
+        "astra": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        },
+        "opus55": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "p02",
+      "scene": "physbench_03_L2_0004_hanging_dolphin",
+      "scores": {
+        "neon4": {
+          "raw": 0.5297029502594086,
+          "rc1": 0.6001605941063237,
+          "rc2": null
+        },
+        "astra": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        },
+        "opus55": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
+      "id": "p03",
+      "scene": "physics_iq_0055_duck_and_dominos",
+      "scores": {
+        "neon4": {
+          "raw": 0.6780903297506324,
+          "rc1": 0.7646577100453132,
+          "rc2": null
+        },
+        "astra": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        },
+        "opus55": {
+          "raw": null,
+          "rc1": null,
+          "rc2": null
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    }
+  ]
+}

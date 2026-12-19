@@ -26,10 +26,43 @@
           "rc2": null
         }
       },
-      "frames": 276,
-      "fps": 30,
       "width": 640,
-      "scene": "bowl_hand"
+      "scene": "bowl_hand",
+      "clips": {
+        "input": {
+          "frames": 69,
+          "fps": 7.5
+        },
+        "astra-raw": {
+          "frames": 73,
+          "fps": 5.0
+        },
+        "neon4-raw": {
+          "frames": 66,
+          "fps": 5.0
+        },
+        "opus55-raw": {
+          "frames": 71,
+          "fps": 5.0
+        },
+        "astra-rc1": {
+          "frames": 92,
+          "fps": 5.0
+        },
+        "astra-rc2": {
+          "frames": 102,
+          "fps": 5.0
+        },
+        "neon4-rc1": {
+          "frames": 101,
+          "fps": 5.0
+        },
+        "neon4-rc2": {
+          "frames": 73,
+          "fps": 5.0
+        }
+      },
+      "height": 640
     },
     {
       "id": "p02",
@@ -50,10 +83,43 @@
           "rc2": null
         }
       },
-      "frames": 300,
-      "fps": 30,
       "width": 448,
-      "scene": "cabinet_door_right"
+      "scene": "cabinet_door_right",
+      "clips": {
+        "input": {
+          "frames": 50,
+          "fps": 5.0
+        },
+        "astra-raw": {
+          "frames": 57,
+          "fps": 5.0
+        },
+        "neon4-raw": {
+          "frames": 45,
+          "fps": 5.0
+        },
+        "opus55-raw": {
+          "frames": 55,
+          "fps": 5.0
+        },
+        "astra-rc1": {
+          "frames": 75,
+          "fps": 5.0
+        },
+        "astra-rc2": {
+          "frames": 69,
+          "fps": 5.0
+        },
+        "neon4-rc1": {
+          "frames": 60,
+          "fps": 5.0
+        },
+        "neon4-rc2": {
+          "frames": 55,
+          "fps": 5.0
+        }
+      },
+      "height": 448
     },
     {
       "id": "p03",
@@ -74,10 +140,43 @@
           "rc2": null
         }
       },
-      "frames": 176,
-      "fps": 30,
       "width": 640,
-      "scene": "orange_hand"
+      "scene": "orange_hand",
+      "clips": {
+        "input": {
+          "frames": 44,
+          "fps": 7.5
+        },
+        "astra-raw": {
+          "frames": 46,
+          "fps": 5.0
+        },
+        "neon4-raw": {
+          "frames": 56,
+          "fps": 5.0
+        },
+        "opus55-raw": {
+          "frames": 45,
+          "fps": 5.0
+        },
+        "astra-rc1": {
+          "frames": 55,
+          "fps": 5.0
+        },
+        "astra-rc2": {
+          "frames": 114,
+          "fps": 5.0
+        },
+        "neon4-rc1": {
+          "frames": 48,
+          "fps": 5.0
+        },
+        "neon4-rc2": {
+          "frames": 65,
+          "fps": 5.0
+        }
+      },
+      "height": 640
     }
   ]
 }

@@ -69,7 +69,7 @@
     const stick = () => nav.classList.toggle('is-stuck', scrollY > 8);
     addEventListener('scroll', stick, { passive: true }); stick();
     const links = $$('.nav__links a');
-    const ids = { top: '#top', gaps: '#gaps', 'problem-studio': '#gaps', architecture: '#gaps', aci: '#aci', public12: '#public12', video2world: '#video2world', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
+    const ids = { top: '#top', gaps: '#gaps', 'problem-studio': '#gaps', architecture: '#gaps', aci: '#aci', public12: '#public12', video2world: '#video2world', physcodegym: '#physcodegym', gallery: '#gallery', results: '#results', reproduce: '#reproduce' };
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => a.getAttribute('href') === ids[e.target.id] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -339,15 +339,23 @@
     addEventListener('popstate', restore);
   }
 
-  function initVideo2World(data) {
+  function initBenchmark(prefix, data) {
+    const pcg = prefix === 'pcg';
+    const section = pcg ? 'physcodegym' : 'video2world';
+    const node = part => $('#' + prefix + '-' + part);
     if (!data) {
-      $('#v2w-progress').textContent = 'Video2World 数据加载失败，请刷新重试。';
+      node('progress').textContent = '数据加载失败，请刷新重试。';
       return;
     }
+    const defaultModel = pcg ? 'neon4' : 'astra', defaultVersion = pcg ? 'rc1' : 'rc2';
+    const versionParam = pcg ? 'pcgVersion' : 'version';
     const models = { astra: 'GPT-6-Astra', neon4: 'Gemini-4-Neon', opus55: 'Claude Opus 5.5' };
-    const efforts = { astra: 'max', neon4: 'xhigh' };
-    const titles = { bowl_hand: '抓取碗', cabinet_door_right: '操作右侧柜门', orange_hand: '抓取橙子' };
-    const score = n => (100 * n).toFixed(2);
+    const titles = {
+      bowl_hand: '抓取碗', cabinet_door_right: '操作右侧柜门', orange_hand: '抓取橙子',
+      newgap_billiard_black_table: '台球碰撞', physbench_03_L2_0004_hanging_dolphin: '悬挂海豚',
+      physics_iq_0055_duck_and_dominos: '多米诺骨牌'
+    };
+    const score = n => n == null ? '—' : (100 * n).toFixed(2);
     let model, version, dispose;
     function show(key, rc) {
       if (key === model && rc === version) return;
@@ -355,51 +363,58 @@
       model = key;
       version = rc;
       const name = models[key], label = rc.toUpperCase();
-      const rows = data.rows.map(({ id, scene, scores, width, frames, fps }) => ({
-        id, width, height: width, frames, fps, raw: scores[key].raw, agent: scores[key][rc],
+      const rows = data.rows.map(({ id, scene, scores, width, height, frames, fps, clips }) => ({
+        id, width, height, frames, fps, clips, raw: scores[key].raw, agent: scores[key][rc],
         title: titles[scene], detail: scene, context: name + ' · ' + label,
-        base: './assets/videos/video2world/' + id + '/',
+        base: './assets/videos/' + section + '/' + id + '/',
         rawFile: key + '-raw', agentFile: key + '-' + rc
       }));
       const paired = rows.filter(isPaired);
-      $('#v2w-title').textContent = name + ' + 4D-Agent';
-      $('#v2w-description').textContent = efforts[key]
-        ? '同一模型（' + efforts[key] + '），对比接入 4D-Agent 前后在三个机械臂操作场景中的表现。'
-        : '展示 Claude Opus 5.5 的历史 Raw 基线。该批次未记录推理档位。';
-      $('#v2w-progress').textContent = label + ' 已配对 ' + paired.length + ' / ' + rows.length + ' 场' +
-        (paired.length ? '' : ' · 暂无该版本的正式结果，表中仅列出 Raw 分数。');
-      $('#v2w-column').textContent = label;
-      $('#v2w-release').textContent = 'vNext ' + label + ' · ' + data.versions[rc];
-      const summary = $('#v2w-overview');
+      const baseline = rows.filter(r => Number.isFinite(r.raw));
+      node('title').textContent = name + ' + 4D-Agent';
+      if (pcg) {
+        node('description').textContent = (key === 'neon4' ? '同一模型（xhigh），每场上限 3 小时。' : '') +
+          '对比接入 4D-Agent 前后在碰撞、旋转和倾倒三个场景中的表现。';
+      } else {
+        node('description').textContent = key === 'opus55'
+          ? '展示 Claude Opus 5.5 的历史 Raw 基线。该批次未记录推理档位。'
+          : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），对比接入 4D-Agent 前后在三个机械臂操作场景中的表现。';
+      }
+      node('progress').textContent = label + ' 已配对 ' + paired.length + ' / ' + rows.length + ' 场' +
+        (paired.length ? '' : baseline.length ? ' · 该版本暂未出分，表中仅列出 Raw 分数。' : ' · 暂无正式结果，仅展示输入视频。');
+      node('column').textContent = label;
+      node('release').textContent = 'vNext ' + label + (data.versions[rc] ? ' · ' + data.versions[rc] : '');
+      const summary = node('overview');
       summary.replaceChildren();
-      const { raw, agent } = aggregate(paired.length ? paired : rows);
+      const available = paired.length ? paired : baseline;
+      const { raw, agent } = aggregate(available);
       const wins = paired.filter(r => r.agent > r.raw).length;
       const stats = [
         ['Raw baseline', score(raw)],
-        ['+4D-Agent ' + label, agent == null ? '—' : score(agent)],
+        ['+4D-Agent ' + label, score(agent)],
         ['平均变化', agent == null ? '—' : pp(raw, agent) + ' pp', direction(raw, agent)],
         ['优于 Raw 的场景', agent == null ? '—' : wins + '/' + paired.length]
       ];
       for (const [title, value, cls] of stats) summary.append(el('div', {}, el('dt', {}, title), el('dd', { class: cls }, value)));
-      const averages = [['均值 (' + (paired.length || rows.length) + ')', paired.length ? paired : rows]];
-      dispose = renderComparisons('v2w', '#video2world', rows, averages, score);
+      const averages = [['均值 (' + available.length + ')', available]];
+      dispose = renderComparisons(prefix, '#' + section, rows, averages, score);
     }
     function choose(key, rc) {
       const url = new URL(location.href);
-      if (key === 'astra') url.searchParams.delete('v2w');
-      else url.searchParams.set('v2w', key);
-      if (rc === 'rc2') url.searchParams.delete('version');
-      else url.searchParams.set('version', rc);
-      url.hash = 'video2world';
+      if (key === defaultModel) url.searchParams.delete(prefix);
+      else url.searchParams.set(prefix, key);
+      if (rc === defaultVersion) url.searchParams.delete(versionParam);
+      else url.searchParams.set(versionParam, rc);
+      url.hash = section;
       history.replaceState(null, '', url);
       show(key, rc);
     }
-    const modelPicker = radios($('#v2w-model'), key => choose(key, version));
-    const versionPicker = radios($('#v2w-version'), rc => choose(model, rc));
+    const modelPicker = radios(node('model'), key => choose(key, version));
+    const versionPicker = radios(node('version'), rc => choose(model, rc));
     function restore() {
       const query = new URLSearchParams(location.search);
-      const key = Object.hasOwn(models, query.get('v2w')) ? query.get('v2w') : 'astra';
-      const rc = query.get('version') === 'rc1' ? 'rc1' : 'rc2';
+      const key = Object.hasOwn(models, query.get(prefix)) ? query.get(prefix) : defaultModel;
+      const rc = ['rc1', 'rc2'].includes(query.get(versionParam)) ? query.get(versionParam) : defaultVersion;
       modelPicker.set(key, false);
       versionPicker.set(rc, false);
       show(key, rc);
@@ -474,9 +489,9 @@
     const onVisibility = () => { if (document.hidden) pauseAll(); };
     document.addEventListener('visibilitychange', onVisibility);
     for (const row of rows) {
-      const { id, raw, agent, fps, frames, width = 640, height, base, rawFile, agentFile } = row;
+      const { id, raw, agent, fps, frames, clips, width = 640, height, base, rawFile, agentFile } = row;
       const ready = isPaired(row);
-      const playable = ready || (prefix === 'v2w' && Number.isFinite(raw));
+      const playable = ready || prefix !== 'uf';
       const anchor = prefix + '-' + id;
       const caption = row.context ? id.toUpperCase() + ' · ' + row.title : id;
       const label = el(playable ? 'a' : 'span', playable ? { href: '#' + anchor } : {}, caption);
@@ -487,23 +502,37 @@
       if (!playable) continue;
 
       const grid = el('div', { class: 'uf-grid' });
-      const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw]];
-      if (ready) columns.push([agentFile, '+4D-Agent', agent]);
-      const videos = columns.map(([file, title, value]) => {
-        const src = base + file;
-        const video = el('video', { width, height, poster: src + '.jpg', preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
-        video.muted = true;
-        const link = el('a', { href: src + '.mp4', target: '_blank', rel: 'noopener', title: '单独打开 ' + title }, title, icon('out'));
-        const info = row.context ? (frames / fps).toFixed(1) + ' s' : fps + ' fps';
-        grid.append(el('div', {}, el('div', { class: 'uf-label' }, link, el('span', {}, value == null ? info : format(value))), video));
-        video.src = link.href;
-        return video;
-      });
-      if (!ready) grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, '+4D-Agent'),
-        el('div', { class: 'v2w-placeholder' }, '暂无回放')));
+      const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw], [agentFile, '+4D-Agent', agent]];
+      const tracks = [];
+      for (const [file, title, value] of columns) {
+        if (file !== 'input' && value == null) {
+          grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, title),
+            el('div', { class: 'v2w-placeholder' }, '暂无回放')));
+          continue;
+        }
+        const src = base + file, cache = clips ? '?v=native' : '';
+        const clip = clips ? clips[file] : row;
+        const duration = clip.frames / clip.fps;
+        const v = el('video', { width, height, poster: src + '.jpg' + cache, preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
+        v.muted = true;
+        const link = el('a', { href: src + '.mp4' + cache, target: '_blank', rel: 'noopener', title: '单独打开 ' + title }, title, icon('out'));
+        const info = row.context ? duration.toFixed(1) + ' s' : clip.fps + ' fps';
+        const label = el('div', { class: 'uf-label' }, link, el('span', {}, value == null ? info : format(value)));
+        const status = clips ? el('span') : null;
+        const meta = clips ? el('div', { class: 'clip-time' }, duration.toFixed(1) + ' s', status) : null;
+        if (clips && file === 'input') label.lastChild.textContent = clip.fps + ' fps';
+        grid.append(el('div', {}, label, v, meta));
+        v.src = link.href;
+        tracks.push({ v, duration, last: duration - .5 / clip.fps, status });
+      }
+      // Native Video2World recordings use 5 and 7.5 fps. A 15 Hz ruler covers both
+      // time bases without changing a single source frame or playback rate.
+      const master = tracks.reduce((a, b) => a.duration >= b.duration ? a : b);
+      const hz = clips ? 15 : fps;
+      const end = clips ? Math.round(master.duration * hz) : frames - 1;
       const play = el('button', { type: 'button', class: 'ctl__b', 'aria-label': '同步播放' }, icon('play'));
-      const range = el('input', { type: 'range', min: 0, max: frames - 1, value: 0, 'aria-label': id + ' 同步视频帧' });
-      const frame = el('span', { class: 'ctl__f' });
+      const range = el('input', { type: 'range', min: 0, max: end, value: 0, 'aria-label': id + (clips ? ' 同步时间' : ' 同步视频帧') });
+      const frame = el('span', { class: clips ? 'v2w-clock' : 'ctl__f' });
       const speed = el('div', { class: 'seg seg--s', role: 'radiogroup', 'aria-label': '播放速度' },
         ...[.5, 1].map(v => el('button', { type: 'button', role: 'radio', 'data-v': v, 'aria-checked': v === 1 }, v + '×')));
       const message = el('p', { class: 'note', role: 'status' });
@@ -514,17 +543,25 @@
       container.append(fig);
 
       let playing = false, generation = 0, rate = 1;
-      const paint = n => {
+      function paint(n) {
         range.value = n;
-        frame.textContent = (n + 1) + ' / ' + frames;
+        frame.textContent = clips ? (n / hz).toFixed(1) + ' / ' + master.duration.toFixed(1) + ' s' : (n + 1) + ' / ' + frames;
         range.setAttribute('aria-valuetext', frame.textContent);
-      };
-      const seek = (v, n) => { v.currentTime = (n + .5) / fps; };
+        if (clips) for (const { status, duration } of tracks) {
+          const text = n / hz >= duration ? '已结束' : '';
+          if (status.textContent !== text) status.textContent = text;
+        }
+      }
+      function seek(track, time) {
+        if (track.v.readyState) track.v.currentTime = Math.min(track.last, time);
+        else track.v.preload = 'auto';
+      }
+      const position = () => (+range.value + (clips ? 0 : .5)) / hz;
       function pause() {
         if (!playing) return;
         generation++;
         playing = false;
-        videos.forEach(v => v.pause());
+        tracks.forEach(t => t.v.pause());
         play.replaceChildren(icon('play'));
         play.setAttribute('aria-label', '同步播放');
       }
@@ -536,22 +573,29 @@
         playing = true;
         play.replaceChildren(icon('pause'));
         play.setAttribute('aria-label', '同步暂停');
-        if (+range.value === frames - 1) paint(0);
-        const start = +range.value;
-        Promise.all(videos.map(v => {
-          if (v.error) v.load();
-          if (v.readyState) seek(v, start);
-          v.playbackRate = rate;
-          return v.play();
+        if (+range.value === end) paint(0);
+        const start = position();
+        Promise.all(tracks.map(t => {
+          if (t.v.error) t.v.load();
+          seek(t, start);
+          if (start >= t.duration) return;
+          t.v.playbackRate = rate;
+          return t.v.play();
         })).then(() => {
           if (token !== generation) return;
-          videos.forEach(v => seek(v, start));
+          tracks.forEach(t => seek(t, start));
           function tick() {
             if (token !== generation) return;
-            const time = videos[0].currentTime;
-            paint(Math.min(frames - 1, Math.floor(time * fps)));
-            for (const v of videos.slice(1)) {
-              if (!v.seeking && Math.abs(v.currentTime - time) > 1 / fps) v.currentTime = time;
+            const time = master.v.currentTime;
+            const n = Math.min(end, Math.floor(time * hz));
+            if (n !== +range.value) paint(n);
+            for (const t of tracks) {
+              if (t === master || t.v.seeking) continue;
+              if (time >= t.duration) {
+                if (!t.v.paused) { t.v.pause(); seek(t, t.last); }
+              } else if (Math.abs(t.v.currentTime - time) > 1 / hz) {
+                seek(t, time);
+              }
             }
             requestAnimationFrame(tick);
           }
@@ -562,23 +606,23 @@
           message.textContent = '视频加载失败，请重新播放或点击列名单独打开。';
         });
       }
-      videos.forEach(v => {
-        v.addEventListener('click', toggle);
-        v.addEventListener('loadedmetadata', () => { if (!playing) seek(v, +range.value); });
-        v.addEventListener('ended', () => {
-          if (!playing) return;
-          pause();
-          paint(frames - 1);
-          videos.forEach(x => seek(x, frames - 1));
-        });
+      for (const t of tracks) {
+        t.v.addEventListener('click', toggle);
+        t.v.addEventListener('loadedmetadata', () => seek(t, position()));
+      }
+      master.v.addEventListener('ended', () => {
+        if (!playing) return;
+        pause();
+        paint(end);
+        tracks.forEach(t => seek(t, t.last));
       });
       play.addEventListener('click', toggle);
       range.addEventListener('input', () => {
         pause();
         paint(+range.value);
-        videos.forEach(v => { if (v.readyState) seek(v, +range.value); else v.preload = 'auto'; });
+        tracks.forEach(t => seek(t, position()));
       });
-      radios(speed, s => { rate = +s; videos.forEach(v => { v.playbackRate = rate; }); });
+      radios(speed, s => { rate = +s; tracks.forEach(t => { t.v.playbackRate = rate; }); });
       paint(0);
       players.set(fig, pause);
       visibility.observe(fig);
@@ -1502,16 +1546,18 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'video2world' ? '?v=native' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
       return [key, { file, dir: key === 'astra' ? '' : key + '/', rows: await readData(file).catch(() => null) }];
     }));
-    Promise.all([readData('site_data'), readData('page_extra'), scores, readData('video2world').catch(() => null)])
-      .then(([data, extra, public12, v2w]) => {
+    Promise.all([readData('site_data'), readData('page_extra'), scores,
+      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null)])
+      .then(([data, extra, public12, v2w, pcg]) => {
         safe(initPublic12, Object.fromEntries(public12), extra);
-        safe(initVideo2World, v2w);
+        safe(initBenchmark, 'v2w', v2w);
+        safe(initBenchmark, 'pcg', pcg);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;

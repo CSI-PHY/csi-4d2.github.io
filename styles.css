@@ -78,7 +78,7 @@ pre code{font:inherit; background:none; padding:0; white-space:inherit}
 .nav.is-stuck{border-color:var(--line)}
 .nav__in{height:56px; display:flex; align-items:center; gap:28px}
 .nav__brand{font:600 18px/1 var(--serif); color:var(--ink); text-decoration:none; margin-right:auto}
-.nav__links{display:flex; gap:28px; height:100%}
+.nav__links{display:flex; gap:clamp(14px,calc(8vw - 68px),28px); height:100%}
 .nav__links a{display:flex; align-items:center; font-size:14px; color:var(--ink-2); text-decoration:none; border-block:2px solid transparent}
 .nav__links a:hover{color:var(--ink)}
 .nav__links a[aria-current]{color:var(--ink); border-bottom-color:var(--accent)}
@@ -803,7 +803,7 @@ code.plain{background:none; padding:0}
 .lb :focus-visible{outline-color:#fff}
 html:has(.lb[open]){overflow:hidden}
 
-/* Public-12 and Video2World */
+/* Public-12, Video2World and PhysCodeGym */
 .uf-link{width:fit-content;text-decoration:none;color:var(--pos)}
 .uf-link:hover{text-decoration:underline}
 .uf-highlight a{margin-top:28px;border-block:1px solid var(--line-strong);padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;text-decoration:none;font-weight:500;color:var(--ink)}
@@ -818,16 +818,24 @@ html:has(.lb[open]){overflow:hidden}
 .uf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .uf-head .seg{flex:none;margin-bottom:4px}
 .uf-head .seg button{font-weight:500;min-height:36px}
-#uf-progress,#v2w-progress{color:var(--ink-2);font-size:14px;margin-top:12px}
-#uf-overview,#v2w-overview{margin-top:16px}
+#uf-progress,#v2w-progress,#pcg-progress{color:var(--ink-2);font-size:14px;margin-top:12px}
+#uf-overview,#v2w-overview,#pcg-overview{margin-top:16px}
 .v2w-options,.v2w-version{display:flex;align-items:center;gap:12px}
 .v2w-options{margin-top:16px;justify-content:space-between}
 .v2w-options .lead{margin:0}
 .v2w-version{flex:none;color:var(--ink-2);font:500 14px/1.6 var(--mono)}
-#v2w-overview .pos{color:var(--pos)}
-#v2w-overview .neg{color:var(--accent-ink)}
+:is(#v2w-overview,#pcg-overview) .pos{color:var(--pos)}
+:is(#v2w-overview,#pcg-overview) .neg{color:var(--accent-ink)}
 .v2w-placeholder{aspect-ratio:1;display:grid;place-items:center;border:1px dashed var(--line-strong);border-radius:var(--r-s);color:var(--ink-3);font-size:13px}
+#physcodegym .v2w-placeholder{aspect-ratio:16/9}
 .uf-grid .v2w-empty .uf-label{color:var(--ink-3)}
+.clip-time{display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--ink-3);font:400 12px/1.6 var(--mono);margin-top:4px}
+.clip-time span{color:var(--ink-2);font-family:var(--sans)}
+.v2w-clock{font:500 13px/1.5 var(--mono);white-space:nowrap;color:var(--ink-2)}
+@media(max-width:560px){
+  .clip-time{font-size:10px}
+  .v2w-clock{font-size:11px}
+}
 .uf-pending th{color:var(--ink-3);font:400 14px/1.6 var(--mono)}
 .uf-pending th small{font-family:var(--sans)}
 .uf-scene.uf-loss strong,.uf-loss .uf-grid>div:last-child .uf-label :is(a,span){color:var(--accent-ink)}
@@ -842,7 +850,7 @@ html:has(.lb[open]){overflow:hidden}
 .uf-table tfoot tr:last-child th{padding-left:8px}
 .uf-bar{display:inline-block;width:clamp(52px,12vw,166px);margin-right:16px;background:var(--line);vertical-align:middle}
 .uf-bar i{display:block;height:5px;background:currentColor}
-#uf-note,#v2w-note{margin:16px 0 4px}
+#uf-note,#v2w-note,#pcg-note{margin:16px 0 4px}
 .uf-scene{padding-top:22px;margin-top:26px;border-top:1px solid var(--line-strong)}
 .uf-scene figcaption{color:var(--ink);gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .uf-scene b{font:600 18px/1.4 var(--mono)}
@@ -860,10 +868,13 @@ html:has(.lb[open]){overflow:hidden}
 .uf-controls{gap:14px;margin-top:10px}
 .uf-controls input{min-width:0;flex:1;accent-color:var(--ink);cursor:pointer;height:32px}
 .uf-controls .ctl__f{min-width:9ch;text-align:right}
+@media(max-width:980px){
+  #physcodegym .uf-table tbody th small{display:none}
+}
 @media(max-width:800px){
-  :is(#uf-overview,#v2w-overview){grid-template-columns:repeat(2,minmax(0,1fr))}
-  :is(#uf-overview,#v2w-overview)>div:nth-child(odd){border-left:none;padding-left:0}
-  :is(#uf-overview,#v2w-overview)>div:nth-child(n+3){border-top:1px solid var(--line)}
+  :is(#uf-overview,#v2w-overview,#pcg-overview){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(odd){border-left:none;padding-left:0}
+  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(n+3){border-top:1px solid var(--line)}
   .v2w-options{align-items:start;flex-direction:column}
   .v2w-empty .uf-label{min-height:3.2em;box-sizing:content-box}
   .uf-label{flex-direction:column;align-items:start;gap:0}
@@ -880,12 +891,12 @@ html:has(.lb[open]){overflow:hidden}
   .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
   .uf-highlight b{grid-row:2}
   .uf-highlight span{grid-area:1 / 2;font-size:12px}
-  :is(#uf-overview,#v2w-overview) dd{font-size:clamp(18px,5.4vw,26px)}
-  :is(#uf-overview,#v2w-overview)>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
-  :is(#uf-overview,#v2w-overview)>div:nth-child(even){padding-left:12px}
-  :is(#uf-overview,#v2w-overview)>div:nth-child(-n+2){border-top:none}
-  :is(#uf-overview,#v2w-overview) dt{font-size:13px}
-  :is(#public12,#video2world) .uf-table tbody th small{display:none}
+  :is(#uf-overview,#v2w-overview,#pcg-overview) dd{font-size:clamp(18px,5.4vw,26px)}
+  :is(#uf-overview,#v2w-overview,#pcg-overview)>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
+  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(even){padding-left:12px}
+  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(-n+2){border-top:none}
+  :is(#uf-overview,#v2w-overview,#pcg-overview) dt{font-size:13px}
+  :is(#public12,#video2world,#physcodegym) .uf-table tbody th small{display:none}
   .v2w-placeholder{font-size:11px}
   .uf-table :is(th,td),.uf-table tbody th a{font-size:clamp(10px,3vw,13px);letter-spacing:-.03em}
   .uf-table :is(th,td):not(:first-child){padding-left:4px}
@@ -893,7 +904,7 @@ html:has(.lb[open]){overflow:hidden}
   .uf-scene figcaption{gap:6px 10px;font-size:12px}
   .uf-scene b,.uf-scene strong{font-size:13px}
   .uf-scene figcaption span{display:none}
-  #v2w-rows figcaption span{display:block;order:1;flex-basis:100%;color:var(--ink-2)}
+  :is(#v2w-rows,#pcg-rows) figcaption span{display:block;order:1;flex-basis:100%;color:var(--ink-2)}
   .uf-grid{gap:4px}
   .uf-label,.uf-label span{font-size:clamp(10px,3vw,13px)}
   .uf-label .ic{display:none}

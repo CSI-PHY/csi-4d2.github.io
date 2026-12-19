@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="./styles.css?v=v2w-step1">
+<link rel="stylesheet" href="./styles.css?v=pcg-full-1">
 <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
-<script src="./app.js?v=v2w-step1" defer></script>
+<script src="./app.js?v=pcg-full-1" defer></script>
 </head>
 <body>
 
@@ -63,6 +63,7 @@
       <a href="#aci">4D-ACI</a>
       <a href="#public12">Public-12 结果</a>
       <a href="#video2world">Video2World</a>
+      <a href="#physcodegym">PhysCodeGym</a>
       <a href="#gallery">早期对比</a>
       <a href="#results">早期实验</a>
       <a href="#reproduce">复现</a>
@@ -75,6 +76,7 @@
         <a href="#aci">4D-ACI</a>
         <a href="#public12">Public-12 结果</a>
         <a href="#video2world">Video2World</a>
+        <a href="#physcodegym">PhysCodeGym</a>
         <a href="#gallery">早期对比</a>
         <a href="#results">早期实验</a>
         <a href="#reproduce">复现</a>
@@ -102,6 +104,7 @@
           <a class="tlink" href="#reproduce" data-open="agent">AI Agent 一键配置</a>
           <a class="tlink" href="#public12">Public-12 表格与视频</a>
           <a class="tlink" href="#video2world">Video2World 表格与视频</a>
+          <a class="tlink" href="#physcodegym">PhysCodeGym 表格与视频</a>
           <a class="tlink" href="#bibtex">BibTeX</a>
         </p>
       </div>
@@ -960,14 +963,64 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       </table>
     </div>
     <p class="note" id="v2w-note">点击场景名查看视频。V2WScore 满分 100，越高越好。均值按场景等权计算，Δ 表示相对 Raw 的百分点变化。</p>
-    <p class="note"><a class="tlink" href="https://github.com/AetherLabsAI/Video2World">Video2World</a> · DROID / FurnitureBench · <code id="v2w-release"></code> · <a class="tlink" href="./data/video2world.json" download>下载原始分数</a></p>
+    <p class="note"><a class="tlink" href="https://github.com/AetherLabsAI/Video2World">Video2World</a> · DROID / FurnitureBench · <code id="v2w-release"></code> · <a class="tlink" href="./data/video2world.json?v=native" download>下载原始分数</a></p>
     <div class="uf-heading" id="v2w-videos">
       <h3>同步视频对比</h3>
       <a class="tlink" href="#video2world">返回表格 ↑</a>
     </div>
-    <p class="note">点击画面同步播放或暂停，拖动进度条查看细节。各段按播放进度对齐，实际时长不同。</p>
-    <p class="note">重建视频来自提交包的自回放，画面可能与官方评测时的仿真不同。表中分数以官方评测为准。</p>
+    <p class="note">点击画面同时原速播放，短片播完后停在最后一帧。拖动进度条可对照同一时刻，点击列名可单独观看。</p>
+    <p class="note">重建视频保留提交包的完整方形画幅，机械臂可能移出画面。自回放与官方评测时的仿真可能不同。</p>
     <div id="v2w-rows"></div>
+  </div>
+</section>
+
+<section class="sec" id="physcodegym" aria-labelledby="pcg-title">
+  <div class="wrap">
+    <div class="uf-head">
+      <div>
+        <p class="uf-eyebrow">PhysCodeGym <span>／</span> Step 1</p>
+        <h2 id="pcg-title">Gemini-4-Neon + 4D-Agent</h2>
+      </div>
+      <div class="seg" id="pcg-model" role="radiogroup" aria-label="PhysCodeGym 模型">
+        <button type="button" role="radio" aria-checked="false" data-v="astra" aria-label="GPT-6-Astra"><span>GPT-</span>6-Astra</button>
+        <button type="button" role="radio" aria-checked="true" data-v="neon4" aria-label="Gemini-4-Neon"><span>Gemini-</span>4-Neon</button>
+        <button type="button" role="radio" aria-checked="false" data-v="opus55" aria-label="Claude Opus 5.5"><span>Claude </span>Opus 5.5</button>
+      </div>
+    </div>
+    <div class="v2w-options">
+      <p class="lead" id="pcg-description">对比接入 4D-Agent 前后在碰撞、旋转和倾倒三个场景中的表现。</p>
+      <div class="v2w-version">
+        <span>vNext</span>
+        <div class="seg" id="pcg-version" role="radiogroup" aria-label="PhysCodeGym 4D-Agent 版本">
+          <button type="button" role="radio" aria-checked="true" data-v="rc1">RC1</button>
+          <button type="button" role="radio" aria-checked="false" data-v="rc2">RC2</button>
+        </div>
+      </div>
+    </div>
+    <p id="pcg-progress" role="status">正在加载 PhysCodeGym 成绩…</p>
+    <dl id="pcg-overview" class="kpis" aria-label="PhysCodeGym 总体结果"></dl>
+    <div class="uf-heading">
+      <h3>逐场得分</h3>
+      <a class="tlink" href="#pcg-videos">查看同步视频 ↓</a>
+    </div>
+    <div class="scroll">
+      <table class="nums uf-table" aria-label="PhysCodeGym 各场景运动得分">
+        <thead><tr>
+          <th scope="col">场景</th><th scope="col">Raw<span> baseline</span></th>
+          <th scope="col" class="is-ours">+4D-Agent <span id="pcg-column"></span></th>
+          <th scope="col">Δ (pp)</th><th scope="col" class="uf-rel">相对提升</th>
+        </tr></thead>
+        <tbody></tbody><tfoot></tfoot>
+      </table>
+    </div>
+    <p class="note" id="pcg-note">运动得分为 S_mot × 100，越高越好。本轮跳过模型评审。均值和涨幅按未舍入的原始分数计算。</p>
+    <p class="note"><a class="tlink" href="https://github.com/ShaoShuai0605/PhysCodeGym">PhysCodeGym</a> · <code id="pcg-release"></code> · <a class="tlink" href="./data/physcodegym.json" download>下载原始分数</a></p>
+    <div class="uf-heading" id="pcg-videos">
+      <h3>同步视频对比</h3>
+      <a class="tlink" href="#physcodegym">返回表格 ↑</a>
+    </div>
+    <p class="note">每段 8 秒，共 240 帧。点击画面同步播放或暂停，拖动进度条逐帧查看。点击列名可单独观看。</p>
+    <div id="pcg-rows"></div>
   </div>
 </section>
 
