@@ -18,9 +18,9 @@
           "rc2": null
         },
         "astra": {
-          "raw": null,
+          "raw": 0.7049257813995929,
           "rc1": null,
-          "rc2": null
+          "rc2": 0.5915108809053737
         },
         "opus55": {
           "raw": null,
