@@ -101,14 +101,14 @@
       "id": "PF_03",
       "label": "PF_03",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.8794640992073117,
+      "uf": 0.8997127167827478,
+      "frames": 150,
+      "fps": 60.0,
+      "width": 1920,
+      "height": 1080,
+      "rawVideo": true,
+      "total_tokens": 17219997
     }
   ]
 }
