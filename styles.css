@@ -926,10 +926,6 @@ html:has(.lb[open]){overflow:hidden}
   #public12 .uf-pending th{font-size:clamp(10px,3vw,13px)}
   .uf-mobile-tokens{font-size:10px}
   #public12.has-rc2 .uf-added .uf-label{flex-direction:column;align-items:start}
-  #uf-rc2-overview dd{font-size:clamp(18px,5.4vw,26px)}
-  #uf-rc2-overview dt{font-size:13px}
-  #uf-rc2-overview>div{padding:12px 0}
-  #uf-rc2-overview>div:nth-child(even){padding-left:12px}
   #public12.has-rc2 .uf-rc2-head{font-size:12px}
   #public12.has-rc2 .uf-grid{column-gap:8px}
   #public12.has-rc2 .uf-table tfoot tr:last-child th{padding-left:0}
@@ -938,9 +934,9 @@ html:has(.lb[open]){overflow:hidden}
   #physcodegym .uf-table tbody th small{display:none}
 }
 @media(max-width:800px){
-  :is(#uf-overview,#v2w-overview,#pcg-overview){grid-template-columns:repeat(2,minmax(0,1fr))}
-  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(odd){border-left:none;padding-left:0}
-  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(n+3){border-top:1px solid var(--line)}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview)>div:nth-child(odd){border-left:none;padding-left:0}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview)>div:nth-child(n+3){border-top:1px solid var(--line)}
   .v2w-options{align-items:start;flex-direction:column}
   .v2w-empty .uf-label{min-height:3.2em;box-sizing:content-box}
   .uf-label{flex-direction:column;align-items:start;gap:0}
@@ -957,11 +953,11 @@ html:has(.lb[open]){overflow:hidden}
   .uf-highlight a{display:grid;grid-template-columns:1fr auto;font-size:13px}
   .uf-highlight b{grid-row:2}
   .uf-highlight span{grid-area:1 / 2;font-size:12px}
-  :is(#uf-overview,#v2w-overview,#pcg-overview) dd{font-size:clamp(18px,5.4vw,26px)}
-  :is(#uf-overview,#v2w-overview,#pcg-overview)>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
-  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(even){padding-left:12px}
-  :is(#uf-overview,#v2w-overview,#pcg-overview)>div:nth-child(-n+2){border-top:none}
-  :is(#uf-overview,#v2w-overview,#pcg-overview) dt{font-size:13px}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview) dd{font-size:clamp(18px,5.4vw,26px)}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview)>div{display:flex;align-items:flex-start;gap:4px;padding:12px 0}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview)>div:nth-child(even){padding-left:12px}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview)>div:nth-child(-n+2){border-top:none}
+  :is(#uf-overview,#uf-rc2-overview,#v2w-overview,#pcg-overview) dt{font-size:13px}
   :is(#public12,#video2world,#physcodegym) .uf-table tbody th small{display:none}
   .v2w-placeholder{font-size:11px}
   .uf-table :is(th,td),.uf-table tbody th a{font-size:clamp(10px,3vw,13px);letter-spacing:-.03em}
