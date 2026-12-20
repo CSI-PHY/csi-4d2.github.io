@@ -384,6 +384,13 @@
         base: './assets/videos/' + section + '/' + id + '/',
         rawFile: key + '-raw', agentFile: key + '-' + rc
       }));
+      const billiards = pcg && key === 'astra' && rc === 'rc2' ? rows.find(r => r.id === 'p01') : null;
+      const repeat = billiards && data.rows.find(r => r.id === billiards.id).astraRepeat;
+      const useRepeat = repeat?.selectedAttempt === 'r3' && Number.isFinite(repeat.originalScore) && repeat.score === billiards.agent;
+      if (useRepeat) {
+        billiards.agentFile += '-' + repeat.selectedAttempt;
+        billiards.title += '（复测）';
+      }
       const paired = rows.filter(isPaired);
       const baseline = rows.filter(r => Number.isFinite(r.raw));
       const submitted = rows.filter(r => Number.isFinite(r.agent));
@@ -401,7 +408,8 @@
         paired.length ? '仅统计已配对的 ' + paired.length + ' 场，其他场景保留已出分的数据。' :
         submitted.length ? '等待同场 Raw 分数，暂不计算涨幅和胜场。' :
         baseline.length ? '目前仅展示 Raw 基线。' : '暂无正式结果，仅展示输入视频。';
-      node('progress').textContent = progress + ' · ' + note;
+      node('progress').textContent = progress + ' · ' + note +
+        (useRepeat ? ' · P01 按复测成绩 ' + score(billiards.agent) + ' 计入均值（首次 ' + score(repeat.originalScore) + '）' : '');
       node('column').textContent = label;
       node('release').textContent = 'vNext ' + label + (data.versions[rc] ? ' · ' + data.versions[rc] : '');
       const summary = node('overview');
@@ -419,12 +427,11 @@
       const summaryLabel = paired.length ? '配对均值' : submitted.length ? label + ' 均值' : 'Raw 均值';
       const averages = [[summaryLabel + ' (' + available.length + ')', available]];
       dispose = renderComparisons(prefix, '#' + section, rows, averages, score);
-      const repeat = data.rows[0]?.astraRepeat;
-      if (pcg && key === 'astra' && rc === 'rc2' && Number.isFinite(repeat?.score)) {
-        const p = rows[0];
-        const link = el('a', { class: 'tlink', href: p.base + 'astra-repeat.mp4', target: '_blank', rel: 'noopener' }, '查看 Raw、首次和复测视频 ↗');
-        const note = el('p', { class: 'note' }, 'P01 独立复测 ' + score(repeat.score) + '，较首次 ' + pp(p.agent, repeat.score) + ' pp，较 Raw ' + pp(p.raw, repeat.score) + ' pp。复测不计入均值。', ' ', link);
-        $('#pcg-p01').append(note);
+      if (useRepeat) {
+        const link = el('a', { class: 'tlink', href: billiards.base + 'astra-repeat.mp4', target: '_blank', rel: 'noopener' }, '查看 Raw、首次和复测视频 ↗');
+        const caption = 'P01 首次 ' + score(repeat.originalScore) + '，复测 ' + score(billiards.agent) +
+          '（' + pp(repeat.originalScore, billiards.agent) + ' pp）。表格和回放均采用复测结果。';
+        $('#pcg-p01').append(el('p', { class: 'note' }, caption, ' ', link));
       }
     }
     function choose(key, rc) {
@@ -1645,7 +1652,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-87761634de8e' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-87761634de8e' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-42be1152b73b' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-42be1152b73b' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

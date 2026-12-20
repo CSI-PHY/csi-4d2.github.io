@@ -20,7 +20,7 @@
         "astra": {
           "raw": 0.7049257813995929,
           "rc1": null,
-          "rc2": 0.5915108809053737
+          "rc2": 0.7294547810553034
         },
         "opus55": {
           "raw": null,
@@ -33,6 +33,9 @@
       "width": 640,
       "height": 360,
       "astraRepeat": {
+        "originalAttempt": "r2",
+        "originalScore": 0.5915108809053737,
+        "selectedAttempt": "r3",
         "score": 0.7294547810553034,
         "frames": 240,
         "fps": 30
