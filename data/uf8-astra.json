@@ -36,14 +36,14 @@
       "id": "robo_cook_01_robotic_spatula_scrapes",
       "label": "robo_cook_01",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7569176287164671,
+      "uf": 0.7867169572015128,
+      "frames": 225,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true,
+      "total_tokens": 57946281
     },
     {
       "id": "t_rex_01_bimanual_robotic_hands",
