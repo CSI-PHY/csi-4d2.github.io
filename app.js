@@ -396,7 +396,7 @@
       const submitted = rows.filter(r => Number.isFinite(r.agent));
       node('title').textContent = name + ' + 4D-Agent';
       if (pcg) {
-        node('description').textContent = (key === 'opus55' ? '' : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），每场上限 3 小时。') +
+        node('description').textContent = (key === 'opus55' ? 'Claude Opus 5.5 使用默认推理档位，每场上限 3 小时。' : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），每场上限 3 小时。') +
           '对比接入 4D-Agent 前后在碰撞、旋转和倾倒三个场景中的表现。';
       } else {
         node('description').textContent = key === 'opus55'
@@ -1652,7 +1652,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-42be1152b73b' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-42be1152b73b' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-2393a8bfdfa3' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-2393a8bfdfa3' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
