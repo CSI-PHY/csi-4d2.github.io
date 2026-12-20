@@ -315,7 +315,7 @@
       $('#public12').classList.toggle('has-rc2', compare);
       $('#uf-rc2').hidden = !compare;
       for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !compare || !additions;
-      $('#uf-description').textContent = compare ? 'Public-12 每场上限 6 小时，对比 Raw baseline、Unified Final（UF）和 vNext RC2。' : description;
+      $('#uf-description').textContent = compare ? '对比 Raw baseline、Unified Final（UF）和 vNext RC2。' : description;
       $('#uf-unit').textContent = compare ? '差值以百分点（pp）表示。B_24 复用同版 RC2 先行测试。未出分的场景留空，RC2 仅统计同场配对。' : unit;
       $('#uf-column').textContent = compare ? 'UF' : '+4D-Agent';
       $('#uf-delta').textContent = compare ? 'UF − Raw' : 'Δ (pp)';
@@ -494,7 +494,7 @@
     $('#uf-rc2-overview').hidden = !matched.length;
     const { raw, agent: uf } = aggregate(matched);
     $('#uf-rc2-progress').textContent = available
-      ? '已配对 ' + matched.length + ' / ' + rows.length + ' 场' + (matched.length ? ' · 同场 UF ' + f4(uf) : '')
+      ? 'Public-12 · 已配对 ' + matched.length + ' / ' + rows.length + ' 场' + (matched.length ? ' · 同场 UF ' + f4(uf) : '')
       : 'RC2 分数加载失败，请刷新重试。';
     if (!matched.length) return;
     const rc2 = matched.reduce((sum, r) => sum + r.rc2, 0) / matched.length;
@@ -527,18 +527,21 @@
       }
       renderRC2Summary(scenes, available);
     }
+    // RC2 covers Public-12 only. Every completed Raw/UF pair has equal weight across both sets.
+    if (additions) scenes.push(...additions);
     const paired = scenes.filter(isPaired);
-    const complete = paired.length === rows.length;
+    const complete = paired.length === scenes.length;
     const single = paired.length === 1;
-    $('#uf-progress').textContent = (compare ? 'Public-12 · Unified Final · ' : '') + '已出分 ' + paired.length + ' / ' + rows.length + ' 场' +
+    $('#uf-progress').textContent = (compare ? 'Unified Final · 已配对 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
+      (additions ? ' · 合并均值按已配对场景等权计算。新增场景的 Raw 与 UF 计算预算不同。' :
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
-        complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。');
+        complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
     const { raw, agent } = aggregate(paired);
     const wins = paired.filter(r => r.agent > r.raw).length;
     if (paired.length) {
       const gain = pp(raw, agent) + ' pp';
       const summary = $('#uf-highlight');
-      summary.append(el('a', { href: '#public12' }, 'Public-12 · ' + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
+      summary.append(el('a', { href: '#public12' }, (additions ? '4DCodeBench · ' : 'Public-12 · ') + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
         el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
       for (const [label, value] of [['Raw baseline', f4(raw)], [compare ? '+4D-Agent UF' : '+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
@@ -549,23 +552,19 @@
     if (!single) {
       for (const [domain, label] of [['real', '真实'], ['synthetic', '合成']]) {
         const list = paired.filter(r => r.domain === domain);
-        averages.push([(compare ? 'Public-12 ' + label : label + '均值') + ' (' + list.length + ')', list]);
+        averages.push([label + '均值 (' + list.length + ')', list]);
       }
-      const total = compare && complete ? 'Public-12 均值' : (complete ? '全部' : '已出分') + '均值 (' + paired.length + ')';
-      averages.push([total, paired]);
+      const matched = paired.filter(r => Number.isFinite(r.rc2));
+      if (matched.length && matched.length < paired.length) averages.push(['RC2 配对 (' + matched.length + ')', matched]);
+      const total = additions ? '合并均值' : complete ? '全部均值' : '已出分均值';
+      averages.push([total + ' (' + paired.length + ')', paired]);
     }
-    const matched = paired.filter(r => Number.isFinite(r.rc2));
-    if (matched.length && matched.length < paired.length) averages.push(['RC2 配对 (' + matched.length + ')', matched]);
-    // The extra scenes have a different Raw budget. Share the table and player, not the estimates.
-    if (compare && additions) {
+    if (additions) {
       const done = additions.filter(isPaired);
-      $('#uf-progress').append(' · ', el('a', { class: 'tlink', href: '#uf8' }, '新增场景 ' + done.length + ' / 8'));
       const head = el('div', { class: 'uf8-band' },
-        el('b', {}, '新增 8 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
+        el('b', {}, '新增 ' + done.length + ' / 8 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
         done.length ? el('a', { class: 'tlink', href: '#uf8-videos' }, '新增视频 ↓') : null);
       $('#uf8').append(el('tr', {}, el('th', { scope: 'rowgroup', colspan: 9 }, head)));
-      averages.push(['新增均值 (' + done.length + ')', done]);
-      scenes.push(...additions);
     } else if (compare) {
       $('#uf-progress').append(' · 新增 8 场数据加载失败，请刷新重试。');
     }
@@ -1697,7 +1696,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55'].includes(n) ? '?v=ship-5dfc959fc8f1' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-5dfc959fc8f1' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55'].includes(n) ? '?v=ship-dd37787a67bd' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-dd37787a67bd' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
