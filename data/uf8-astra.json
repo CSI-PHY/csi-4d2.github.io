@@ -88,14 +88,14 @@
       "id": "LI_05",
       "label": "LI_05",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7499158997651624,
+      "uf": 0.7749423240503582,
+      "frames": 150,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "rawVideo": true,
+      "total_tokens": 43300364
     },
     {
       "id": "PF_03",
