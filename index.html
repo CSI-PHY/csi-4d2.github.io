@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<link rel="stylesheet" href="./styles.css?v=ship-738d3f1e04c0">
+<link rel="stylesheet" href="./styles.css?v=ship-5dfc959fc8f1">
 <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
-<script src="./app.js?v=ship-738d3f1e04c0" defer></script>
+<script src="./app.js?v=ship-5dfc959fc8f1" defer></script>
 </head>
 <body>
 
@@ -61,7 +61,7 @@
       <a href="#top">概览</a>
       <a href="#gaps">五道断层</a>
       <a href="#aci">4D-ACI</a>
-      <a href="#public12">Public-12 结果</a>
+      <a href="#public12">4DCodeBench</a>
       <a href="#video2world">Video2World</a>
       <a href="#physcodegym">PhysCodeGym</a>
       <a href="#gallery">早期对比</a>
@@ -74,7 +74,7 @@
         <a href="#top">概览</a>
         <a href="#gaps">五道断层</a>
         <a href="#aci">4D-ACI</a>
-        <a href="#public12">Public-12 结果</a>
+        <a href="#public12">4DCodeBench</a>
         <a href="#video2world">Video2World</a>
         <a href="#physcodegym">PhysCodeGym</a>
         <a href="#gallery">早期对比</a>
@@ -102,7 +102,7 @@
         <p class="hero__cta">
           <a class="btn btn--main" href="https://github.com/CSI-PHY/CSI-4D2">GitHub 代码库<svg class="ic"><use href="#i-out"/></svg></a>
           <a class="tlink" href="#reproduce" data-open="agent">AI Agent 一键配置</a>
-          <a class="tlink" href="#public12">Public-12 表格与视频</a>
+          <a class="tlink" href="#public12">4DCodeBench 表格与视频</a>
           <a class="tlink" href="#video2world">Video2World 表格与视频</a>
           <a class="tlink" href="#physcodegym">PhysCodeGym 表格与视频</a>
           <a class="tlink" href="#bibtex">BibTeX</a>
@@ -885,7 +885,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
   <div class="wrap">
     <div class="uf-head">
       <div>
-        <p class="uf-eyebrow">4DCodeBench <span>／</span> Public-12</p>
+        <p class="uf-eyebrow">4DCodeBench <span>／</span> Public-12<a id="uf8-link" href="#uf8" hidden> + 新增 8 场 ↓</a></p>
         <h2 id="uf-title">GPT-6-Astra + 4D-Agent</h2>
       </div>
       <div class="seg" id="uf-model" role="radiogroup" aria-label="选择对比模型">
@@ -894,7 +894,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
         <button type="button" role="radio" aria-checked="false" data-v="opus55" aria-label="Claude Opus 5.5"><span>Claude </span>Opus 5.5</button>
       </div>
     </div>
-    <p class="lead">同一模型（<span id="uf-effort">max</span>），每场上限 6 小时。<span id="uf-description">对比 Raw baseline 与接入 4D-Agent（Unified Final）后的重建结果。</span></p>
+    <p class="lead">同一模型（<span id="uf-effort">max</span>），<span id="uf-description">每场上限 6 小时。对比 Raw baseline 与接入 4D-Agent（Unified Final）后的重建结果。</span></p>
     <p id="uf-progress" role="status"></p>
     <dl id="uf-overview" class="kpis" aria-label="Public-12 总体结果"></dl>
     <div id="uf-rc2" hidden>
@@ -902,7 +902,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
         <b>vNext RC2</b><code>123c7b15</code>
         <p id="uf-rc2-progress" role="status"></p>
         <a class="tlink" id="uf-rc2-video" hidden></a>
-        <a class="tlink" id="uf-rc2-download" href="./data/public12-astra-rc2.json?v=ship-738d3f1e04c0" download>下载 RC2 分数</a>
+        <a class="tlink" id="uf-rc2-download" href="./data/public12-astra-rc2.json?v=ship-5dfc959fc8f1" download>下载 RC2 分数</a>
       </div>
       <dl id="uf-rc2-overview" class="kpis" aria-label="RC2 同场配对结果"></dl>
     </div>
@@ -911,64 +911,27 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       <a class="tlink" href="#uf-videos">查看同步视频 ↓</a>
     </div>
     <div class="scroll">
-      <table class="nums uf-table" aria-label="Public-12 各场景 Overall 得分">
+      <table class="nums uf-table" aria-label="4DCodeBench 各场景 Overall 得分">
         <thead><tr>
           <th scope="col">场景</th><th scope="col">Raw<span> baseline</span></th>
           <th scope="col" class="is-ours" id="uf-column">+4D-Agent</th><th scope="col" id="uf-delta">Δ (pp)</th>
           <th scope="col" class="uf-rel">相对提升</th>
         </tr></thead>
-        <tbody></tbody><tfoot></tfoot>
+        <tbody></tbody>
+        <tbody id="uf8" aria-label="Astra 新增 8 场" hidden></tbody>
+        <tfoot></tfoot>
       </table>
     </div>
     <p class="note" id="uf-note">点击场景名查看视频。Overall 越高越好，均值按场景等权计算。<span id="uf-unit">Δ 为两组原始得分之差乘以 100，单位为百分点（pp）。</span></p>
-    <p class="note" id="uf-baseline">本表仅覆盖 12 个公开场景。沿用已归档的 Raw 基线，其中 <code>Z_12</code> 的记录标注为两次取优。</p>
-    <p class="note">评分器 <code>4DCodeBench@6c466be</code> · <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/tree/v1.2.0-unified-final">Unified Final v1.2.0</a> · <a class="tlink" href="#reproduce" data-open="public12">复现 Astra 和 Neon 结果</a> · <a class="tlink" id="uf-download" href="./data/public12.json" download>下载原始分数</a> · <a class="tlink" href="#uf8">新增 8 场 ↓</a></p>
+    <p class="note" id="uf-baseline">Public-12 沿用已归档的 Raw 基线，其中 <code>Z_12</code> 的记录标注为两次取优。</p>
+    <p class="note" id="uf8-note" hidden>新增 8 场采用历史 Raw（CPU，每场 3 小时）和 UF（GPU，每场 6 小时）。预算不同，差值仅供参考，均值单列。UF tokens 仅计正式交付的单次运行。</p>
+    <p class="note">评分器 <code>4DCodeBench@6c466be</code> · <a class="tlink" href="https://github.com/CSI-PHY/CSI-4D2/tree/v1.2.0-unified-final">Unified Final v1.2.0</a> · <a class="tlink" href="#reproduce" data-open="public12">复现 Astra 和 Neon 结果</a> · <a class="tlink" id="uf-download" href="./data/public12.json" download>下载原始分数</a><span id="uf8-download" hidden> · <a class="tlink" href="./data/uf8-astra.json?v=ship-5dfc959fc8f1" download>下载新增 8 场分数</a></span></p>
     <div class="uf-heading" id="uf-videos">
       <h3>同步视频对比</h3>
       <a class="tlink" href="#public12">返回表格 ↑</a>
     </div>
     <p class="note">点击画面同步播放或暂停，拖动进度条逐帧查看。点击列名可单独打开视频。</p>
     <div id="uf-rows"></div>
-  </div>
-</section>
-
-<section class="sec" id="uf8" aria-labelledby="uf8-title">
-  <div class="wrap">
-    <div class="uf-head">
-      <div>
-        <p class="uf-eyebrow">4DCodeBench <span>／</span> 独立评测</p>
-        <h2 id="uf8-title">新增 8 场 · 6-Astra + UF</h2>
-      </div>
-      <a class="tlink" href="#public12">返回 Public-12 ↑</a>
-    </div>
-    <p class="lead">GPT-6-Astra（max）在 4 个真实场景和 4 个合成场景上的表现。本组单独统计，不计入 Public-12。</p>
-    <p class="note">Unified Final 使用 GPU，每场上限 6 小时。历史 Raw 使用 CPU，每场上限 3 小时。两组计算资源和时限不同，差值仅供参考。</p>
-    <div class="uf-rc2-head">
-      <b>Unified Final</b><code>c6bbfa60</code>
-      <p id="uf8-progress" role="status">正在加载成绩…</p>
-      <a class="tlink" href="./data/uf8-astra.json?v=ship-738d3f1e04c0" download>下载本组分数</a>
-    </div>
-    <div class="uf-heading">
-      <h3>逐场得分</h3>
-      <a class="tlink" href="#uf8-videos">查看同步视频 ↓</a>
-    </div>
-    <div class="scroll">
-      <table class="nums uf-table" aria-label="新增 8 场的 Overall 得分及 UF 模型用量">
-        <thead><tr>
-          <th scope="col">场景</th><th scope="col">历史 Raw</th>
-          <th scope="col" class="is-ours">UF</th><th scope="col">Δ (pp)</th>
-          <th scope="col" class="uf-rel">相对变化</th><th scope="col">UF tokens</th>
-        </tr></thead>
-        <tbody></tbody><tfoot></tfoot>
-      </table>
-    </div>
-    <p class="note">使用 <code>4DCodeBench@6c466be</code> 评分。Δ 为 UF 与历史 Raw 的 Overall 分差乘以 100，均值只计已出分的配对场景。UF tokens 统计正式交付该结果的单次运行，排除中断尝试和预检，尚未确认时留空。</p>
-    <div class="uf-heading" id="uf8-videos">
-      <h3>同步视频对比</h3>
-      <a class="tlink" href="#uf8">返回表格 ↑</a>
-    </div>
-    <p class="note">点击画面同步播放，拖动进度条逐帧对照。点击列名单独打开视频。</p>
-    <div id="uf8-rows"></div>
   </div>
 </section>
 
@@ -1012,7 +975,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       </table>
     </div>
     <p class="note" id="v2w-note">点击场景名查看视频。V2WScore 满分 100，越高越好。均值按场景等权计算，Δ 表示相对 Raw 的百分点变化。</p>
-    <p class="note"><a class="tlink" href="https://github.com/AetherLabsAI/Video2World">Video2World</a> · DROID / FurnitureBench · <code id="v2w-release"></code> · <a class="tlink" href="./data/video2world.json?v=ship-738d3f1e04c0" download>下载原始分数</a></p>
+    <p class="note"><a class="tlink" href="https://github.com/AetherLabsAI/Video2World">Video2World</a> · DROID / FurnitureBench · <code id="v2w-release"></code> · <a class="tlink" href="./data/video2world.json?v=ship-5dfc959fc8f1" download>下载原始分数</a></p>
     <div class="uf-heading" id="v2w-videos">
       <h3>同步视频对比</h3>
       <a class="tlink" href="#video2world">返回表格 ↑</a>
@@ -1063,7 +1026,7 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
       </table>
     </div>
     <p class="note" id="pcg-note">运动得分为 S_mot × 100，越高越好。本轮跳过模型评审。均值和涨幅按未舍入的原始分数计算。</p>
-    <p class="note"><a class="tlink" href="https://github.com/ShaoShuai0605/PhysCodeGym">PhysCodeGym</a> · <code id="pcg-release"></code> · <a class="tlink" href="./data/physcodegym.json?v=ship-738d3f1e04c0" download>下载原始分数</a></p>
+    <p class="note"><a class="tlink" href="https://github.com/ShaoShuai0605/PhysCodeGym">PhysCodeGym</a> · <code id="pcg-release"></code> · <a class="tlink" href="./data/physcodegym.json?v=ship-5dfc959fc8f1" download>下载原始分数</a></p>
     <div class="uf-heading" id="pcg-videos">
       <h3>同步视频对比</h3>
       <a class="tlink" href="#physcodegym">返回表格 ↑</a>
