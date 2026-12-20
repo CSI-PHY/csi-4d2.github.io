@@ -8,8 +8,12 @@
   {
     "id": "physics_iq_06",
     "domain": "real",
-    "raw": null,
-    "uf": null
+    "raw": 0.6557795013005495,
+    "uf": 0.7058886314574145,
+    "frames": 240,
+    "fps": 30.0,
+    "width": 1280,
+    "height": 720
   },
   {
     "id": "t_rex_02",
