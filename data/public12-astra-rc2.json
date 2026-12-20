@@ -7,7 +7,10 @@
     },
     {
       "id": "physics_iq_06",
-      "rc2": null
+      "rc2": 0.6822032452393993,
+      "video": true,
+      "frames": 240,
+      "fps": 30.0
     },
     {
       "id": "t_rex_02",
