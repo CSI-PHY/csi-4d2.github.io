@@ -10,14 +10,14 @@
       "id": "abc_130k_02_robot_arm_uses",
       "label": "abc_130k_02",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7524704946353914,
+      "uf": 0.752527584028205,
+      "frames": 195,
+      "fps": 24.0,
+      "width": 640,
+      "height": 480,
+      "rawVideo": true,
+      "total_tokens": 11133220
     },
     {
       "id": "agi_bot_world_02_dual_arm_robot",
