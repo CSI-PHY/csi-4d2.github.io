@@ -18,8 +18,12 @@
   {
     "id": "t_rex_02",
     "domain": "real",
-    "raw": null,
-    "uf": null
+    "raw": 0.6038907331509348,
+    "uf": 0.6822519568934656,
+    "frames": 151,
+    "fps": 24.0,
+    "width": 640,
+    "height": 360
   },
   {
     "id": "piq_11",
