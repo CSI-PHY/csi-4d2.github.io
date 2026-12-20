@@ -310,23 +310,17 @@
       if (dispose) dispose();
       current = key;
       const model = { ...models[key], ...scores[key] };
-      for (const node of $$('#uf-overview, #uf-rc2-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
+      for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
       const compare = key === 'astra' && !!model.rows;
       $('#public12').classList.toggle('has-rc2', compare);
-      $('#uf-rc2').hidden = !compare;
       for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !compare || !additions;
-      $('#uf-description').textContent = compare ? '对比 Raw baseline、Unified Final（UF）和 vNext RC2。' : description;
-      $('#uf-unit').textContent = compare ? '差值以百分点（pp）表示。B_24 复用同版 RC2 先行测试。未出分的场景留空，RC2 仅统计同场配对。' : unit;
+      $('#uf-description').textContent = compare ? '对比 Raw baseline 与 4D-Agent Unified Final（UF）的重建得分。' : description;
+      $('#uf-unit').textContent = compare ? 'UF − Raw 以百分点（pp）表示。未出分的场景留空。' : unit;
       $('#uf-column').textContent = compare ? 'UF' : '+4D-Agent';
       $('#uf-delta').textContent = compare ? 'UF − Raw' : 'Δ (pp)';
-      for (const th of $$('#public12 .uf-rc2-col')) th.remove();
-      if (compare) $('#public12 .uf-table thead tr').append(
-        el('th', { scope: 'col', class: 'uf-rc2-col is-ours' }, 'RC2'),
-        el('th', { scope: 'col', class: 'uf-rc2-col uf-rc2-delta' }, 'RC2 − Raw'),
-        el('th', { scope: 'col', class: 'uf-rc2-col' }, 'RC2 − UF')
-      );
+      $('#public12 .uf-table thead .uf-tokens')?.remove();
       if (compare && additions) $('#public12 .uf-table thead tr').append(
-        el('th', { scope: 'col', class: 'uf-rc2-col uf-tokens' }, 'UF tokens')
+        el('th', { scope: 'col', class: 'uf-tokens' }, 'UF tokens')
       );
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
@@ -481,34 +475,6 @@
     return { raw: mean('raw'), agent: mean('agent') };
   }
 
-  function renderRC2Summary(rows, available) {
-    const matched = rows.filter(r => isPaired(r) && Number.isFinite(r.rc2));
-    const video = matched.find(r => r.rc2Clip);
-    const shortcut = $('#uf-rc2-video');
-    shortcut.hidden = !video;
-    if (video) {
-      shortcut.href = '#uf-' + video.id;
-      shortcut.textContent = video.id + ' 四路对比 ↓';
-    }
-    $('#uf-rc2-download').hidden = !available;
-    $('#uf-rc2-overview').hidden = !matched.length;
-    const { raw, agent: uf } = aggregate(matched);
-    $('#uf-rc2-progress').textContent = available
-      ? 'Public-12 · 已配对 ' + matched.length + ' / ' + rows.length + ' 场' + (matched.length ? ' · 同场 UF ' + f4(uf) : '')
-      : 'RC2 分数加载失败，请刷新重试。';
-    if (!matched.length) return;
-    const rc2 = matched.reduce((sum, r) => sum + r.rc2, 0) / matched.length;
-    const wins = key => matched.filter(r => r.rc2 > r[key]).length + '/' + matched.length + ' 胜';
-    const stats = [
-      ['同场 Raw', f4(raw)], ['+4D-Agent RC2', f4(rc2)],
-      ['较 Raw · ' + wins('raw'), pp(raw, rc2) + ' pp', direction(raw, rc2)],
-      ['较 UF · ' + wins('agent'), pp(uf, rc2) + ' pp', direction(uf, rc2)]
-    ];
-    for (const [label, value, cls] of stats) {
-      $('#uf-rc2-overview').append(el('div', {}, el('dt', {}, label), el('dd', { class: cls }, value)));
-    }
-  }
-
   function renderPublic12({ rows, name, dir, rc2Data, additions }, extra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const scenes = rows.map(row => ({
@@ -525,9 +491,8 @@
         scene.rc2 = Number.isFinite(score) && score >= 0 && score <= 1 ? score : null;
         if (scene.rc2 != null && entry.video === true) scene.rc2Clip = entry;
       }
-      renderRC2Summary(scenes, available);
     }
-    // RC2 covers Public-12 only. Every completed Raw/UF pair has equal weight across both sets.
+    // Only the original Astra videos have a fourth track. Both sets contribute equally per Raw/UF pair.
     if (additions) scenes.push(...additions);
     const paired = scenes.filter(isPaired);
     const complete = paired.length === scenes.length;
@@ -554,8 +519,6 @@
         const list = paired.filter(r => r.domain === domain);
         averages.push([label + '均值 (' + list.length + ')', list]);
       }
-      const matched = paired.filter(r => Number.isFinite(r.rc2));
-      if (matched.length && matched.length < paired.length) averages.push(['RC2 配对 (' + matched.length + ')', matched]);
       const total = additions ? '合并均值' : complete ? '全部均值' : '已出分均值';
       averages.push([total + ' (' + paired.length + ')', paired]);
     }
@@ -564,7 +527,7 @@
       const head = el('div', { class: 'uf8-band' },
         el('b', {}, '新增 ' + done.length + ' / 8 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
         done.length ? el('a', { class: 'tlink', href: '#uf8-videos' }, '新增视频 ↓') : null);
-      $('#uf8').append(el('tr', {}, el('th', { scope: 'rowgroup', colspan: 9 }, head)));
+      $('#uf8').append(el('tr', {}, el('th', { scope: 'rowgroup', colspan: $('#public12 .uf-table thead tr').cells.length }, head)));
     } else if (compare) {
       $('#uf-progress').append(' · 新增 8 场数据加载失败，请刷新重试。');
     }
@@ -580,7 +543,7 @@
     table.tFoot.replaceChildren();
     container.replaceChildren();
     const maxDelta = Math.max(.01, ...rows.filter(isPaired).map(r => Math.abs(r.agent - r.raw)));
-    function scoreRow(title, { raw, agent, rc2, total_tokens }) {
+    function scoreRow(title, { raw, agent, total_tokens }) {
       const ok = isPaired({ raw, agent });
       const cls = ok ? direction(raw, agent) : '';
       const bar = el('i', { 'aria-hidden': 'true' });
@@ -589,18 +552,11 @@
         el('td', {}, raw == null ? '' : format(raw)), el('td', { class: 'is-ours' }, agent == null ? '' : format(agent)),
         el('td', { class: cls }, ok ? el('span', { class: 'uf-bar' }, bar) : null, ok ? pp(raw, agent) : ''),
         el('td', { class: 'uf-rel ' + cls }, ok && raw ? signed((agent / raw - 1) * 100, 2, '%') : ''));
-      if (compare) {
-        const scored = Number.isFinite(rc2);
-        const delta = base => scored && Number.isFinite(base) ? pp(base, rc2) : '';
-        const compact = (text, color) => el('small', {
-          class: 'uf-compact ' + color, 'data-delta': text, 'aria-label': '较 Raw ' + text + ' pp'
-        });
-        if (ok) tr.cells[2].append(compact(pp(raw, agent), cls));
-        tr.append(
-          el('td', { class: 'is-ours' }, scored ? format(rc2) : '', scored ? compact(delta(raw), direction(raw, rc2)) : null),
-          el('td', { class: 'uf-rc2-delta ' + direction(raw, rc2) }, delta(raw)),
-          el('td', { class: direction(agent, rc2) }, delta(agent))
-        );
+      if (compare && ok) {
+        const delta = pp(raw, agent);
+        tr.cells[2].append(el('small', {
+          class: 'uf-compact ' + cls, 'data-delta': delta, 'aria-label': '较 Raw ' + delta + ' pp'
+        }));
       }
       if (showTokens) {
         const count = Number.isSafeInteger(total_tokens) ? total_tokens.toLocaleString('en-US') : '';
@@ -774,11 +730,7 @@
     }
     for (const [title, list] of averages) {
       if (!list.length) continue;
-      const means = aggregate(list);
-      if (compare && list.every(r => Number.isFinite(r.rc2))) {
-        means.rc2 = list.reduce((sum, r) => sum + r.rc2, 0) / list.length;
-      }
-      table.tFoot.append(scoreRow(title, means));
+      table.tFoot.append(scoreRow(title, aggregate(list)));
     }
     return () => {
       pauseAll();
