@@ -58,7 +58,7 @@
         "opus55": {
           "raw": null,
           "rc1": null,
-          "rc2": null
+          "rc2": 0.44458544658030397
         }
       },
       "frames": 240,
