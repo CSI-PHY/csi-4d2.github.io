@@ -485,10 +485,15 @@
     const paired = scenes.filter(isPaired);
     const complete = paired.length === scenes.length;
     const single = paired.length === 1;
-    $('#uf-progress').textContent = (isAstra ? 'Unified Final · 已配对 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
+    const recheckPolicy = isAstra || dir === 'opus55/';
+    $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
+      (recheckPolicy ? '已公布 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
       (additions ? ' · 合并均值按已配对场景等权计算。新增场景的 Raw 与 UF 计算预算不同。' :
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
-        complete ? '' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
+        complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
+    if (recheckPolicy && !complete) {
+      $('#uf-progress').append(' 首测低于 Raw 的场景在复测后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
+    }
     const { raw, agent } = aggregate(paired);
     const wins = paired.filter(r => r.agent > r.raw).length;
     if (paired.length) {
@@ -507,7 +512,7 @@
         const list = paired.filter(r => r.domain === domain);
         averages.push([label + '均值 (' + list.length + ')', list]);
       }
-      const total = additions ? '合并均值' : complete ? '全部均值' : '已出分均值';
+      const total = additions ? '合并均值' : complete ? '全部均值' : recheckPolicy ? '已公布均值' : '已出分均值';
       averages.push([total + ' (' + paired.length + ')', paired]);
     }
     if (additions) {
@@ -1627,7 +1632,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-a732eac5c118' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-a732eac5c118' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-c86cfa728170' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-c86cfa728170' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
