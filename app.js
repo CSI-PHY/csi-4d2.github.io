@@ -302,7 +302,7 @@
       neon4: { name: 'Gemini-4-Neon', effort: 'xhigh',
         note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。各模型已出分场景不同，均值不能直接横向比较。' },
       opus55: { name: 'Claude Opus 5.5', effort: 'High',
-        note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。' }
+        note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。B_06、Z_12、aloha_01 的历史 Raw 在 Maxwell 上开启了 GPU 降噪。其余 Raw 和全部 UF 在 Torch 上关闭了 GPU 降噪。' }
     };
     let current, dispose;
     function show(key) {
@@ -326,7 +326,8 @@
       );
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
-      $('#uf-download').href = './data/' + model.file + '.json';
+      $('#uf-download').href = './data/' + model.file + '.json' +
+        (model.file === 'public12-opus55' ? new URL($('script[src*="app.js"]').src).search : '');
       $('#uf-download').hidden = !model.rows;
       $('#uf-baseline').textContent = model.note;
       $('#uf-highlight').hidden = true;
@@ -1652,7 +1653,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (n === 'public12-astra-rc2' ? '?v=ship-86c8eb0fb9e6' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-86c8eb0fb9e6' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55'].includes(n) ? '?v=ship-f5cccf417343' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-f5cccf417343' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
