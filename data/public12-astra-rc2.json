@@ -3,7 +3,10 @@
   "rows": [
     {
       "id": "PF_09",
-      "rc2": null
+      "rc2": 0.7399276627851681,
+      "video": true,
+      "frames": 181,
+      "fps": 24.0
     },
     {
       "id": "physics_iq_06",
