@@ -23,14 +23,14 @@
       "id": "agi_bot_world_02_dual_arm_robot",
       "label": "agi_bot_world_02",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7224447864535678,
+      "uf": 0.789072443360561,
+      "frames": 174,
+      "fps": 24.0,
+      "width": 640,
+      "height": 480,
+      "rawVideo": true,
+      "total_tokens": 29724648
     },
     {
       "id": "robo_cook_01_robotic_spatula_scrapes",
