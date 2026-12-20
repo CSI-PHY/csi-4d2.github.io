@@ -355,6 +355,32 @@
     addEventListener('popstate', restore);
   }
 
+  function initUF8(data) {
+    const progress = $('#uf8-progress');
+    if (!progress) return;
+    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.rows?.length !== 8) {
+      progress.textContent = '成绩暂时无法加载，请刷新重试。';
+      return;
+    }
+    const rows = data.rows.map(r => ({
+      ...r, caption: r.label, detail: r.domain === 'real' ? '真实' : '合成',
+      title: '6-Astra · UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
+      base: './assets/videos/uf8/' + r.id + '/'
+    }));
+    const done = rows.filter(isPaired);
+    progress.textContent = '已出分 ' + done.length + ' / 8 场' + (done.length < 8 ? ' · 其余场景留空' : '');
+    const averages = done.length > 1 ? [['配对均值 (' + done.length + ')', done]] : [];
+    renderComparisons('uf8', '#uf8', rows, averages, f4);
+    const table = $('#uf8 .uf-table');
+    rows.forEach((row, i) => {
+      const tokens = row.total_tokens;
+      const tr = table.tBodies[0].rows[i];
+      tr.cells[0].title = row.id;
+      tr.append(el('td', {}, Number.isSafeInteger(tokens) ? tokens.toLocaleString('en-US') : ''));
+    });
+    for (const tr of table.tFoot.rows) tr.append(el('td'));
+  }
+
   function initBenchmark(prefix, data) {
     const pcg = prefix === 'pcg';
     const section = pcg ? 'physcodegym' : 'video2world';
@@ -583,9 +609,9 @@
     for (const row of rows) {
       const { id, raw, agent, fps, frames, clips, width = 640, height, base, rawFile, agentFile } = row;
       const ready = isPaired(row);
-      const playable = ready || prefix !== 'uf';
+      const playable = prefix === 'uf8' ? ready : ready || prefix !== 'uf';
       const anchor = prefix + '-' + id;
-      const caption = row.context ? id.toUpperCase() + ' · ' + row.title : id;
+      const caption = row.caption || (row.context ? id.toUpperCase() + ' · ' + row.title : id);
       const label = el(playable ? 'a' : 'span', playable ? { href: '#' + anchor } : {}, caption);
       label.append(el('small', {}, row.detail));
       const tr = scoreRow(label, row);
@@ -605,7 +631,7 @@
             el('div', { class: 'uf-label' }, title, el('span', {}, value == null ? '' : format(value))), empty));
           continue;
         }
-        if (file !== 'input' && value == null) {
+        if (file !== 'input' && (value == null || (file === rawFile && row.rawVideo === false))) {
           grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, title),
             el('div', { class: 'v2w-placeholder' }, '暂无回放')));
           continue;
@@ -1653,7 +1679,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55'].includes(n) ? '?v=ship-74c927772235' : ['video2world', 'physcodegym'].includes(n) ? '?v=ship-74c927772235' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55'].includes(n) ? '?v=ship-b15a0b535b9d' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-b15a0b535b9d' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
@@ -1663,11 +1689,12 @@
       return [key, { file, dir: key === 'astra' ? '' : key + '/', rows, rc2Data }];
     }));
     Promise.all([readData('site_data'), readData('page_extra'), scores,
-      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null)])
-      .then(([data, extra, public12, v2w, pcg]) => {
+      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('uf8-astra').catch(() => null)])
+      .then(([data, extra, public12, v2w, pcg, uf8]) => {
         safe(initPublic12, Object.fromEntries(public12), extra);
         safe(initBenchmark, 'v2w', v2w);
         safe(initBenchmark, 'pcg', pcg);
+        safe(initUF8, uf8);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;
