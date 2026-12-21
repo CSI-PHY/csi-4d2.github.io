@@ -302,17 +302,26 @@
       /^(?:\.\/)?assets\/videos\/(?:[A-Za-z0-9_-][\w.-]*\/)*[A-Za-z0-9_-][\w.-]*\.mp4$/.test(check.video);
   }
 
+  // Astra rechecks cover its additional scenes only. Opus covers Public-12. Neon covers Public-12 and its additions.
+  function ufRecheckGroups(key) {
+    return key === 'astra' ? ['additions'] : key === 'neon4' ? ['rows', 'additions'] : key === 'opus55' ? ['rows'] : [];
+  }
+
   function applyUFRechecks(key, model, rechecks) {
     if (!['astra', 'opus55', 'neon4'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
         rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return model;
-    const added = key === 'astra';
-    const source = added ? model.additions : model.rows;
-    if (!Array.isArray(source)) return model;
-    const rows = source.map(row => ({ ...row }));
+    const groups = ufRecheckGroups(key).filter(group => Array.isArray(model[group]));
+    if (!groups.length) return model;
+    const copy = { ...model };
+    for (const group of groups) copy[group] = model[group].map(row => ({ ...row }));
     const seen = new Set();
     for (const check of rechecks.rows) {
       if (check?.model !== key || seen.has(check.tag)) continue;
-      const first = rows.find(row => row.id === check.tag);
+      let first = null, added = false;
+      for (const group of groups) {
+        first = copy[group].find(row => row.id === check.tag);
+        if (first) { added = group === 'additions'; break; }
+      }
       if (!validUFRecheck(first, first?.uf, check)) continue;
       seen.add(check.tag);
       const best = Math.max(first.uf, check.overall);
@@ -326,25 +335,32 @@
         }
       }
     }
-    return added ? { ...model, additions: rows } : { ...model, rows };
+    return copy;
   }
 
   function appendUFRechecks(key, model, rechecks) {
     if (!['astra', 'opus55', 'neon4'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
         rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return;
-    const added = key === 'astra';
-    const rows = added ? model.additions : model.rows;
-    if (!Array.isArray(rows)) return;
-    const body = $('#public12 .uf-table').tBodies[added ? 1 : 0];
-    const links = $$('th[scope="row"] a', body);
+    const groups = ufRecheckGroups(key).filter(group => Array.isArray(model[group]));
+    if (!groups.length) return;
+    const table = $('#public12 .uf-table');
+    const links = {};
+    for (const group of groups) {
+      const added = group === 'additions';
+      links[group] = $$('th[scope="row"] a', table.tBodies[added ? 1 : 0]);
+    }
     const seen = new Set();
     for (const check of rechecks.rows) {
       if (check?.model !== key || seen.has(check.tag)) continue;
-      const first = rows.find(row => row.id === check.tag);
+      let first = null, group = null;
+      for (const name of groups) {
+        first = model[name].find(row => row.id === check.tag);
+        if (first) { group = name; break; }
+      }
       const firstUf = first ? (first._firstUf ?? first.uf) : NaN;
       if (!validUFRecheck(first, firstUf, check)) continue;
-      const anchor = (added ? '#uf8-' : '#uf-') + first.id;
-      const tr = links.find(a => a.getAttribute('href') === anchor)?.closest('tr');
+      const anchor = (group === 'additions' ? '#uf8-' : '#uf-') + first.id;
+      const tr = links[group].find(a => a.getAttribute('href') === anchor)?.closest('tr');
       if (!tr || tr.nextElementSibling?.classList.contains('uf-recheck')) continue;
       seen.add(check.tag);
       const recheckWins = check.overall > firstUf;
@@ -367,9 +383,14 @@
   function initPublic12(scores, extra, additions, rechecks) {
     const description = $('#uf-description').textContent;
     const unit = $('#uf-unit').textContent;
+    const uf8Default = { label: $('#uf8').getAttribute('aria-label'), note: $('#uf8-note').textContent,
+      href: $('#uf8-download a').getAttribute('href') };
     const models = {
-      astra: { name: 'GPT-6-Astra', effort: 'max', note: $('#uf-baseline').textContent, additions },
-      neon4: { name: 'Gemini-4-Neon', effort: 'xhigh',
+      astra: { name: 'GPT-6-Astra', effort: 'max', note: $('#uf-baseline').textContent, additions,
+        protocol: 'Raw · CPU 3h　UF · GPU 6h', mixedBudget: true },
+      neon4: { name: 'Gemini-4-Neon', effort: 'xhigh', additions: scores.neon4?.additions,
+        protocol: 'Raw · 6h　UF · GPU 6h',
+        additionsNote: '真实、合成和合并均值均包含 Public-12 与新增 18 场中已配对的结果。Public-12 与新增场景的 Raw 和 UF 均使用 GPU，每场上限 6 小时。新增场景分批出分，未出分的场景留空，均值仅统计已公布的配对场景，可能存在选择偏差。',
         note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。各模型已出分场景不同，均值不能直接横向比较。' },
       opus55: { name: 'Claude Opus 5.5', effort: 'High',
         note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。B_06、Z_12、aloha_01 的历史 Raw 在 Maxwell 上开启了 GPU 降噪。其余 Raw 和全部 UF 在 Torch 上关闭了 GPU 降噪。' }
@@ -381,15 +402,24 @@
       current = key;
       const model = { ...models[key], ...scores[key] };
       for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
-      const isAstra = key === 'astra' && !!model.rows;
+      // `isAstra` selects the Unified Final layout, which every model with additional scenes shares.
+      const withAdditions = !!model.rows && Array.isArray(model.additions);
+      const isAstra = !!model.rows && (key === 'astra' || withAdditions);
       $('#public12').classList.toggle('uf-astra', isAstra);
-      for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !isAstra || !additions;
+      for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !withAdditions;
+      if (withAdditions) {
+        const neon = key === 'neon4';
+        $('#uf8').setAttribute('aria-label', neon ? model.name + ' 新增 ' + model.additions.length + ' 场' : uf8Default.label);
+        $('#uf8-note').textContent = neon ? model.additionsNote : uf8Default.note;
+        $('#uf8-download a').href = neon
+          ? './data/uf18-neon4.json' + new URL($('script[src*="app.js"]').src).search : uf8Default.href;
+      }
       $('#uf-description').textContent = isAstra ? '对比 Raw baseline 与 4D-Agent Unified Final（UF）的重建得分。' : description;
       $('#uf-unit').textContent = isAstra ? 'UF − Raw 以百分点（pp）表示。未出分的场景留空。' : unit;
       $('#uf-column').textContent = isAstra ? 'UF' : '+4D-Agent';
       $('#uf-delta').textContent = isAstra ? 'UF − Raw' : 'Δ (pp)';
       $('#public12 .uf-table thead .uf-tokens')?.remove();
-      if (isAstra && additions) $('#public12 .uf-table thead tr').append(
+      if (key === 'astra' && withAdditions) $('#public12 .uf-table thead tr').append(
         el('th', { scope: 'col', class: 'uf-tokens' }, 'UF tokens')
       );
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
@@ -417,7 +447,8 @@
     });
     function restore() {
       const requested = new URLSearchParams(location.search).get('model');
-      const key = !location.hash.startsWith('#uf8') && Object.hasOwn(models, requested) ? requested : 'astra';
+      const key = Object.hasOwn(models, requested) &&
+        (!location.hash.startsWith('#uf8') || Array.isArray(models[requested].additions)) ? requested : 'astra';
       picker.set(key, false);
       show(key);
     }
@@ -425,12 +456,13 @@
     addEventListener('popstate', restore);
   }
 
-  function initUF8(data) {
-    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || ![8, 18].includes(data.rows?.length)) return null;
+  function initUF8(data, videos = './assets/videos/uf8/', model = 'GPT-6-Astra') {
+    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.model !== model ||
+        ![8, 18].includes(data.rows?.length)) return null;
     return data.rows.map(r => ({
       ...r, prefix: 'uf8', caption: r.label, detail: r.domain === 'real' ? '真实' : '合成',
-      title: '新增 · 历史 Raw 与 UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
-      base: './assets/videos/uf8/' + r.id + '/'
+      title: model === 'GPT-6-Astra' ? '新增 · 历史 Raw 与 UF' : '新增 · Raw 与 UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
+      base: videos + r.id + '/'
     }));
   }
 
@@ -547,7 +579,7 @@
     return { raw: mean('raw'), agent: mean('agent') };
   }
 
-  function renderPublic12({ rows, name, dir, additions }, extra, isAstra) {
+  function renderPublic12({ rows, name, dir, additions, protocol, mixedBudget }, extra, isAstra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const scenes = rows.map(row => ({
       ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
@@ -560,7 +592,7 @@
     const recheckPolicy = isAstra || dir === 'opus55/' || dir === 'neon4/';
     $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
       (recheckPolicy ? '已公布 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
-      (additions ? ' · 合并均值按已配对场景等权计算。新增场景的 Raw 与 UF 计算预算不同。' :
+      (additions ? ' · 合并均值按已配对场景等权计算。' + (mixedBudget ? '新增场景的 Raw 与 UF 计算预算不同。' : '') :
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
         complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
     if (recheckPolicy && !complete) {
@@ -593,7 +625,7 @@
     if (additions) {
       const done = additions.filter(isPaired);
       const head = el('div', { class: 'uf8-band' },
-        el('b', {}, '新增 ' + done.length + ' / ' + additions.length + ' 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
+        el('b', {}, '新增 ' + done.length + ' / ' + additions.length + ' 场'), el('span', {}, protocol || 'Raw · CPU 3h　UF · GPU 6h'),
         done.length ? el('a', { class: 'tlink', href: '#uf8-videos' }, '新增视频 ↓') : null);
       $('#uf8').append(el('tr', {}, el('th', { scope: 'rowgroup', colspan: $('#public12 .uf-table thead tr').cells.length }, head)));
     } else if (isAstra) {
@@ -1707,12 +1739,16 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-a9b4bd0ced07' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-a9b4bd0ced07' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-e24b9c6ad60c' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-e24b9c6ad60c' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
-      const rows = await readData(file).catch(() => null);
-      return [key, { file, dir: key === 'astra' ? '' : key + '/', rows }];
+      const neon = key === 'neon4';
+      const [rows, more] = await Promise.all([readData(file).catch(() => null),
+        neon ? readData('uf18-neon4').catch(() => null) : null]);
+      const model = { file, dir: key === 'astra' ? '' : key + '/', rows };
+      if (neon) model.additions = safe(initUF8, more, './assets/videos/uf18-neon4/', 'Gemini-4-Neon');
+      return [key, model];
     }));
     Promise.all([readData('site_data'), readData('page_extra'), scores,
       readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('uf8-astra').catch(() => null), readData('uf-rechecks').catch(() => null)])
