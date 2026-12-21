@@ -557,7 +557,7 @@
     const paired = scenes.filter(isPaired);
     const complete = paired.length === scenes.length;
     const single = paired.length === 1;
-    const recheckPolicy = isAstra || dir === 'opus55/';
+    const recheckPolicy = isAstra || dir === 'opus55/' || dir === 'neon4/';
     $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
       (recheckPolicy ? '已公布 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
       (additions ? ' · 合并均值按已配对场景等权计算。新增场景的 Raw 与 UF 计算预算不同。' :
@@ -1707,7 +1707,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-9bec5f910620' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-9bec5f910620' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-60a883c2dc01' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-60a883c2dc01' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
