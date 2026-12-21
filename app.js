@@ -1669,7 +1669,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-b1e848a9ab32' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-b1e848a9ab32' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-6bfc3c718f78' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-6bfc3c718f78' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

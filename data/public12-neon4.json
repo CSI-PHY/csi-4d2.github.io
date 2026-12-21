@@ -38,8 +38,11 @@
   {
     "id": "Z_12",
     "domain": "synthetic",
-    "raw": null,
-    "uf": null
+    "raw": 0.7500938649488353,
+    "uf": 0.7543063671325606,
+    "height": 360,
+    "frames": 81,
+    "fps": 24
   },
   {
     "id": "B_06",
