@@ -354,7 +354,7 @@
   }
 
   function initUF8(data) {
-    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.rows?.length !== 8) return null;
+    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || ![8, 18].includes(data.rows?.length)) return null;
     return data.rows.map(r => ({
       ...r, prefix: 'uf8', caption: r.label, detail: r.domain === 'real' ? '真实' : '合成',
       title: '新增 · 历史 Raw 与 UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
@@ -518,11 +518,11 @@
     if (additions) {
       const done = additions.filter(isPaired);
       const head = el('div', { class: 'uf8-band' },
-        el('b', {}, '新增 ' + done.length + ' / 8 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
+        el('b', {}, '新增 ' + done.length + ' / ' + additions.length + ' 场'), el('span', {}, 'Raw · CPU 3h　UF · GPU 6h'),
         done.length ? el('a', { class: 'tlink', href: '#uf8-videos' }, '新增视频 ↓') : null);
       $('#uf8').append(el('tr', {}, el('th', { scope: 'rowgroup', colspan: $('#public12 .uf-table thead tr').cells.length }, head)));
     } else if (isAstra) {
-      $('#uf-progress').append(' · 新增 8 场数据加载失败，请刷新重试。');
+      $('#uf-progress').append(' · 新增场景数据加载失败，请刷新重试。');
     }
     return renderComparisons('uf', '#public12', scenes, averages, f4, isAstra);
   }
@@ -1632,7 +1632,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-4e6148eb3d51' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-4e6148eb3d51' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-73ba24d37606' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-73ba24d37606' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
