@@ -218,14 +218,14 @@
       "id": "B_08",
       "label": "B_08",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7382683663461806,
+      "uf": 0.7797829713443826,
+      "frames": 165,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true,
+      "total_tokens": 51926370
     },
     {
       "id": "G_13",
