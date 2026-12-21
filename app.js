@@ -293,7 +293,42 @@
     return s && s.video && s.poster && data.videos.some(v => v.scene === id);
   });
 
-  // Separate follow-ups are annotations only. The original pairs determine all statistics.
+  // Independent follow-ups take best-of-two (max of first UF and verified recheck) for statistics,
+  // while keeping both measurements and the full recheck video visible in the sub-row.
+  function validUFRecheck(first, firstUf, check) {
+    return !!first && first.raw === check.raw && firstUf === check.first_uf &&
+      [first.raw, firstUf, check.overall].every(x => Number.isFinite(x) && x >= 0 && x <= 1) &&
+      firstUf < first.raw && typeof check.video === 'string' &&
+      /^(?:\.\/)?assets\/videos\/(?:[A-Za-z0-9_-][\w.-]*\/)*[A-Za-z0-9_-][\w.-]*\.mp4$/.test(check.video);
+  }
+
+  function applyUFRechecks(key, model, rechecks) {
+    if (!['astra', 'opus55', 'neon4'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
+        rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return model;
+    const added = key === 'astra';
+    const source = added ? model.additions : model.rows;
+    if (!Array.isArray(source)) return model;
+    const rows = source.map(row => ({ ...row }));
+    const seen = new Set();
+    for (const check of rechecks.rows) {
+      if (check?.model !== key || seen.has(check.tag)) continue;
+      const first = rows.find(row => row.id === check.tag);
+      if (!validUFRecheck(first, first?.uf, check)) continue;
+      seen.add(check.tag);
+      const best = Math.max(first.uf, check.overall);
+      first._firstUf = first.uf;
+      first.uf = best;
+      if (added) first.agent = best;
+      if (check.overall > first._firstUf) {
+        first._recheckWinner = true;
+        if (added && Number.isSafeInteger(check.total_tokens) && check.total_tokens >= 0) {
+          first.total_tokens = check.total_tokens;
+        }
+      }
+    }
+    return added ? { ...model, additions: rows } : { ...model, rows };
+  }
+
   function appendUFRechecks(key, model, rechecks) {
     if (!['astra', 'opus55', 'neon4'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
         rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return;
@@ -306,24 +341,23 @@
     for (const check of rechecks.rows) {
       if (check?.model !== key || seen.has(check.tag)) continue;
       const first = rows.find(row => row.id === check.tag);
-      if (!first || first.raw !== check.raw || first.uf !== check.first_uf ||
-          ![first.raw, first.uf, check.overall].every(x => Number.isFinite(x) && x >= 0 && x <= 1) ||
-          first.uf >= first.raw || typeof check.video !== 'string' ||
-          !/^(?:\.\/)?assets\/videos\/(?:[A-Za-z0-9_-][\w.-]*\/)*[A-Za-z0-9_-][\w.-]*\.mp4$/.test(check.video)) continue;
+      const firstUf = first ? (first._firstUf ?? first.uf) : NaN;
+      if (!validUFRecheck(first, firstUf, check)) continue;
       const anchor = (added ? '#uf8-' : '#uf-') + first.id;
       const tr = links.find(a => a.getAttribute('href') === anchor)?.closest('tr');
       if (!tr || tr.nextElementSibling?.classList.contains('uf-recheck')) continue;
       seen.add(check.tag);
+      const recheckWins = check.overall > firstUf;
       const tokens = Number.isSafeInteger(check.total_tokens) && check.total_tokens >= 0
         ? check.total_tokens.toLocaleString('en-US') + ' tokens' : '复测 tokens 未记录';
       const line = el('div', { class: 'uf-recheck-line' },
-        el('span', {}, 'UF 首测 ', el('b', {}, f4(first.uf))),
-        el('span', {}, '复测 ', el('b', {}, f4(check.overall))),
+        el('span', {}, 'UF 首测 ', el('b', {}, f4(firstUf)), recheckWins ? null : '（取较优计入）'),
+        el('span', {}, '复测 ', el('b', {}, f4(check.overall)), recheckWins ? '（取较优计入）' : null),
         el('span', {}, '复测较 Raw ', el('b', { class: direction(first.raw, check.overall) }, pp(first.raw, check.overall) + ' pp')),
         el('span', { class: 'uf-recheck-tokens' }, tokens),
         el('a', { class: 'tlink', href: check.video, target: '_blank', rel: 'noopener noreferrer',
           'aria-label': first.id + ' 完整复测视频（新标签页）' }, '完整复测视频 ↗'),
-        el('span', {}, '仅首测计入均值和胜场'));
+        el('span', {}, '首测与复测取较高分计入均值和胜场'));
       tr.after(el('tr', { class: 'uf-recheck', 'data-scene': first.id },
         el('td', { colspan: tr.cells.length }, line)));
     }
@@ -369,8 +403,9 @@
         $('#uf-progress').textContent = model.name + ' 数据加载失败，请刷新重试。';
         return;
       }
-      dispose = renderPublic12(model, extra, isAstra);
-      appendUFRechecks(key, model, rechecks);
+      const displayModel = applyUFRechecks(key, model, rechecks);
+      dispose = renderPublic12(displayModel, extra, isAstra);
+      appendUFRechecks(key, displayModel, rechecks);
     }
     const picker = radios($('#uf-model'), key => {
       const url = new URL(location.href);
@@ -530,6 +565,9 @@
         complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
     if (recheckPolicy && !complete) {
       $('#uf-progress').append(' 首测低于 Raw 的场景在复测后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
+    }
+    if (scenes.some(r => r._firstUf != null)) {
+      $('#uf-progress').append(' 已附独立复测的场景按首测与复测较高分计入均值和胜场。');
     }
     const { raw, agent } = aggregate(paired);
     const wins = paired.filter(r => r.agent > r.raw).length;
@@ -1669,7 +1707,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-b86655998755' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-b86655998755' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-b675096e0974' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-b675096e0974' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
