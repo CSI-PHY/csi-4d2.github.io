@@ -25,6 +25,18 @@
       "overall": 0.7423294323058595,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/PF_09/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "piq_11",
+      "first_rid": "p1_eaec82d3e280",
+      "first_uf": 0.7169230811390435,
+      "raw": 0.7239633709201856,
+      "rid": "p1_21293f29f440",
+      "score": "27462505",
+      "overall": 0.8518841646567795,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/piq_11/uf.mp4"
     }
   ]
 }
