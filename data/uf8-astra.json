@@ -75,14 +75,14 @@
       "id": "G_06",
       "label": "G_06",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.9336394890691065,
+      "uf": 0.7187830585908962,
+      "frames": 126,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true,
+      "total_tokens": 70789722
     },
     {
       "id": "LI_05",

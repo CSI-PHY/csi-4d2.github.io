@@ -61,6 +61,18 @@
       "overall": 0.861499518558306,
       "total_tokens": 8277575,
       "video": "assets/videos/uf-rechecks/astra/B_02/uf.mp4"
+    },
+    {
+      "model": "astra",
+      "tag": "G_06",
+      "first_rid": "p1_cdf5a72deadc",
+      "first_uf": 0.7187830585908962,
+      "raw": 0.9336394890691065,
+      "rid": "p1_f1981ce14c61",
+      "score": "27497607",
+      "overall": 0.9286986555866885,
+      "total_tokens": 52806436,
+      "video": "assets/videos/uf-rechecks/astra/G_06/uf.mp4"
     }
   ]
 }
