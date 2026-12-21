@@ -192,14 +192,14 @@
       "id": "Z_08",
       "label": "Z_08",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.6505194228448586,
+      "uf": 0.6546555063623154,
+      "frames": 241,
+      "fps": 24.0,
+      "width": 1920,
+      "height": 1080,
+      "rawVideo": true,
+      "total_tokens": 34738033
     },
     {
       "id": "CK_07",
