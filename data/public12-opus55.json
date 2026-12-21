@@ -57,8 +57,12 @@
   {
     "id": "CK_04",
     "domain": "synthetic",
-    "raw": null,
-    "uf": null
+    "raw": 0.865819982863595,
+    "uf": 0.8998323935108221,
+    "frames": 100,
+    "fps": 24.0,
+    "width": 1280,
+    "height": 720
   },
   {
     "id": "B_24",
