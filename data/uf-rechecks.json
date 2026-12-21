@@ -49,6 +49,18 @@
       "overall": 0.7282091202839008,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/abc_130k_01/uf.mp4"
+    },
+    {
+      "model": "astra",
+      "tag": "B_02",
+      "first_rid": "p1_c12c19a9ccda",
+      "first_uf": 0.8273354844846388,
+      "raw": 0.850562127442659,
+      "rid": "p1_d3a60528f778",
+      "score": "27482930",
+      "overall": 0.861499518558306,
+      "total_tokens": 8277575,
+      "video": "assets/videos/uf-rechecks/astra/B_02/uf.mp4"
     }
   ]
 }

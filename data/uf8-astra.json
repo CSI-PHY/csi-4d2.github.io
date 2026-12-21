@@ -62,14 +62,14 @@
       "id": "B_02",
       "label": "B_02",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.850562127442659,
+      "uf": 0.8273354844846388,
+      "frames": 150,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true,
+      "total_tokens": 18445998
     },
     {
       "id": "G_06",
