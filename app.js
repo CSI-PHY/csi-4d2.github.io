@@ -293,8 +293,44 @@
     return s && s.video && s.poster && data.videos.some(v => v.scene === id);
   });
 
+  // Separate follow-ups are annotations only. The original pairs determine all statistics.
+  function appendUFRechecks(key, model, rechecks) {
+    if (!['astra', 'opus55'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
+        rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return;
+    const added = key === 'astra';
+    const rows = added ? model.additions : model.rows;
+    if (!Array.isArray(rows)) return;
+    const body = $('#public12 .uf-table').tBodies[added ? 1 : 0];
+    const links = $$('th[scope="row"] a', body);
+    const seen = new Set();
+    for (const check of rechecks.rows) {
+      if (check?.model !== key || seen.has(check.tag)) continue;
+      const first = rows.find(row => row.id === check.tag);
+      if (!first || first.raw !== check.raw || first.uf !== check.first_uf ||
+          ![first.raw, first.uf, check.overall].every(x => Number.isFinite(x) && x >= 0 && x <= 1) ||
+          first.uf >= first.raw || typeof check.video !== 'string' ||
+          !/^(?:\.\/)?assets\/videos\/(?:[A-Za-z0-9_-][\w.-]*\/)*[A-Za-z0-9_-][\w.-]*\.mp4$/.test(check.video)) continue;
+      const anchor = (added ? '#uf8-' : '#uf-') + first.id;
+      const tr = links.find(a => a.getAttribute('href') === anchor)?.closest('tr');
+      if (!tr || tr.nextElementSibling?.classList.contains('uf-recheck')) continue;
+      seen.add(check.tag);
+      const tokens = Number.isSafeInteger(check.total_tokens) && check.total_tokens >= 0
+        ? check.total_tokens.toLocaleString('en-US') + ' tokens' : '复测 tokens 未记录';
+      const line = el('div', { class: 'uf-recheck-line' },
+        el('span', {}, 'UF 首测 ', el('b', {}, f4(first.uf))),
+        el('span', {}, '复测 ', el('b', {}, f4(check.overall))),
+        el('span', {}, '复测较 Raw ', el('b', { class: direction(first.raw, check.overall) }, pp(first.raw, check.overall) + ' pp')),
+        el('span', { class: 'uf-recheck-tokens' }, tokens),
+        el('a', { class: 'tlink', href: check.video, target: '_blank', rel: 'noopener noreferrer',
+          'aria-label': first.id + ' 完整复测视频（新标签页）' }, '完整复测视频 ↗'),
+        el('span', {}, '仅首测计入均值和胜场'));
+      tr.after(el('tr', { class: 'uf-recheck', 'data-scene': first.id },
+        el('td', { colspan: tr.cells.length }, line)));
+    }
+  }
+
   /* Public-12, separate from the earlier dev40 cohort. */
-  function initPublic12(scores, extra, additions) {
+  function initPublic12(scores, extra, additions, rechecks) {
     const description = $('#uf-description').textContent;
     const unit = $('#uf-unit').textContent;
     const models = {
@@ -334,6 +370,7 @@
         return;
       }
       dispose = renderPublic12(model, extra, isAstra);
+      appendUFRechecks(key, model, rechecks);
     }
     const picker = radios($('#uf-model'), key => {
       const url = new URL(location.href);
@@ -1632,7 +1669,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-73ba24d37606' : ['video2world', 'physcodegym', 'uf8-astra'].includes(n) ? '?v=ship-73ba24d37606' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-7c463cca2773' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-7c463cca2773' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
@@ -1640,9 +1677,9 @@
       return [key, { file, dir: key === 'astra' ? '' : key + '/', rows }];
     }));
     Promise.all([readData('site_data'), readData('page_extra'), scores,
-      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('uf8-astra').catch(() => null)])
-      .then(([data, extra, public12, v2w, pcg, uf8]) => {
-        safe(initPublic12, Object.fromEntries(public12), extra, safe(initUF8, uf8));
+      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('uf8-astra').catch(() => null), readData('uf-rechecks').catch(() => null)])
+      .then(([data, extra, public12, v2w, pcg, uf8, rechecks]) => {
+        safe(initPublic12, Object.fromEntries(public12), extra, safe(initUF8, uf8), rechecks);
         safe(initBenchmark, 'v2w', v2w);
         safe(initBenchmark, 'pcg', pcg);
         safe(initNumbers, data);

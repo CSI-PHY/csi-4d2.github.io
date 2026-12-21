@@ -1100,3 +1100,14 @@ html.is-locked .gate{display:flex; min-height:100svh; align-items:center; justif
   .gate__row{flex-direction:column}
   .gate__row .btn{width:100%; justify-content:center}
 }
+
+/* UF follow-up measurements */
+#public12 .uf-table .uf-recheck > td{padding:7px 0 10px;white-space:normal;text-align:left;letter-spacing:normal}
+#public12 .uf-recheck-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:4px 0 4px 12px;border-inline-start:2px solid var(--line-strong);font:400 13px/1.65 var(--sans);color:var(--ink-2)}
+#public12 .uf-recheck-line > *{white-space:nowrap}
+#public12 .uf-recheck-line b,#public12 .uf-recheck-tokens{font:500 13px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+#public12 .uf-recheck-line > :last-child{color:var(--ink-3);white-space:normal}
+@media(max-width:560px){
+  #public12 .uf-recheck-line{gap:4px 12px;padding-left:8px}
+  #public12 .uf-recheck-line,#public12 .uf-recheck-line b,#public12 .uf-recheck-tokens{font-size:12px}
+}

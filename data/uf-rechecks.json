@@ -1,0 +1,18 @@
+{
+  "release": "c6bbfa60",
+  "scorer": "6c466be",
+  "rows": [
+    {
+      "model": "opus55",
+      "tag": "Z_12",
+      "first_rid": "p1_3a040763e351",
+      "first_uf": 0.749332991689381,
+      "raw": 0.7552584337487781,
+      "rid": "p1_ed375b2b8608",
+      "score": "27443423",
+      "overall": 0.7503906800779616,
+      "total_tokens": 14391235,
+      "video": "assets/videos/uf-rechecks/opus55/Z_12/uf.mp4"
+    }
+  ]
+}
