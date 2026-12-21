@@ -295,7 +295,7 @@
 
   // Separate follow-ups are annotations only. The original pairs determine all statistics.
   function appendUFRechecks(key, model, rechecks) {
-    if (!['astra', 'opus55'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
+    if (!['astra', 'opus55', 'neon4'].includes(key) || rechecks?.release !== 'c6bbfa60' ||
         rechecks.scorer !== '6c466be' || !Array.isArray(rechecks.rows)) return;
     const added = key === 'astra';
     const rows = added ? model.additions : model.rows;
@@ -1669,7 +1669,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-11e766289c23' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-11e766289c23' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-68d5b894db82' : ['video2world', 'physcodegym', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-68d5b894db82' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

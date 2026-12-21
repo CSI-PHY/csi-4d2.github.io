@@ -13,6 +13,18 @@
       "overall": 0.7503906800779616,
       "total_tokens": 14391235,
       "video": "assets/videos/uf-rechecks/opus55/Z_12/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "PF_09",
+      "first_rid": "p1_bd240e929f41",
+      "first_uf": 0.769998152003685,
+      "raw": 0.7755614848719615,
+      "rid": "p1_22e9fde5655b",
+      "score": "27465287",
+      "overall": 0.7423294323058595,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/PF_09/uf.mp4"
     }
   ]
 }
