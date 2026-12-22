@@ -70,13 +70,13 @@
       "id": "internet_17_oscillating_tapping_handheld",
       "label": "internet_17",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.6697182285419029,
+      "uf": 0.7039340366017778,
+      "frames": 280,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "Z_03",
