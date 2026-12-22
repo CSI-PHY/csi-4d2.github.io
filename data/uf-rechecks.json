@@ -37,6 +37,30 @@
       "overall": 0.6645730524253068,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/Z_03/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "abc_130k_01",
+      "first_rid": "p1_97df5e0e31c4",
+      "first_uf": 0.7149765059137757,
+      "raw": 0.732703644594901,
+      "rid": "p1_a5faaef8abcd",
+      "score": "27476362",
+      "overall": 0.7282091202839008,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/abc_130k_01/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "abc_130k_01",
+      "first_rid": "p1_97df5e0e31c4",
+      "first_uf": 0.7149765059137757,
+      "raw": 0.732703644594901,
+      "rid": "p1_8f9c145302cb",
+      "score": "27626315",
+      "overall": 0.6856600557007928,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/abc_130k_01/uf_r3.mp4"
     }
   ]
 }

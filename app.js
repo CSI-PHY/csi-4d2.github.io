@@ -293,8 +293,8 @@
     return s && s.video && s.poster && data.videos.some(v => v.scene === id);
   });
 
-  // Independent follow-ups take best-of-two (max of first UF and verified recheck) for statistics,
-  // while keeping both measurements and the full recheck video visible in the sub-row.
+  // Independent follow-ups take best-of-three (max of the first UF and up to two verified independent rechecks) for
+  // statistics, while keeping every measurement and each recheck video visible in the sub-row.
   function validUFRecheck(first, firstUf, check) {
     return !!first && first.raw === check.raw && firstUf === check.first_uf &&
       [first.raw, firstUf, check.overall].every(x => Number.isFinite(x) && x >= 0 && x <= 1) &&
@@ -305,6 +305,28 @@
   // Astra rechecks cover its additional scenes only. Opus covers Public-12. Neon covers Public-12 and its additions.
   function ufRecheckGroups(key) {
     return key === 'astra' ? ['additions'] : key === 'neon4' ? ['rows', 'additions'] : key === 'opus55' ? ['rows'] : [];
+  }
+
+  // Valid independent rechecks of one scene in file order (Run #2, then Run #3), each checked against the same
+  // immutable first pair. A repeated recheck (same video) is ignored, and a further recheck only counts while the
+  // previous one still scored below Raw. At most two rechecks (three independent runs) are used.
+  function ufRechecksFor(key, tag, first, firstUf, rechecks) {
+    const list = [], videos = new Set();
+    for (const check of rechecks.rows) {
+      if (check?.model !== key || check.tag !== tag || list.length >= 2) continue;
+      if (!validUFRecheck(first, firstUf, check) || videos.has(check.video)) continue;
+      if (list.length && !(list[list.length - 1].overall < first.raw)) continue;
+      videos.add(check.video);
+      list.push(check);
+    }
+    return list;
+  }
+
+  // Index of the highest score among [firstUf, ...rechecks]; the earliest attempt wins a tie.
+  function ufBestIndex(scores) {
+    let best = 0;
+    scores.forEach((score, i) => { if (score > scores[best]) best = i; });
+    return best;
   }
 
   function applyUFRechecks(key, model, rechecks) {
@@ -322,17 +344,18 @@
         first = copy[group].find(row => row.id === check.tag);
         if (first) { added = group === 'additions'; break; }
       }
-      if (!validUFRecheck(first, first?.uf, check)) continue;
+      const list = first ? ufRechecksFor(key, check.tag, first, first.uf, rechecks) : [];
+      if (!list.length) continue;
       seen.add(check.tag);
-      const best = Math.max(first.uf, check.overall);
+      const scores = [first.uf, ...list.map(item => item.overall)];
+      const winner = ufBestIndex(scores), best = scores[winner];
       first._firstUf = first.uf;
       first.uf = best;
       if (added) first.agent = best;
-      if (check.overall > first._firstUf) {
+      if (winner > 0) {
         first._recheckWinner = true;
-        if (added && Number.isSafeInteger(check.total_tokens) && check.total_tokens >= 0) {
-          first.total_tokens = check.total_tokens;
-        }
+        const tokens = list[winner - 1].total_tokens;
+        if (added && Number.isSafeInteger(tokens) && tokens >= 0) first.total_tokens = tokens;
       }
     }
     return copy;
@@ -358,24 +381,41 @@
         if (first) { group = name; break; }
       }
       const firstUf = first ? (first._firstUf ?? first.uf) : NaN;
-      if (!validUFRecheck(first, firstUf, check)) continue;
+      const list = first ? ufRechecksFor(key, check.tag, first, firstUf, rechecks) : [];
+      if (!list.length) continue;
       const anchor = (group === 'additions' ? '#uf8-' : '#uf-') + first.id;
       const tr = links[group].find(a => a.getAttribute('href') === anchor)?.closest('tr');
       if (!tr || tr.nextElementSibling?.classList.contains('uf-recheck')) continue;
       seen.add(check.tag);
-      const recheckWins = check.overall > firstUf;
-      const tokens = Number.isSafeInteger(check.total_tokens) && check.total_tokens >= 0
-        ? check.total_tokens.toLocaleString('en-US') + ' tokens' : '复测 tokens 未记录';
-      const line = el('div', { class: 'uf-recheck-line' },
-        el('span', {}, 'UF 首测 ', el('b', {}, f4(firstUf)), recheckWins ? null : '（取较优计入）'),
-        el('span', {}, '复测 ', el('b', {}, f4(check.overall)), recheckWins ? '（取较优计入）' : null),
-        el('span', {}, '复测较 Raw ', el('b', { class: direction(first.raw, check.overall) }, pp(first.raw, check.overall) + ' pp')),
-        el('span', { class: 'uf-recheck-tokens' }, tokens),
-        el('a', { class: 'tlink', href: check.video, target: '_blank', rel: 'noopener noreferrer',
-          'aria-label': first.id + ' 完整复测视频（新标签页）' }, '完整复测视频 ↗'),
-        el('span', {}, '首测与复测取较高分计入均值和胜场'));
+      const winner = ufBestIndex([firstUf, ...list.map(item => item.overall)]);
+      const mark = index => index === winner ? '（取较优计入）' : null;
+      const tokenText = item => Number.isSafeInteger(item.total_tokens) && item.total_tokens >= 0
+        ? item.total_tokens.toLocaleString('en-US') + ' tokens' : '复测 tokens 未记录';
+      const link = (item, label, aria) => el('a', { class: 'tlink', href: item.video, target: '_blank',
+        rel: 'noopener noreferrer', 'aria-label': first.id + ' ' + aria + '（新标签页）' }, label);
+      let parts;
+      if (list.length === 1) {
+        const [check1] = list;
+        parts = [
+          el('span', {}, 'UF 首测 ', el('b', {}, f4(firstUf)), mark(0)),
+          el('span', {}, '复测 ', el('b', {}, f4(check1.overall)), mark(1)),
+          el('span', {}, '复测较 Raw ', el('b', { class: direction(first.raw, check1.overall) }, pp(first.raw, check1.overall) + ' pp')),
+          el('span', { class: 'uf-recheck-tokens' }, tokenText(check1)),
+          link(check1, '完整复测视频 ↗', '完整复测视频'),
+          el('span', {}, '首测与复测取较高分计入均值和胜场')];
+      } else {
+        parts = [
+          el('span', {}, 'UF 首测 ', el('b', {}, f4(firstUf)), mark(0)),
+          ...list.map((item, i) => el('span', {}, '复测' + (i + 1) + ' ', el('b', {}, f4(item.overall)), mark(i + 1))),
+          ...list.map((item, i) => el('span', {}, '复测' + (i + 1) + '较 Raw ',
+            el('b', { class: direction(first.raw, item.overall) }, pp(first.raw, item.overall) + ' pp'))),
+          ...list.map((item, i) => el('span', { class: 'uf-recheck-tokens' }, '复测' + (i + 1) + ' ' +
+            (Number.isSafeInteger(item.total_tokens) && item.total_tokens >= 0 ? tokenText(item) : 'tokens 未记录'))),
+          ...list.map((item, i) => link(item, '复测' + (i + 1) + '视频 ↗', '完整复测' + (i + 1) + '视频')),
+          el('span', {}, '首测与复测取最高分计入均值和胜场')];
+      }
       tr.after(el('tr', { class: 'uf-recheck', 'data-scene': first.id },
-        el('td', { colspan: tr.cells.length }, line)));
+        el('td', { colspan: tr.cells.length }, el('div', { class: 'uf-recheck-line' }, ...parts))));
     }
   }
 
@@ -1739,7 +1779,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-6f211194ca47' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-6f211194ca47' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-6c7f980e945e' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-6c7f980e945e' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
