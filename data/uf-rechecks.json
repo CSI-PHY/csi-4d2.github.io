@@ -25,6 +25,18 @@
       "overall": 0.861499518558306,
       "total_tokens": 8277575,
       "video": "assets/videos/uf-rechecks/astra/B_02/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "Z_03",
+      "first_rid": "p1_9054a7d769e2",
+      "first_uf": 0.6580621931588753,
+      "raw": 0.6636332014813775,
+      "rid": "p1_abd03ed56966",
+      "score": "27615801",
+      "overall": 0.6645730524253068,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/Z_03/uf.mp4"
     }
   ]
 }

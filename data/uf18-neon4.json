@@ -82,13 +82,13 @@
       "id": "Z_03",
       "label": "Z_03",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.6636332014813775,
+      "uf": 0.6580621931588753,
+      "frames": 121,
+      "fps": 24.0,
+      "width": 1920,
+      "height": 1080,
+      "rawVideo": true
     },
     {
       "id": "robo_craft_02_robotic_gripper_presses",
