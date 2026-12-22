@@ -67,8 +67,12 @@
   {
     "id": "B_24",
     "domain": "synthetic",
-    "raw": null,
-    "uf": null
+    "raw": 0.8672669223879674,
+    "uf": 0.8920535349642178,
+    "frames": 200,
+    "fps": 24.0,
+    "width": 1280,
+    "height": 720
   },
   {
     "id": "robo360_05",
