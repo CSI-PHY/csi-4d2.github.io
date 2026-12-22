@@ -2,8 +2,12 @@
   {
     "id": "PF_09",
     "domain": "synthetic",
-    "raw": null,
-    "uf": null
+    "raw": 0.6605315968791007,
+    "uf": 0.7222190338058698,
+    "frames": 181,
+    "fps": 24.0,
+    "width": 1280,
+    "height": 720
   },
   {
     "id": "physics_iq_06",
