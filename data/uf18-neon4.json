@@ -58,13 +58,13 @@
       "id": "abc_130k_06_dual_robot_grippers",
       "label": "abc_130k_06",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.7423008691488525,
+      "uf": 0.7535030688342191,
+      "frames": 204,
+      "fps": 24.0,
+      "width": 640,
+      "height": 480,
+      "rawVideo": true
     },
     {
       "id": "internet_17_oscillating_tapping_handheld",
