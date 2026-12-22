@@ -94,13 +94,13 @@
       "id": "robo_craft_02_robotic_gripper_presses",
       "label": "robo_craft_02",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.7935548505299002,
+      "uf": 0.7998408348422007,
+      "frames": 225,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "wisa_80k_21_car_tire_running",
