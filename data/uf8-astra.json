@@ -205,14 +205,14 @@
       "id": "CK_07",
       "label": "CK_07",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false,
-      "total_tokens": null
+      "raw": 0.7251167639036457,
+      "uf": 0.7511195366320599,
+      "frames": 100,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true,
+      "total_tokens": 54358622
     },
     {
       "id": "B_08",
