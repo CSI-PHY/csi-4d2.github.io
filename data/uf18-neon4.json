@@ -106,13 +106,13 @@
       "id": "wisa_80k_21_car_tire_running",
       "label": "wisa_80k_21",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.6994653521738958,
+      "uf": 0.7281582019934162,
+      "frames": 120,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "wisa_80k_49_cylinder_driving_flywheel",
