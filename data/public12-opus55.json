@@ -81,8 +81,12 @@
   {
     "id": "robo360_05",
     "domain": "real",
-    "raw": null,
-    "uf": null
+    "raw": 0.6875780144949499,
+    "uf": 0.7596526506521667,
+    "frames": 240,
+    "fps": 24.0,
+    "width": 1280,
+    "height": 960
   },
   {
     "id": "abc_130k_01",
