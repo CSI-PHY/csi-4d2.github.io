@@ -2,11 +2,8 @@
   {
     "id": "PF_09",
     "domain": "synthetic",
-    "raw": 0.7755614848719615,
-    "uf": 0.769998152003685,
-    "height": 360,
-    "frames": 181,
-    "fps": 24
+    "raw": null,
+    "uf": null
   },
   {
     "id": "physics_iq_06",
@@ -83,20 +80,14 @@
   {
     "id": "abc_130k_01",
     "domain": "real",
-    "raw": 0.732703644594901,
-    "uf": 0.7149765059137757,
-    "height": 480,
-    "frames": 251,
-    "fps": 24
+    "raw": null,
+    "uf": null
   },
   {
     "id": "CK_02",
     "domain": "synthetic",
-    "raw": 0.8886862851364432,
-    "uf": 0.782957886891989,
-    "height": 360,
-    "frames": 360,
-    "fps": 24
+    "raw": null,
+    "uf": null
   },
   {
     "id": "aloha_01",

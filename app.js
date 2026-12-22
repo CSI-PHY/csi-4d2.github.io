@@ -596,10 +596,10 @@
       (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
         complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
     if (recheckPolicy && !complete) {
-      $('#uf-progress').append(' 首测低于 Raw 的场景在复测后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
+      $('#uf-progress').append(' 首测低于 Raw 的场景在复测完成（若仍负分则再测一次，最多 3 次取最高分）后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
     }
     if (scenes.some(r => r._firstUf != null)) {
-      $('#uf-progress').append(' 已附独立复测的场景按首测与复测较高分计入均值和胜场。');
+      $('#uf-progress').append(' 已附独立复测的场景按较高分计入均值和胜场。');
     }
     const { raw, agent } = aggregate(paired);
     const wins = paired.filter(r => r.agent > r.raw).length;
@@ -1739,7 +1739,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-5a6849e36704' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-5a6849e36704' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-116b0251628c' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-116b0251628c' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;

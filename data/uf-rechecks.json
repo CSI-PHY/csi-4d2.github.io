@@ -3,30 +3,6 @@
   "scorer": "6c466be",
   "rows": [
     {
-      "model": "opus55",
-      "tag": "Z_12",
-      "first_rid": "p1_3a040763e351",
-      "first_uf": 0.749332991689381,
-      "raw": 0.7552584337487781,
-      "rid": "p1_ed375b2b8608",
-      "score": "27443423",
-      "overall": 0.7503906800779616,
-      "total_tokens": 14391235,
-      "video": "assets/videos/uf-rechecks/opus55/Z_12/uf.mp4"
-    },
-    {
-      "model": "neon4",
-      "tag": "PF_09",
-      "first_rid": "p1_bd240e929f41",
-      "first_uf": 0.769998152003685,
-      "raw": 0.7755614848719615,
-      "rid": "p1_22e9fde5655b",
-      "score": "27465287",
-      "overall": 0.7423294323058595,
-      "total_tokens": null,
-      "video": "assets/videos/uf-rechecks/neon4/PF_09/uf.mp4"
-    },
-    {
       "model": "neon4",
       "tag": "piq_11",
       "first_rid": "p1_eaec82d3e280",
@@ -39,18 +15,6 @@
       "video": "assets/videos/uf-rechecks/neon4/piq_11/uf.mp4"
     },
     {
-      "model": "neon4",
-      "tag": "abc_130k_01",
-      "first_rid": "p1_97df5e0e31c4",
-      "first_uf": 0.7149765059137757,
-      "raw": 0.732703644594901,
-      "rid": "p1_a5faaef8abcd",
-      "score": "27476362",
-      "overall": 0.7282091202839008,
-      "total_tokens": null,
-      "video": "assets/videos/uf-rechecks/neon4/abc_130k_01/uf.mp4"
-    },
-    {
       "model": "astra",
       "tag": "B_02",
       "first_rid": "p1_c12c19a9ccda",
@@ -61,30 +25,6 @@
       "overall": 0.861499518558306,
       "total_tokens": 8277575,
       "video": "assets/videos/uf-rechecks/astra/B_02/uf.mp4"
-    },
-    {
-      "model": "astra",
-      "tag": "G_06",
-      "first_rid": "p1_cdf5a72deadc",
-      "first_uf": 0.7187830585908962,
-      "raw": 0.9336394890691065,
-      "rid": "p1_f1981ce14c61",
-      "score": "27497607",
-      "overall": 0.9286986555866885,
-      "total_tokens": 52806436,
-      "video": "assets/videos/uf-rechecks/astra/G_06/uf.mp4"
-    },
-    {
-      "model": "neon4",
-      "tag": "CK_02",
-      "first_rid": "p1_a9f84bca7e08",
-      "first_uf": 0.782957886891989,
-      "raw": 0.8886862851364432,
-      "rid": "p1_ac225b54fd23",
-      "score": "27513225",
-      "overall": 0.8060102586965621,
-      "total_tokens": null,
-      "video": "assets/videos/uf-rechecks/neon4/CK_02/uf.mp4"
     }
   ]
 }
