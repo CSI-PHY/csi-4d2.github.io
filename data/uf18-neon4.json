@@ -10,13 +10,13 @@
       "id": "B_02",
       "label": "B_02",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.927122639718944,
+      "uf": 0.9181925914427572,
+      "frames": 150,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "B_08",
