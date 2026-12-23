@@ -19,8 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <link rel="stylesheet" href="./styles.css?v=ship-c37c0058bf42">
+<link rel="stylesheet" href="./board.css">
 <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 <script src="./app.js?v=ship-c37c0058bf42" defer></script>
+<script src="./board.js" defer></script>
 </head>
 <body>
 
@@ -64,6 +66,7 @@
       <a href="#public12">4DCodeBench</a>
       <a href="#video2world">Video2World</a>
       <a href="#physcodegym">PhysCodeGym</a>
+      <a href="#board">进度看板</a>
       <a href="#gallery">早期对比</a>
       <a href="#results">早期实验</a>
       <a href="#reproduce">复现</a>
@@ -77,6 +80,7 @@
         <a href="#public12">4DCodeBench</a>
         <a href="#video2world">Video2World</a>
         <a href="#physcodegym">PhysCodeGym</a>
+        <a href="#board">进度看板</a>
         <a href="#gallery">早期对比</a>
         <a href="#results">早期实验</a>
         <a href="#reproduce">复现</a>
@@ -105,6 +109,7 @@
           <a class="tlink" href="#public12">4DCodeBench 表格与视频</a>
           <a class="tlink" href="#video2world">Video2World 表格与视频</a>
           <a class="tlink" href="#physcodegym">PhysCodeGym 表格与视频</a>
+          <a class="tlink" href="#board">多线进度看板</a>
           <a class="tlink" href="#bibtex">BibTeX</a>
         </p>
       </div>
@@ -1024,6 +1029,71 @@ TRK=-0.00109 ACT=0.88 obs_only=11% pred_only=0% knots=0</code></pre>
     </div>
     <p class="note">每段 8 秒，共 240 帧。点击画面同步播放或暂停，拖动进度条逐帧查看。点击列名可单独观看。</p>
     <div id="pcg-rows"></div>
+  </div>
+</section>
+
+<section class="sec" id="board" aria-labelledby="board-title">
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <p class="uf-eyebrow">LIVE TRACKER <span>／</span> 多线协作推进</p>
+        <h2 id="board-title">多线实验进度看板</h2>
+      </div>
+      <div class="board-sync">
+        <span class="board-sync__meta" id="board-sync-meta" role="status"><i class="dot dot--mute" aria-hidden="true"></i>正在加载实时进度…</span>
+        <button type="button" class="btn btn--line" id="board-refresh">立即刷新</button>
+      </div>
+    </div>
+    <p class="lead">实时汇总 8 条协作实验分支（4DCodeBench / PhysCodeGym）与主力实验线的完成度、运行时长与 Token 消耗。后台每 2 分钟自动同步。</p>
+
+    <div class="board-filters">
+      <div class="seg" id="board-filter" role="radiogroup" aria-label="按负责人或评测集筛选">
+        <button type="button" role="radio" aria-checked="true" data-filter="all">全部 (8)</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="owner:Kaichen">Kaichen</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="owner:Jiang Xuan">Jiang Xuan</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="owner:Ziteng">Ziteng</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="bench:4DCodeBench">4DCodeBench</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="bench:PhysCodeGym">PhysCodeGym</button>
+      </div>
+      <div class="board-legend" aria-hidden="true">
+        <span><i class="lg-done"></i>已完成/入库</span>
+        <span><i class="lg-run"></i>运行中</span>
+        <span><i class="lg-warn"></i>失败/审核/配额</span>
+        <span><i class="lg-pend"></i>待跑</span>
+      </div>
+    </div>
+
+    <dl class="kpis" id="board-kpis" aria-label="多线协作总体统计"></dl>
+
+    <div class="board-grid" id="board-grid" aria-live="polite">
+      <div class="card board-empty">正在拉取各分支最新状态…</div>
+    </div>
+
+    <div class="bcore">
+      <div class="bcore__head">
+        <h3>本机主力线 · Mini/Torch</h3>
+        <span>与协作分支互补的 4DCodeBench 主力公开进度</span>
+      </div>
+      <div class="card bcore-card">
+        <div class="scroll">
+          <table class="nums bcore-tbl" aria-label="主力实验线进度概览">
+            <thead>
+              <tr>
+                <th scope="col">实验线</th>
+                <th scope="col">已公开 / 目标</th>
+                <th scope="col">胜场</th>
+                <th scope="col">运行 / 待复测</th>
+                <th scope="col" class="tl">当前状态</th>
+              </tr>
+            </thead>
+            <tbody id="board-core-body">
+              <tr><td colspan="5" class="bcore-detail">正在加载主力线汇总…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">数据来源：独立数据分支 <code>board-data</code> 自动聚合各分支 <code>progress/status.json</code>（仅含脱敏进度统计，不含内部路径、凭据或云盘标识）。页面处于可见状态时每 60 秒自动刷新。</p>
   </div>
 </section>
 
