@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T06:30:31Z",
+  "synced_utc": "2026-12-23T06:31:24Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4241,8 +4241,8 @@
       "target": 50,
       "wins": 19,
       "pending_rechecks": 6,
-      "running": 8,
-      "detail": "已公开 22/50（胜 19/22）· 在跑 8 / 排队 0 · 待评分 0 · 待复测 6"
+      "running": 0,
+      "detail": "已公开 22/50（胜 19/22）· 在跑 0 / 排队 0 · 待评分 0 · 待复测 6"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 2,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 2 / 排队 2"
+      "running": 0,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 0 / 排队 0"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
@@ -4263,8 +4263,8 @@
       "target": 40,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 3,
-      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 0/20 · 4D-Agent 0/20 · 在跑 3"
+      "running": 0,
+      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 0/20 · 4D-Agent 0/20 · 在跑 0"
     },
     {
       "lane": "GPT-6 Astra [Max] + 4D-Agent",
