@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T06:22:10Z",
+  "synced_utc": "2026-12-23T06:24:18Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -3790,8 +3790,8 @@
       "target_total": 30,
       "note": "PhysCodeGym-30CF +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-Ziteng2",
-      "head_sha": "d26de4e3",
-      "head_commit_utc": "2026-12-23T04:56:37Z",
+      "head_sha": "c450aa42",
+      "head_commit_utc": "2026-12-23T06:23:40Z",
       "status_updated_utc": "2026-12-23T04:31:46Z",
       "fetch_ok": true,
       "counts": {
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 3,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 3 / 排队 1"
+      "running": 2,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 2 / 排队 2"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
