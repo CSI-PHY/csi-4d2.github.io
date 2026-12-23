@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T06:24:18Z",
+  "synced_utc": "2026-12-23T06:28:27Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -31,8 +31,8 @@
       "target_total": 4,
       "note": "4 条异常基线补跑 (Z_11, S_02, wisa_80k_31, B_28)",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-Kaichen1",
-      "head_sha": "e43930a2",
-      "head_commit_utc": "2026-12-23T05:07:14Z",
+      "head_sha": "42b16584",
+      "head_commit_utc": "2026-12-23T06:27:33Z",
       "status_updated_utc": "2026-12-23T04:28:37Z",
       "fetch_ok": true,
       "counts": {
@@ -120,8 +120,8 @@
       "target_total": 50,
       "note": "补齐至 Subset-50（已有 23 + 新增 27）",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-Kaichen2",
-      "head_sha": "4fcd7749",
-      "head_commit_utc": "2026-12-23T05:07:17Z",
+      "head_sha": "44ed1c70",
+      "head_commit_utc": "2026-12-23T06:27:46Z",
       "status_updated_utc": "2026-12-23T04:33:17Z",
       "fetch_ok": true,
       "counts": {
@@ -531,8 +531,8 @@
       "target_total": 50,
       "note": "补齐至 Subset-50（已有 6 + 新增 44）",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-Kaichen3",
-      "head_sha": "375bfbcd",
-      "head_commit_utc": "2026-12-23T05:07:19Z",
+      "head_sha": "799d3e0b",
+      "head_commit_utc": "2026-12-23T06:27:48Z",
       "status_updated_utc": "2026-12-23T04:32:45Z",
       "fetch_ok": true,
       "counts": {
@@ -1180,8 +1180,8 @@
       "target_total": 50,
       "note": "补齐至 Subset-50（已有 3 + 新增 47）",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-Kaichen4",
-      "head_sha": "e5a73290",
-      "head_commit_utc": "2026-12-23T05:07:21Z",
+      "head_sha": "8a7d130c",
+      "head_commit_utc": "2026-12-23T06:27:50Z",
       "status_updated_utc": "2026-12-23T04:32:45Z",
       "fetch_ok": true,
       "counts": {
@@ -1871,8 +1871,8 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "4fe3ec9b",
-      "head_commit_utc": "2026-12-23T05:07:24Z",
+      "head_sha": "eb9299e9",
+      "head_commit_utc": "2026-12-23T06:27:52Z",
       "status_updated_utc": "2026-12-23T04:35:05Z",
       "fetch_ok": true,
       "counts": {
@@ -2604,8 +2604,8 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "2dfb2031",
-      "head_commit_utc": "2026-12-23T05:07:26Z",
+      "head_sha": "ce5bf147",
+      "head_commit_utc": "2026-12-23T06:27:54Z",
       "status_updated_utc": "2026-12-23T04:35:08Z",
       "fetch_ok": true,
       "counts": {
@@ -4240,9 +4240,9 @@
       "published": 22,
       "target": 50,
       "wins": 19,
-      "pending_rechecks": 5,
+      "pending_rechecks": 6,
       "running": 8,
-      "detail": "已公开 22/50（胜 19/22）· 在跑 8 / 排队 0 · 待评分 0 · 待复测 5"
+      "detail": "已公开 22/50（胜 19/22）· 在跑 8 / 排队 0 · 待评分 0 · 待复测 6"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 2,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 2 / 排队 2"
+      "running": 3,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 3 / 排队 1"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
