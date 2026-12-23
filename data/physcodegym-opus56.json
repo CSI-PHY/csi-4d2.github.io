@@ -1,0 +1,50 @@
+{
+  "benchmark": "PhysCodeGym",
+  "subset": "PhysCodeGym-20Extra (#31–#50)",
+  "model": "Claude Opus 5.6 (High)",
+  "model_id": "claude-opus-5-6",
+  "effort": "high",
+  "harness_version": "4D-Agent v2.0",
+  "harness_commit": "123c7b15",
+  "metric": "S_mot (0–1), displayed as 100 × S_mot",
+  "evaluation": "evaluate-run --skip-judge",
+  "versions": {
+    "rc2": "123c7b15"
+  },
+  "rows": [
+    {
+      "id": "p31",
+      "scene": "newgap_ball_rolls_in_tray",
+      "title": "托盘滚球",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.0,
+          "rc2": 0.7984252902112619
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Raw baseline timed out in the 3h budget (14 Blender iterations, 0 rendered frames; S_mot = 0.00)."
+    },
+    {
+      "id": "p32",
+      "scene": "newgap_billiards_cue_strike",
+      "title": "台球击打",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.0,
+          "rc2": 0.5318949389325172
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Raw baseline timed out in the 3h budget (8 Blender iterations, 0 valid 240-frame deliveries; S_mot = 0.00)."
+    }
+  ]
+}

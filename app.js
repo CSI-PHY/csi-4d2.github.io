@@ -449,8 +449,14 @@
       for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !withAdditions;
       if (withAdditions) {
         const neon = key === 'neon4';
+        const subCount = neon ? (model.subset50Count || 0) : 0;
+        $('#uf8-link').textContent = subCount ? ' + 新增 ' + model.additions.length + ' 场 ↓' : ' + 新增 18 场 ↓';
         $('#uf8').setAttribute('aria-label', neon ? model.name + ' 新增 ' + model.additions.length + ' 场' : uf8Default.label);
-        $('#uf8-note').textContent = neon ? model.additionsNote : uf8Default.note;
+        $('#uf8-note').textContent = neon
+          ? (subCount
+            ? '真实、合成和合并均值均包含 Public-12、新增 18 场及 Subset-50 已公布 ' + subCount + ' 场中的已配对结果。Public-12 与新增场景的 Raw 和 UF 均使用 GPU，每场上限 6 小时。新增场景分批出分，未出分的场景留空，均值仅统计已公布的配对场景，可能存在选择偏差。'
+            : model.additionsNote)
+          : uf8Default.note;
         $('#uf8-download a').href = neon
           ? './data/uf18-neon4.json' + new URL($('script[src*="app.js"]').src).search : uf8Default.href;
       }
@@ -506,7 +512,19 @@
     }));
   }
 
-  function initBenchmark(prefix, data) {
+  function initSubset50(data, videos = './assets/videos/subset50-neon4/', model = 'Gemini-4-Neon') {
+    if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.model !== model ||
+        !Array.isArray(data.rows) || data.rows.length > 20) return [];
+    return data.rows
+      .filter(r => r && Number.isFinite(r.raw) && Number.isFinite(r.uf))
+      .map(r => ({
+        ...r, prefix: 'uf8', caption: r.label || r.id, detail: r.domain === 'real' ? '真实' : '合成',
+        title: 'Subset-50 · Raw 与 UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
+        base: videos + r.id + '/'
+      }));
+  }
+
+  function initBenchmark(prefix, data, extraData = null) {
     const pcg = prefix === 'pcg';
     const section = pcg ? 'physcodegym' : 'video2world';
     const node = part => $('#' + prefix + '-' + part);
@@ -516,28 +534,56 @@
     }
     const defaultModel = pcg ? 'neon4' : 'astra', defaultVersion = pcg ? 'rc1' : 'rc2';
     const versionParam = pcg ? 'pcgVersion' : 'version';
-    const models = { astra: 'GPT-6-Astra', neon4: 'Gemini-4-Neon', opus55: 'Claude Opus 5.5' };
+    const models = pcg
+      ? { astra: 'GPT-6-Astra', neon4: 'Gemini-4-Neon', opus55: 'Claude Opus 5.5', opus56: 'Claude Opus 5.6 (High)' }
+      : { astra: 'GPT-6-Astra', neon4: 'Gemini-4-Neon', opus55: 'Claude Opus 5.5' };
     const titles = {
       bowl_hand: '抓取碗', cabinet_door_right: '操作右侧柜门', orange_hand: '抓取橙子',
       newgap_billiard_black_table: '台球碰撞', physbench_03_L2_0004_hanging_dolphin: '悬挂海豚',
-      physics_iq_0055_duck_and_dominos: '多米诺骨牌'
+      physics_iq_0055_duck_and_dominos: '多米诺骨牌',
+      newgap_ball_rolls_in_tray: '托盘滚球', newgap_billiards_cue_strike: '台球击打',
+      newgap_cherries_wet_surface: '湿面樱桃', newgap_wooden_piece_rolls: '木块滚落',
+      physbench_03_L3_0001_spinning_wire_sculpture: '旋转铁丝雕塑'
     };
+    const titleOf = (scene, explicit) => explicit || titles[scene] ||
+      scene.replace(/^(?:newgap|physbench_\d+_L\d+_\d+|physics_iq_\d+|r3_nc_[a-z0-9]+)_/, '').replace(/_/g, ' ');
     const score = n => n == null ? '—' : (100 * n).toFixed(2);
     let model, version, dispose;
     function show(key, rc) {
-      if (key === model && rc === version) return;
+      const isOpus56 = pcg && key === 'opus56';
+      const activeRc = isOpus56 ? 'rc2' : rc;
+      if (key === model && (isOpus56 || rc === version)) return;
       if (dispose) dispose();
       model = key;
-      version = rc;
-      const name = models[key], label = rc.toUpperCase();
-      const rows = data.rows.map(({ id, scene, scores, width, height, frames, fps, clips }) => ({
-        id, width, height, frames, fps, clips, raw: scores[key].raw, agent: scores[key][rc],
-        title: titles[scene], detail: scene, context: name + ' · ' + label,
+      if (!isOpus56) version = rc;
+      const source = isOpus56 ? extraData : data;
+      const verBox = pcg ? $('#' + section + ' .v2w-version') : null;
+      if (verBox) verBox.hidden = isOpus56;
+      const eyebrow = pcg ? node('eyebrow') : null;
+      if (eyebrow) eyebrow.replaceChildren('PhysCodeGym ', el('span', {}, '／'), ' ' + (isOpus56 ? '20Extra (#31–#50)' : 'Step 1'));
+      const dl = pcg ? node('download') : null;
+      if (dl) {
+        const q = new URL($('script[src*="app.js"]').src).search;
+        dl.href = (isOpus56 ? './data/physcodegym-opus56.json' : './data/physcodegym.json') + q;
+      }
+      const name = models[key], label = isOpus56 ? 'v2.0' : activeRc.toUpperCase();
+      node('title').textContent = name + ' + 4D-Agent';
+      if (isOpus56 && !source?.rows?.length) {
+        node('progress').textContent = 'Claude Opus 5.6 数据加载失败，请刷新重试。';
+        node('overview').replaceChildren();
+        $('#' + section + ' .uf-table tbody').replaceChildren();
+        $('#' + section + ' .uf-table tfoot').replaceChildren();
+        node('rows').replaceChildren();
+        return;
+      }
+      const rows = source.rows.map(({ id, scene, title, scores, width, height, frames, fps, clips, raw_note }) => ({
+        id, width, height, frames, fps, clips, raw: scores[key].raw, agent: scores[key][activeRc],
+        title: titleOf(scene, title), detail: scene, context: name + ' · ' + label,
         base: './assets/videos/' + section + '/' + id + '/',
-        rawFile: key + '-raw', agentFile: key + '-' + rc
+        rawFile: key + '-raw', agentFile: key + '-' + activeRc, rawNote: raw_note
       }));
-      const billiards = pcg && key === 'astra' && rc === 'rc2' ? rows.find(r => r.id === 'p01') : null;
-      const repeat = billiards && data.rows.find(r => r.id === billiards.id).astraRepeat;
+      const billiards = pcg && key === 'astra' && activeRc === 'rc2' ? rows.find(r => r.id === 'p01') : null;
+      const repeat = billiards && source.rows.find(r => r.id === billiards.id).astraRepeat;
       const useRepeat = repeat?.selectedAttempt === 'r3' && Number.isFinite(repeat.originalScore) && repeat.score === billiards.agent;
       if (useRepeat) {
         billiards.agentFile += '-' + repeat.selectedAttempt;
@@ -546,8 +592,9 @@
       const paired = rows.filter(isPaired);
       const baseline = rows.filter(r => Number.isFinite(r.raw));
       const submitted = rows.filter(r => Number.isFinite(r.agent));
-      node('title').textContent = name + ' + 4D-Agent';
-      if (pcg) {
+      if (isOpus56) {
+        node('description').textContent = 'Claude Opus 5.6 (High)，每场上限 3 小时。对比 Raw baseline 与接入 4D-Agent v2.0 在 PhysCodeGym-20Extra (#31–#50) 扩展场景中的表现。';
+      } else if (pcg) {
         node('description').textContent = (key === 'opus55' ? 'Claude Opus 5.5 使用默认推理档位，每场上限 3 小时。' : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），每场上限 3 小时。') +
           '对比接入 4D-Agent 前后在碰撞、旋转和倾倒三个场景中的表现。';
       } else {
@@ -555,7 +602,9 @@
           ? (submitted.length ? '对比 Claude Opus 5.5 接入 4D-Agent 前后的机械臂操作结果。' : '展示 Claude Opus 5.5 的历史 Raw 基线。') + '历史 Raw 未记录推理档位。'
           : '同一模型（' + (key === 'astra' ? 'max' : 'xhigh') + '），对比接入 4D-Agent 前后在三个机械臂操作场景中的表现。';
       }
-      const progress = label + ' 已出分 ' + submitted.length + ' / ' + rows.length + ' 场';
+      const progress = isOpus56
+        ? '4D-Agent v2.0 已公布 ' + submitted.length + ' 场（PhysCodeGym-20Extra #31–#50）'
+        : label + ' 已出分 ' + submitted.length + ' / ' + rows.length + ' 场';
       const note = paired.length === rows.length ? '全部已配对' :
         paired.length ? '仅统计已配对的 ' + paired.length + ' 场，其他场景保留已出分的数据。' :
         submitted.length ? '等待同场 Raw 分数，暂不计算涨幅和胜场。' :
@@ -563,7 +612,8 @@
       node('progress').textContent = progress + ' · ' + note +
         (useRepeat ? ' · P01 按复测成绩 ' + score(billiards.agent) + ' 计入均值（首次 ' + score(repeat.originalScore) + '）' : '');
       node('column').textContent = label;
-      node('release').textContent = 'vNext ' + label + (data.versions[rc] ? ' · ' + data.versions[rc] : '');
+      const verHash = isOpus56 ? (source.harness_commit || source.versions?.[activeRc]) : source.versions?.[activeRc];
+      node('release').textContent = (isOpus56 ? (source.harness_version || '4D-Agent v2.0') : 'vNext ' + label) + (verHash ? ' · ' + verHash : '');
       const summary = node('overview');
       summary.replaceChildren();
       const available = paired.length ? paired : submitted.length ? submitted : baseline;
@@ -579,6 +629,11 @@
       const summaryLabel = paired.length ? '配对均值' : submitted.length ? label + ' 均值' : 'Raw 均值';
       const averages = [[summaryLabel + ' (' + available.length + ')', available]];
       dispose = renderComparisons(prefix, '#' + section, rows, averages, score);
+      if (isOpus56) {
+        for (const r of rows) {
+          if (r.rawNote) $('#' + prefix + '-' + r.id)?.append(el('p', { class: 'note' }, r.rawNote));
+        }
+      }
       if (useRepeat) {
         const link = el('a', { class: 'tlink', href: billiards.base + 'astra-repeat.mp4', target: '_blank', rel: 'noopener' }, '查看 Raw、首次和复测视频 ↗');
         const caption = 'P01 首次 ' + score(repeat.originalScore) + '，复测 ' + score(billiards.agent) +
@@ -590,7 +645,7 @@
       const url = new URL(location.href);
       if (key === defaultModel) url.searchParams.delete(prefix);
       else url.searchParams.set(prefix, key);
-      if (rc === defaultVersion) url.searchParams.delete(versionParam);
+      if ((pcg && key === 'opus56') || rc === defaultVersion) url.searchParams.delete(versionParam);
       else url.searchParams.set(versionParam, rc);
       url.hash = section;
       history.replaceState(null, '', url);
@@ -1779,23 +1834,29 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-b38f2b94005b' : ['video2world', 'physcodegym', 'uf18-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-b38f2b94005b' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-8e8df12b60df' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-8e8df12b60df' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
       const neon = key === 'neon4';
-      const [rows, more] = await Promise.all([readData(file).catch(() => null),
-        neon ? readData('uf18-neon4').catch(() => null) : null]);
+      const [rows, more, sub50] = await Promise.all([readData(file).catch(() => null),
+        neon ? readData('uf18-neon4').catch(() => null) : null,
+        neon ? readData('subset50-neon4').catch(() => null) : null]);
       const model = { file, dir: key === 'astra' ? '' : key + '/', rows };
-      if (neon) model.additions = safe(initUF8, more, './assets/videos/uf18-neon4/', 'Gemini-4-Neon');
+      if (neon) {
+        const baseAdd = safe(initUF8, more, './assets/videos/uf18-neon4/', 'Gemini-4-Neon');
+        const extra50 = safe(initSubset50, sub50, './assets/videos/subset50-neon4/', 'Gemini-4-Neon') || [];
+        model.additions = Array.isArray(baseAdd) ? (extra50.length ? [...baseAdd, ...extra50] : baseAdd) : null;
+        model.subset50Count = extra50.length;
+      }
       return [key, model];
     }));
     Promise.all([readData('site_data'), readData('page_extra'), scores,
-      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('uf8-astra').catch(() => null), readData('uf-rechecks').catch(() => null)])
-      .then(([data, extra, public12, v2w, pcg, uf8, rechecks]) => {
+      readData('video2world').catch(() => null), readData('physcodegym').catch(() => null), readData('physcodegym-opus56').catch(() => null), readData('uf8-astra').catch(() => null), readData('uf-rechecks').catch(() => null)])
+      .then(([data, extra, public12, v2w, pcg, pcgOpus56, uf8, rechecks]) => {
         safe(initPublic12, Object.fromEntries(public12), extra, safe(initUF8, uf8), rechecks);
         safe(initBenchmark, 'v2w', v2w);
-        safe(initBenchmark, 'pcg', pcg);
+        safe(initBenchmark, 'pcg', pcg, pcgOpus56);
         safe(initNumbers, data);
         safe(initHero, hero, data, extra);
         pickScene = safe(initGallery, gal, data, extra) || pickScene;

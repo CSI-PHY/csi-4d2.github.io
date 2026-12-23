@@ -1,0 +1,10 @@
+{
+  "model": "Gemini-4-Neon",
+  "effort": "xhigh",
+  "release": "c6bbfa60",
+  "scorer": "6c466be",
+  "subset": "Subset-50 (#31–#50)",
+  "raw_protocol": "GPU 6h",
+  "uf_protocol": "GPU 6h",
+  "rows": []
+}
