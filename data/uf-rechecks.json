@@ -133,6 +133,30 @@
       "overall": 0.7781197642699822,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/CK_02/uf_r3.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "agi_bot_world_02_dual_arm_robot",
+      "first_rid": "p1_21012afa1954",
+      "first_uf": 0.7370508476294678,
+      "raw": 0.7746671256927935,
+      "rid": "p1_869bc0b05559",
+      "score": "27557448",
+      "overall": 0.7298181788465294,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/agi_bot_world_02_dual_arm_robot/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "agi_bot_world_02_dual_arm_robot",
+      "first_rid": "p1_21012afa1954",
+      "first_uf": 0.7370508476294678,
+      "raw": 0.7746671256927935,
+      "rid": "p1_c878249c5496",
+      "score": "27776179",
+      "overall": 0.7670032216877063,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/agi_bot_world_02_dual_arm_robot/uf_r3.mp4"
     }
   ]
 }
