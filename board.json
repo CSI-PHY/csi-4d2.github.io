@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T17:48:01Z",
+  "synced_utc": "2026-12-23T18:02:16Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4259,12 +4259,12 @@
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
       "owner": "Core",
       "benchmark": "PhysCodeGym",
-      "published": 1,
+      "published": 2,
       "target": 40,
       "wins": null,
       "pending_rechecks": 0,
       "running": 2,
-      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 0/20 · 4D-Agent 1/20 · 在跑 2 · 额度等待 1"
+      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 1/20 · 4D-Agent 1/20 · 在跑 2"
     },
     {
       "lane": "GPT-6 Astra [Max] + 4D-Agent",
