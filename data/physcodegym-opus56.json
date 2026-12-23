@@ -45,6 +45,22 @@
       "width": 640,
       "height": 360,
       "raw_note": "Raw baseline timed out in the 3h budget (8 Blender iterations, 0 valid 240-frame deliveries; S_mot = 0.00)."
+    },
+    {
+      "id": "p34",
+      "scene": "newgap_wooden_piece_rolls",
+      "title": "木块滚落",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.48284900302540945,
+          "rc2": 0.5354224954738263
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
     }
   ]
 }
