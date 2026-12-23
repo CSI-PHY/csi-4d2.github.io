@@ -202,13 +202,13 @@
       "id": "agi_bot_world_04_dual_arm_robot",
       "label": "agi_bot_world_04",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.6824734861805326,
+      "uf": 0.7631972827220493,
+      "frames": 241,
+      "fps": 24.0,
+      "width": 640,
+      "height": 480,
+      "rawVideo": true
     },
     {
       "id": "physics_iq_benchmark_05_continuous_stream_viscous",
