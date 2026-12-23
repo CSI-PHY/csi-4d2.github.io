@@ -92,8 +92,11 @@
   {
     "id": "CK_02",
     "domain": "synthetic",
-    "raw": null,
-    "uf": null
+    "raw": 0.8886862851364432,
+    "uf": 0.782957886891989,
+    "height": 360,
+    "frames": 360,
+    "fps": 24
   },
   {
     "id": "aloha_01",

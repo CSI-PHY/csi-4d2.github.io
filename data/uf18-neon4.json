@@ -190,13 +190,13 @@
       "id": "B_07",
       "label": "B_07",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.9565354699573676,
+      "uf": 0.9573925914041428,
+      "frames": 150,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "agi_bot_world_04_dual_arm_robot",
