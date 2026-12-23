@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T23:54:21Z",
+  "synced_utc": "2026-12-23T23:56:26Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4240,9 +4240,9 @@
       "published": 23,
       "target": 50,
       "wins": 19,
-      "pending_rechecks": 6,
+      "pending_rechecks": 7,
       "running": 3,
-      "detail": "已公开 23/50（胜 19/23）· 在跑 3 / 排队 3 · 待评分 0 · 待复测 6"
+      "detail": "已公开 23/50（胜 19/23）· 在跑 3 / 排队 3 · 待评分 0 · 待复测 7"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
