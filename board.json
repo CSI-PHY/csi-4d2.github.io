@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-23T23:46:10Z",
+  "synced_utc": "2026-12-23T23:48:14Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -2604,8 +2604,8 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "e71a6347",
-      "head_commit_utc": "2026-12-23T23:40:15Z",
+      "head_sha": "a64dde78",
+      "head_commit_utc": "2026-12-23T23:46:08Z",
       "status_updated_utc": "2026-12-23T23:46:06Z",
       "fetch_ok": true,
       "counts": {
@@ -4241,8 +4241,8 @@
       "target": 50,
       "wins": 19,
       "pending_rechecks": 6,
-      "running": 4,
-      "detail": "已公开 23/50（胜 19/23）· 在跑 4 / 排队 2 · 待评分 0 · 待复测 6"
+      "running": 3,
+      "detail": "已公开 23/50（胜 19/23）· 在跑 3 / 排队 3 · 待评分 0 · 待复测 6"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
