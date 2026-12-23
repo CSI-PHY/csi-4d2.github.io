@@ -61,6 +61,22 @@
       "fps": 30,
       "width": 640,
       "height": 360
+    },
+    {
+      "id": "p35",
+      "scene": "physbench_03_L3_0001_spinning_wire_sculpture",
+      "title": "旋转铁丝雕塑",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.30397359870809837,
+          "rc2": 0.38682771782105907
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
     }
   ]
 }
