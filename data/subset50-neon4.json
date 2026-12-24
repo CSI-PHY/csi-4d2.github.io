@@ -90,6 +90,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "robo_cook_01_robotic_spatula_scrapes",
+      "label": "robo_cook_01",
+      "domain": "real",
+      "raw": 0.7456469582292004,
+      "uf": 0.7580359904444274,
+      "frames": 225,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
