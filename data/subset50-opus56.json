@@ -13,7 +13,7 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 14,
   "status": "scoring",
-  "status_note": "已上线 6/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 4/6，全量展示含胜负场），其余 8 组正在 Torch H200 批量出分中，随出随更。",
+  "status_note": "已上线 7/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 5/7，全量展示含胜负场），其余 7 组正在 Torch H200 批量出分中，随出随更。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -89,6 +89,19 @@
       "uf": 0.7099236230913015,
       "frames": 120,
       "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "internet_17_oscillating_tapping_handheld",
+      "label": "internet_17",
+      "domain": "real",
+      "raw": 0.6967174616705897,
+      "uf": 0.7725443841762436,
+      "frames": 280,
+      "fps": 24.0,
       "width": 640,
       "height": 360,
       "rawVideo": true,
