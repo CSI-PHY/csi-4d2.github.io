@@ -30,6 +30,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "G_04",
+      "label": "G_04",
+      "domain": "synthetic",
+      "raw": 0.8232113134427171,
+      "uf": 0.8409003788716454,
+      "frames": 180,
+      "fps": 21.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
