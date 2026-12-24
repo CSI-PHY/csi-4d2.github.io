@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T06:23:13Z",
+  "synced_utc": "2026-12-24T06:33:31Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -11,7 +11,7 @@
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 43677.9,
+    "wall_s": 46377.9,
     "total_tokens": 98889252,
     "prior_done_total": 32,
     "target_total_sum": 314,
@@ -1871,9 +1871,9 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "2b91af9a",
-      "head_commit_utc": "2026-12-24T06:22:39Z",
-      "status_updated_utc": "2026-12-24T06:22:21Z",
+      "head_sha": "ff9488b7",
+      "head_commit_utc": "2026-12-24T06:31:40Z",
+      "status_updated_utc": "2026-12-24T06:31:21Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -1886,7 +1886,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 22569.9,
+        "wall_s": 24369.9,
         "total_tokens": 59746785
       },
       "scenes": [
@@ -1952,7 +1952,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 1800.0,
+          "wall_s": 2700.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -1980,7 +1980,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 900.0,
+          "wall_s": 1800.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2604,9 +2604,9 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "689d387b",
-      "head_commit_utc": "2026-12-24T06:22:41Z",
-      "status_updated_utc": "2026-12-24T06:22:21Z",
+      "head_sha": "4d857768",
+      "head_commit_utc": "2026-12-24T06:31:42Z",
+      "status_updated_utc": "2026-12-24T06:31:21Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -2619,7 +2619,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 21108.0,
+        "wall_s": 22008.0,
         "total_tokens": 39142467
       },
       "scenes": [
@@ -2671,7 +2671,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 1800.0,
+          "wall_s": 2700.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
