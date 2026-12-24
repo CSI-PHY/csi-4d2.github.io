@@ -214,13 +214,13 @@
       "id": "physics_iq_benchmark_05_continuous_stream_viscous",
       "label": "physics_iq_05",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.6882001106541473,
+      "uf": 0.6819015608057639,
+      "frames": 240,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }

@@ -181,6 +181,18 @@
       "overall": 0.8549270912079119,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/B_01/uf_r3.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "physics_iq_benchmark_05_continuous_stream_viscous",
+      "first_rid": "p1_1dde01fd3b0e",
+      "first_uf": 0.6819015608057639,
+      "raw": 0.6882001106541473,
+      "rid": "p1_3602ba5373c0",
+      "score": "27854692",
+      "overall": 0.7564730798000311,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/physics_iq_benchmark_05_continuous_stream_viscous/uf.mp4"
     }
   ]
 }
