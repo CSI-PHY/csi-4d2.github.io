@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T11:34:16Z",
+  "synced_utc": "2026-12-24T11:36:21Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 258,
-    "running": 6,
+    "running": 5,
     "completed": 0,
-    "uploaded": 18,
+    "uploaded": 19,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 103406.8,
-    "total_tokens": 238008548,
+    "wall_s": 104801.1,
+    "total_tokens": 245468669,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 18,
+    "done": 19,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "1eec04e1",
-      "head_commit_utc": "2026-12-24T11:16:05Z",
-      "status_updated_utc": "2026-12-24T11:15:59Z",
+      "head_sha": "b961f551",
+      "head_commit_utc": "2026-12-24T11:34:47Z",
+      "status_updated_utc": "2026-12-24T11:34:44Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 39,
-        "running": 3,
+        "running": 2,
         "completed": 0,
-        "uploaded": 8,
+        "uploaded": 9,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 55638.9,
-        "total_tokens": 135099683
+        "wall_s": 57033.2,
+        "total_tokens": 142559804
       },
       "scenes": [
         {
@@ -2767,15 +2767,15 @@
           "slot": 11,
           "scene": "physics_iq_benchmark_05_continuous_stream_viscous",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 2700.0,
-          "total_tokens": 0,
+          "wall_s": 3194.31,
+          "total_tokens": 7460121,
           "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T10:28:54Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T11:22:09Z"
         },
         {
           "slot": 12,
@@ -2797,7 +2797,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 900.0,
+          "wall_s": 1800.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
