@@ -3,7 +3,7 @@
   "effort": "xhigh",
   "release": "c6bbfa60",
   "scorer": "6c466be",
-  "subset": "Subset-50 (#31–#50)",
+  "subset": "Subset-50 (#31\u2013#50)",
   "raw_protocol": "GPU 6h",
   "uf_protocol": "GPU 6h",
   "rows": [
@@ -63,6 +63,18 @@
       "uf": 0.7658080693006153,
       "frames": 150,
       "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
+    },
+    {
+      "id": "HM_06",
+      "label": "HM_06",
+      "domain": "synthetic",
+      "raw": 0.9130114458090696,
+      "uf": 0.9338302927991026,
+      "frames": 165,
+      "fps": 24.0,
       "width": 1280,
       "height": 720,
       "rawVideo": true
