@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T07:21:17Z",
+  "synced_utc": "2026-12-24T07:27:43Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 267,
-    "running": 6,
-    "completed": 0,
+    "running": 5,
+    "completed": 1,
     "uploaded": 9,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 63012.5,
-    "total_tokens": 120070906,
+    "wall_s": 64615.0,
+    "total_tokens": 147653271,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 9,
+    "done": 10,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "aa1cad7a",
-      "head_commit_utc": "2026-12-24T07:20:17Z",
-      "status_updated_utc": "2026-12-24T07:19:57Z",
+      "head_sha": "606ed112",
+      "head_commit_utc": "2026-12-24T07:27:19Z",
+      "status_updated_utc": "2026-12-24T07:26:58Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 43,
-        "running": 5,
-        "completed": 0,
+        "running": 4,
+        "completed": 1,
         "uploaded": 2,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 32808.2,
-        "total_tokens": 39142467
+        "wall_s": 34410.7,
+        "total_tokens": 66724832
       },
       "scenes": [
         {
@@ -2669,15 +2669,15 @@
           "slot": 4,
           "scene": "agi_bot_world_02_dual_arm_robot",
           "domain": "real",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 5400.0,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
+          "wall_s": 6102.54,
+          "total_tokens": 27582365,
+          "compactions": 2,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2026-12-24T05:42:24Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T07:24:07Z"
         },
         {
           "slot": 5,
@@ -2685,7 +2685,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.1,
+          "wall_s": 5400.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
