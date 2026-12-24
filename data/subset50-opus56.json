@@ -13,7 +13,7 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 14,
   "status": "scoring",
-  "status_note": "已上线 9/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 7/9，全量展示含胜负场），其余 5 组正在 Torch H200 批量出分中，随出随更。",
+  "status_note": "已上线 10/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 8/10，全量展示含胜负场），其余 4 组正在 Torch H200 批量出分中，随出随更。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -127,6 +127,19 @@
       "raw": 0.9133742672236179,
       "uf": 0.9333073293732586,
       "frames": 112,
+      "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "physics_iq_benchmark_05_continuous_stream_viscous",
+      "label": "physics_iq_05",
+      "domain": "real",
+      "raw": 0.7135738180494351,
+      "uf": 0.7321694279584041,
+      "frames": 240,
       "fps": 30.0,
       "width": 640,
       "height": 360,
