@@ -13,7 +13,7 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 14,
   "status": "scoring",
-  "status_note": "已上线 8/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 6/8，全量展示含胜负场），其余 6 组正在 Torch H200 批量出分中，随出随更。",
+  "status_note": "已上线 9/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 7/9，全量展示含胜负场），其余 5 组正在 Torch H200 批量出分中，随出随更。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -114,6 +114,19 @@
       "raw": 0.949157443504416,
       "uf": 0.9573577921669215,
       "frames": 120,
+      "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "phys101_04_suspended_spring_mass",
+      "label": "phys101_04",
+      "domain": "real",
+      "raw": 0.9133742672236179,
+      "uf": 0.9333073293732586,
+      "frames": 112,
       "fps": 30.0,
       "width": 640,
       "height": 360,
