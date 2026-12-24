@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T00:14:56Z",
+  "synced_utc": "2026-12-24T00:23:06Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 280,
-    "running": 2,
+    "running": 1,
     "completed": 0,
-    "uploaded": 0,
+    "uploaded": 1,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 9000.0,
-    "total_tokens": 0,
+    "wall_s": 9331.7,
+    "total_tokens": 14745077,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 0,
+    "done": 1,
     "issues": 0
   },
   "branches": [
@@ -1871,38 +1871,38 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "cb8c4ee4",
-      "head_commit_utc": "2026-12-24T00:13:52Z",
-      "status_updated_utc": "2026-12-24T00:13:45Z",
+      "head_sha": "bcf9278e",
+      "head_commit_utc": "2026-12-24T00:22:58Z",
+      "status_updated_utc": "2026-12-24T00:22:53Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 49,
-        "running": 1,
+        "running": 0,
         "completed": 0,
-        "uploaded": 0,
+        "uploaded": 1,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 4500.0,
-        "total_tokens": 0
+        "wall_s": 4831.7,
+        "total_tokens": 14745077
       },
       "scenes": [
         {
           "slot": 1,
           "scene": "abc_130k_01_dual_arm_robotic",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 3600.0,
-          "total_tokens": 0,
+          "wall_s": 3931.7,
+          "total_tokens": 14745077,
           "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "audits_passed": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-23T23:13:41Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T00:19:13Z"
         },
         {
           "slot": 2,
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 4,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 4 / 排队 1"
+      "running": 3,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 3 / 排队 2"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
