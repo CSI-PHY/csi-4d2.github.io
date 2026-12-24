@@ -77,6 +77,22 @@
       "fps": 30,
       "width": 640,
       "height": 360
+    },
+    {
+      "id": "p41",
+      "scene": "r3_pb_03_l2_0003_constraint",
+      "title": "木秋千摇摆",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.35250095261063796,
+          "rc2": 0.42993113754937873
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
     }
   ]
 }
