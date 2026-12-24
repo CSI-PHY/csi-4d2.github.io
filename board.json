@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T23:09:41Z",
+  "synced_utc": "2026-12-24T23:13:49Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 229,
-    "running": 6,
+    "running": 5,
     "completed": 0,
-    "uploaded": 47,
+    "uploaded": 48,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 264465.5,
-    "total_tokens": 592766877,
+    "wall_s": 264972.2,
+    "total_tokens": 614203101,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 47,
+    "done": 48,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "5fda8aaf",
-      "head_commit_utc": "2026-12-24T23:09:11Z",
-      "status_updated_utc": "2026-12-24T23:09:05Z",
+      "head_sha": "0850933b",
+      "head_commit_utc": "2026-12-24T23:12:59Z",
+      "status_updated_utc": "2026-12-24T23:12:57Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 24,
-        "running": 5,
+        "running": 4,
         "completed": 0,
-        "uploaded": 21,
+        "uploaded": 22,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 144863.7,
-        "total_tokens": 329878434
+        "wall_s": 145370.4,
+        "total_tokens": 351314658
       },
       "scenes": [
         {
@@ -2893,15 +2893,15 @@
           "slot": 20,
           "scene": "t_rex_02_dexterous_bimanual_robotic",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 5400.1,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 5906.81,
+          "total_tokens": 21436224,
+          "compactions": 1,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T21:32:36Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T23:11:03Z"
         },
         {
           "slot": 21,
