@@ -13,7 +13,34 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 14,
   "status": "scoring",
-  "status_note": "已上传 14 组配对，正在 Torch 集群进行官方 4DCodeBench@6c466be 审计与评分，出分后自动刷新。",
+  "status_note": "已上线 2/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 1/2，全量展示含胜负场），其余 12 组正在 Torch H200 批量出分中，随出随更。",
   "updated_at": "2026-12-24",
-  "rows": []
+  "rows": [
+    {
+      "id": "abc_130k_01_dual_arm_robotic",
+      "label": "abc_130k_01",
+      "domain": "real",
+      "raw": 0.7866741228847677,
+      "uf": 0.8111296021146773,
+      "frames": 251,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "abc_130k_02_robot_arm_uses",
+      "label": "abc_130k_02",
+      "domain": "real",
+      "raw": 0.8218652287435749,
+      "uf": 0.8195099190840041,
+      "frames": 195,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    }
+  ]
 }
