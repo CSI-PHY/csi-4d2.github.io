@@ -13,7 +13,7 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 14,
   "status": "scoring",
-  "status_note": "已上线 4/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 3/4，全量展示含胜负场），其余 10 组正在 Torch H200 批量出分中，随出随更。",
+  "status_note": "已上线 5/14 组已审计并完成官方 4DCodeBench@6c466be 评分的配对（胜 4/5，全量展示含胜负场），其余 9 组正在 Torch H200 批量出分中，随出随更。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -62,6 +62,19 @@
       "raw": 0.8349559489191644,
       "uf": 0.847019590733248,
       "frames": 174,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "agi_bot_world_04_dual_arm_robot",
+      "label": "agi_bot_world_04",
+      "domain": "real",
+      "raw": 0.8280155191265196,
+      "uf": 0.8433116069304196,
+      "frames": 241,
       "fps": 24.0,
       "width": 640,
       "height": 360,
