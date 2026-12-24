@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T10:40:36Z",
+  "synced_utc": "2026-12-24T10:42:41Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -1871,8 +1871,8 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "e47e7ead",
-      "head_commit_utc": "2026-12-24T10:28:53Z",
+      "head_sha": "6bf86e51",
+      "head_commit_utc": "2026-12-24T10:40:33Z",
       "status_updated_utc": "2026-12-24T10:40:27Z",
       "fetch_ok": true,
       "counts": {
