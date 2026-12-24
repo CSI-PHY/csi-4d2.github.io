@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T02:34:43Z",
+  "synced_utc": "2026-12-24T02:42:55Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4241,8 +4241,8 @@
       "target": 50,
       "wins": 19,
       "pending_rechecks": 7,
-      "running": 3,
-      "detail": "已公开 23/50（胜 19/23）· 在跑 3 / 排队 1 · 待评分 0 · 待复测 7"
+      "running": 4,
+      "detail": "已公开 23/50（胜 19/23）· 在跑 4 / 排队 0 · 待评分 0 · 待复测 7"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 2,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 2 / 排队 3"
+      "running": 3,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 3 / 排队 2"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
