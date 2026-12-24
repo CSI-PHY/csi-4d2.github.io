@@ -18,6 +18,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "CK_07",
+      "label": "CK_07",
+      "domain": "synthetic",
+      "raw": 0.6087194148168962,
+      "uf": 0.777378136637716,
+      "frames": 100,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
