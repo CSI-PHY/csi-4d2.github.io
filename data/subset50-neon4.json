@@ -42,6 +42,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "B_23",
+      "label": "B_23",
+      "domain": "synthetic",
+      "raw": 0.9838078864906061,
+      "uf": 0.984833197218242,
+      "frames": 260,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
