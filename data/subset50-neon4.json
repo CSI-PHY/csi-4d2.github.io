@@ -54,6 +54,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "LI_05",
+      "label": "LI_05",
+      "domain": "synthetic",
+      "raw": 0.7604352359907958,
+      "uf": 0.7658080693006153,
+      "frames": 150,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
