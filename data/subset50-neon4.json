@@ -6,5 +6,18 @@
   "subset": "Subset-50 (#31–#50)",
   "raw_protocol": "GPU 6h",
   "uf_protocol": "GPU 6h",
-  "rows": []
+  "rows": [
+    {
+      "id": "phys101_04_suspended_spring_mass",
+      "label": "phys101_04",
+      "domain": "real",
+      "raw": 0.8611455180932815,
+      "uf": 0.9301365124142803,
+      "frames": 112,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
+    }
+  ]
 }
