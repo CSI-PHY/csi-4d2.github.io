@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T11:01:20Z",
+  "synced_utc": "2026-12-24T11:09:34Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -11,7 +11,7 @@
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 98006.8,
+    "wall_s": 100706.8,
     "total_tokens": 238008548,
     "prior_done_total": 32,
     "target_total_sum": 314,
@@ -1871,9 +1871,9 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "c2e58c38",
-      "head_commit_utc": "2026-12-24T10:57:35Z",
-      "status_updated_utc": "2026-12-24T10:57:29Z",
+      "head_sha": "3bf278be",
+      "head_commit_utc": "2026-12-24T11:09:05Z",
+      "status_updated_utc": "2026-12-24T11:08:59Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -1886,7 +1886,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 45067.9,
+        "wall_s": 45967.9,
         "total_tokens": 102908865
       },
       "scenes": [
@@ -2050,7 +2050,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 900.0,
+          "wall_s": 1800.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2604,9 +2604,9 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "35dfffe9",
-      "head_commit_utc": "2026-12-24T10:59:54Z",
-      "status_updated_utc": "2026-12-24T10:59:48Z",
+      "head_sha": "b8a20e76",
+      "head_commit_utc": "2026-12-24T11:09:07Z",
+      "status_updated_utc": "2026-12-24T11:08:59Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -2619,7 +2619,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 52938.9,
+        "wall_s": 54738.9,
         "total_tokens": 135099683
       },
       "scenes": [
@@ -2727,7 +2727,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.0,
+          "wall_s": 5400.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2797,7 +2797,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 0.0,
+          "wall_s": 900.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
