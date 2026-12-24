@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T10:26:03Z",
+  "synced_utc": "2026-12-24T10:28:08Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4252,8 +4252,8 @@
       "target": 50,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 2,
-      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 2 / 排队 0"
+      "running": 1,
+      "detail": "已有 32/50 已验证基线 · 补齐 18 场 Raw：完成 0 / 在跑 1 / 排队 0"
     },
     {
       "lane": "Claude Opus 5.6 [High] · +20 Extra",
