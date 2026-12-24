@@ -1,17 +1,17 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T08:58:58Z",
+  "synced_utc": "2026-12-24T09:07:11Z",
   "summary": {
     "branches": 8,
     "total": 282,
-    "pending": 265,
-    "running": 0,
+    "pending": 263,
+    "running": 2,
     "completed": 2,
     "uploaded": 15,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 93216.6,
+    "wall_s": 89616.6,
     "total_tokens": 231206390,
     "prior_done_total": 32,
     "target_total_sum": 314,
@@ -1871,14 +1871,14 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "dea6e279",
-      "head_commit_utc": "2026-12-24T08:56:57Z",
-      "status_updated_utc": "2026-12-24T08:56:57Z",
+      "head_sha": "40f97b10",
+      "head_commit_utc": "2026-12-24T09:06:22Z",
+      "status_updated_utc": "2026-12-24T09:06:16Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
-        "pending": 41,
-        "running": 0,
+        "pending": 40,
+        "running": 1,
         "completed": 0,
         "uploaded": 9,
         "failed": 0,
@@ -1886,7 +1886,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 42339.8,
+        "wall_s": 39639.8,
         "total_tokens": 98090046
       },
       "scenes": [
@@ -2020,14 +2020,14 @@
           "slot": 10,
           "scene": "phys101_04_suspended_spring_mass",
           "domain": "real",
-          "state": "pending",
+          "state": "running",
           "attempt": 1,
-          "wall_s": 2700.0,
+          "wall_s": 0.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
           "drive_uploaded": false,
-          "started_utc": "2026-12-24T08:00:11Z",
+          "started_utc": "2026-12-24T09:04:57Z",
           "finished_utc": null
         },
         {
@@ -2604,14 +2604,14 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "a5d57eae",
-      "head_commit_utc": "2026-12-24T08:56:59Z",
-      "status_updated_utc": "2026-12-24T08:56:57Z",
+      "head_sha": "8d810cf2",
+      "head_commit_utc": "2026-12-24T09:06:24Z",
+      "status_updated_utc": "2026-12-24T09:06:16Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
-        "pending": 42,
-        "running": 0,
+        "pending": 41,
+        "running": 1,
         "completed": 2,
         "uploaded": 6,
         "failed": 0,
@@ -2619,7 +2619,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 50876.8,
+        "wall_s": 49976.8,
         "total_tokens": 133116344
       },
       "scenes": [
@@ -2753,14 +2753,14 @@
           "slot": 10,
           "scene": "phys101_04_suspended_spring_mass",
           "domain": "real",
-          "state": "pending",
+          "state": "running",
           "attempt": 1,
-          "wall_s": 900.0,
+          "wall_s": 0.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
           "drive_uploaded": false,
-          "started_utc": "2026-12-24T08:24:58Z",
+          "started_utc": "2026-12-24T09:05:07Z",
           "finished_utc": null
         },
         {
