@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T04:03:33Z",
+  "synced_utc": "2026-12-24T04:05:37Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 274,
-    "running": 6,
+    "running": 3,
     "completed": 0,
-    "uploaded": 2,
+    "uploaded": 5,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 35263.1,
-    "total_tokens": 30819950,
+    "wall_s": 36767.2,
+    "total_tokens": 78442198,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 2,
+    "done": 5,
     "issues": 0
   },
   "branches": [
@@ -1871,23 +1871,23 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "9cb6605b",
-      "head_commit_utc": "2026-12-24T03:46:00Z",
-      "status_updated_utc": "2026-12-24T03:45:42Z",
+      "head_sha": "6eb83c25",
+      "head_commit_utc": "2026-12-24T04:04:54Z",
+      "status_updated_utc": "2026-12-24T03:53:53Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 46,
-        "running": 2,
+        "running": 0,
         "completed": 0,
-        "uploaded": 2,
+        "uploaded": 4,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 17263.1,
-        "total_tokens": 30819950
+        "wall_s": 18069.9,
+        "total_tokens": 59746785
       },
       "scenes": [
         {
@@ -1922,29 +1922,29 @@
           "slot": 3,
           "scene": "abc_130k_06_dual_robot_grippers",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 6300.0,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 6429.21,
+          "total_tokens": 14675338,
+          "compactions": 1,
+          "audits_passed": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T01:59:50Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T03:46:59Z"
         },
         {
           "slot": 4,
           "scene": "agi_bot_world_02_dual_arm_robot",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 2700.0,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 3377.59,
+          "total_tokens": 14251497,
+          "compactions": 1,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T02:52:44Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T03:49:01Z"
         },
         {
           "slot": 5,
@@ -2604,38 +2604,38 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "ed58c9e1",
-      "head_commit_utc": "2026-12-24T03:46:02Z",
-      "status_updated_utc": "2026-12-24T03:45:42Z",
+      "head_sha": "392f88c2",
+      "head_commit_utc": "2026-12-24T04:04:56Z",
+      "status_updated_utc": "2026-12-24T04:04:43Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 46,
-        "running": 4,
+        "running": 3,
         "completed": 0,
-        "uploaded": 0,
+        "uploaded": 1,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 18000.0,
-        "total_tokens": 0
+        "wall_s": 18697.3,
+        "total_tokens": 18695413
       },
       "scenes": [
         {
           "slot": 1,
           "scene": "abc_130k_01_dual_arm_robotic",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 6300.0,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 6997.35,
+          "total_tokens": 18695413,
+          "compactions": 1,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T01:59:20Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T03:55:58Z"
         },
         {
           "slot": 2,
