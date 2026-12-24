@@ -78,6 +78,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "internet_34_dart_striking_board",
+      "label": "internet_34",
+      "domain": "real",
+      "raw": 0.9269857807381446,
+      "uf": 0.9291206016301046,
+      "frames": 120,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
