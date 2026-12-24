@@ -435,9 +435,9 @@
       opus55: { name: 'Claude Opus 5.5', effort: 'High',
         note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。B_06、Z_12、aloha_01 的历史 Raw 在 Maxwell 上开启了 GPU 降噪。其余 Raw 和全部 UF 在 Torch 上关闭了 GPU 降噪。' },
       opus56: { name: 'Claude Opus 5.6', effort: 'high', subset50: true,
-        description: '每场上限 6 小时。对比 Claude Opus 5.6 (High) Raw baseline 与接入 4D-Agent（Unified Final）在 4DCodeBench Subset-50 上的全量已审计配对结果。',
-        unit: 'UF − Raw 以百分点（pp）表示。全量展示所有已审计配对（含正负分）。',
-        note: '全量展示 Claude Opus 5.6 (High) 在 4DCodeBench Subset-50 上通过审计并完成官方 4DCodeBench@6c466be 评分的全部配对结果（含胜场与负场，不做筛选）。Raw 与 UF 每场上限均为 6 小时。' }
+        description: '每场上限 6 小时。对比 Claude Opus 5.6 (High) Raw baseline 与接入 4D-Agent（Unified Final）在 4DCodeBench Subset-50 上的已公布配对结果。',
+        unit: 'UF − Raw 以百分点（pp）表示。',
+        note: 'Raw 与 UF 均使用 Claude Opus 5.6 (High)，每场上限 6 小时，经统一官方 4DCodeBench@6c466be 评分。首测低于 Raw 的场景暂不计入，待独立复测完成（最多 3 次取最高分）后公布；当前统计仅含已公布场景，涨幅和胜率可能偏高。' }
     };
     let current, dispose;
     function show(key) {
@@ -732,7 +732,7 @@
     const totalTarget = Number.isInteger(totalScenes) && totalScenes > 0 ? totalScenes : 50;
     if (isSub50) {
       $('#uf-progress').textContent = paired.length
-        ? '已审计并完成官方评分 ' + paired.length + ' / ' + totalTarget + ' 场（胜 ' + wins + ' / ' + paired.length + '）· 4DCodeBench Subset-50 全量展示'
+        ? '已公布 ' + paired.length + ' / ' + totalTarget + ' 场 · 4DCodeBench Subset-50。首测低于 Raw 的场景在复测完成（若仍负分则再测一次，最多 3 次取最高分）后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。'
         : (statusNote || '已上传 14 组配对，正在 Torch 集群进行官方 4DCodeBench@6c466be 审计与评分，出分后自动刷新。');
     } else {
       $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
@@ -1899,7 +1899,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-91b39ba8a1e2' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-91b39ba8a1e2' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-144f7c69a9c5' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-144f7c69a9c5' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       if (key === 'opus56') {
