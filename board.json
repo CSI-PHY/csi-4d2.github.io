@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-24T07:39:10Z",
+  "synced_utc": "2026-12-24T07:43:28Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 266,
-    "running": 6,
-    "completed": 1,
+    "running": 5,
+    "completed": 2,
     "uploaded": 9,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 66415.0,
-    "total_tokens": 147653271,
+    "wall_s": 69288.0,
+    "total_tokens": 153765583,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 10,
+    "done": 11,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "1bdba3be",
-      "head_commit_utc": "2026-12-24T07:33:30Z",
-      "status_updated_utc": "2026-12-24T07:33:07Z",
+      "head_sha": "2c014582",
+      "head_commit_utc": "2026-12-24T07:41:59Z",
+      "status_updated_utc": "2026-12-24T07:41:41Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 43,
-        "running": 4,
-        "completed": 1,
+        "running": 3,
+        "completed": 2,
         "uploaded": 2,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 35310.7,
-        "total_tokens": 66724832
+        "wall_s": 38183.7,
+        "total_tokens": 72837144
       },
       "scenes": [
         {
@@ -2657,7 +2657,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 6300.1,
+          "wall_s": 7200.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2685,7 +2685,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 5400.1,
+          "wall_s": 6300.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2711,15 +2711,15 @@
           "slot": 7,
           "scene": "internet_09_soccer_ball_thrown",
           "domain": "real",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 1800.0,
-          "total_tokens": 0,
+          "wall_s": 2873.01,
+          "total_tokens": 6112312,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2026-12-24T06:46:45Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-24T07:34:38Z"
         },
         {
           "slot": 8,
