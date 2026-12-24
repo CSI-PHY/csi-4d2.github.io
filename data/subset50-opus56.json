@@ -1,0 +1,19 @@
+{
+  "benchmark": "4DCodeBench",
+  "subset": "Subset-50",
+  "total_scenes": 50,
+  "model": "Claude Opus 5.6",
+  "model_id": "claude-opus-5-6",
+  "effort": "high",
+  "release": "c6bbfa60",
+  "scorer": "6c466be",
+  "display_mode": "full",
+  "raw_protocol": "GPU 6h",
+  "uf_protocol": "GPU 6h",
+  "video_base": "./assets/videos/subset50-opus56/",
+  "uploaded_pairs": 14,
+  "status": "scoring",
+  "status_note": "已上传 14 组配对，正在 Torch 集群进行官方 4DCodeBench@6c466be 审计与评分，出分后自动刷新。",
+  "updated_at": "2026-12-24",
+  "rows": []
+}

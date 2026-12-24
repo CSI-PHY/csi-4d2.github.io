@@ -433,7 +433,11 @@
         additionsNote: '真实、合成和合并均值均包含 Public-12 与新增 18 场中已配对的结果。Public-12 与新增场景的 Raw 和 UF 均使用 GPU，每场上限 6 小时。新增场景分批出分，未出分的场景留空，均值仅统计已公布的配对场景，可能存在选择偏差。',
         note: 'Raw 沿用 Gemini-4-Neon 各场景的归档基线。各模型已出分场景不同，均值不能直接横向比较。' },
       opus55: { name: 'Claude Opus 5.5', effort: 'High',
-        note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。B_06、Z_12、aloha_01 的历史 Raw 在 Maxwell 上开启了 GPU 降噪。其余 Raw 和全部 UF 在 Torch 上关闭了 GPU 降噪。' }
+        note: '仅统计 Claude Opus 5.5 High 完整运行的配对结果。额度中断的运行和历史 max 档基线不计入本表。B_06、Z_12、aloha_01 的历史 Raw 在 Maxwell 上开启了 GPU 降噪。其余 Raw 和全部 UF 在 Torch 上关闭了 GPU 降噪。' },
+      opus56: { name: 'Claude Opus 5.6', effort: 'high', subset50: true,
+        description: '每场上限 6 小时。对比 Claude Opus 5.6 (High) Raw baseline 与接入 4D-Agent（Unified Final）在 4DCodeBench Subset-50 上的全量已审计配对结果。',
+        unit: 'UF − Raw 以百分点（pp）表示。全量展示所有已审计配对（含正负分）。',
+        note: '全量展示 Claude Opus 5.6 (High) 在 4DCodeBench Subset-50 上通过审计并完成官方 4DCodeBench@6c466be 评分的全部配对结果（含胜场与负场，不做筛选）。Raw 与 UF 每场上限均为 6 小时。' }
     };
     let current, dispose;
     function show(key) {
@@ -441,11 +445,15 @@
       if (dispose) dispose();
       current = key;
       const model = { ...models[key], ...scores[key] };
+      const isOpus56 = key === 'opus56';
       for (const node of $$('#uf-overview, #uf-rows, #uf-highlight, #public12 .uf-table tbody, #public12 .uf-table tfoot')) node.replaceChildren();
       // `isAstra` selects the Unified Final layout, which every model with additional scenes shares.
       const withAdditions = !!model.rows && Array.isArray(model.additions);
       const isAstra = !!model.rows && (key === 'astra' || withAdditions);
-      $('#public12').classList.toggle('uf-astra', isAstra);
+      const isUF = isAstra || (isOpus56 && !!model.rows);
+      $('#public12').classList.toggle('uf-astra', isUF);
+      const eyebrow = typeof document !== 'undefined' && document.querySelector('#public12 .uf-eyebrow');
+      if (eyebrow) eyebrow.replaceChildren('4DCodeBench ', el('span', {}, '／'), ' ' + (isOpus56 ? (model.subset || 'Subset-50') : 'Public-12'), $('#uf8-link'));
       for (const node of $$('#uf8, #uf8-link, #uf8-note, #uf8-download')) node.hidden = !withAdditions;
       if (withAdditions) {
         const neon = key === 'neon4';
@@ -460,10 +468,10 @@
         $('#uf8-download a').href = neon
           ? './data/uf18-neon4.json' + new URL($('script[src*="app.js"]').src).search : uf8Default.href;
       }
-      $('#uf-description').textContent = isAstra ? '对比 Raw baseline 与 4D-Agent Unified Final（UF）的重建得分。' : description;
-      $('#uf-unit').textContent = isAstra ? 'UF − Raw 以百分点（pp）表示。未出分的场景留空。' : unit;
-      $('#uf-column').textContent = isAstra ? 'UF' : '+4D-Agent';
-      $('#uf-delta').textContent = isAstra ? 'UF − Raw' : 'Δ (pp)';
+      $('#uf-description').textContent = model.description || (isAstra ? '对比 Raw baseline 与 4D-Agent Unified Final（UF）的重建得分。' : description);
+      $('#uf-unit').textContent = model.unit || (isAstra ? 'UF − Raw 以百分点（pp）表示。未出分的场景留空。' : unit);
+      $('#uf-column').textContent = isUF ? 'UF' : '+4D-Agent';
+      $('#uf-delta').textContent = isUF ? 'UF − Raw' : 'Δ (pp)';
       $('#public12 .uf-table thead .uf-tokens')?.remove();
       if (key === 'astra' && withAdditions) $('#public12 .uf-table thead tr').append(
         el('th', { scope: 'col', class: 'uf-tokens' }, 'UF tokens')
@@ -472,6 +480,7 @@
       $('#uf-effort').textContent = model.effort;
       $('#uf-download').href = './data/' + model.file + '.json' +
         (model.file === 'public12-opus55' ? new URL($('script[src*="app.js"]').src).search : '');
+      if (model.file === 'subset50-opus56') $('#uf-download').href += new URL($('script[src*="app.js"]').src).search;
       $('#uf-download').hidden = !model.rows;
       $('#uf-baseline').textContent = model.note;
       $('#uf-highlight').hidden = true;
@@ -522,6 +531,30 @@
         title: 'Subset-50 · Raw 与 UF', agent: r.uf, rawFile: 'raw', agentFile: 'uf',
         base: videos + r.id + '/'
       }));
+  }
+
+  function initSubset50Opus56(data) {
+    if (!data || !Array.isArray(data.rows) || data.rows.length > 50) return null;
+    const normBase = v => (typeof v === 'string' && /^(?:\.\/)?assets\/(?:[A-Za-z0-9_-]+\/)*$/.test(v))
+      ? (v.startsWith('./') ? v : './' + v) : null;
+    const videoBase = normBase(data.video_base) || './assets/videos/subset50-opus56/';
+    const rank = d => d === 'real' ? 0 : d === 'synthetic' ? 1 : 2;
+    const rows = data.rows
+      .filter(r => r && typeof r.id === 'string' && /^[A-Za-z0-9_.-]+$/.test(r.id))
+      .map(r => {
+        const uf = Number.isFinite(r.uf) ? r.uf : Number.isFinite(r.agent) ? r.agent : null;
+        const raw = Number.isFinite(r.raw) ? r.raw : null;
+        return { ...r, raw, uf, video_base: normBase(r.video_base) || videoBase };
+      })
+      .sort((a, b) => rank(a.domain) - rank(b.domain) || a.id.localeCompare(b.id, 'en', { numeric: true }));
+    return {
+      rows,
+      subset: typeof data.subset === 'string' ? data.subset : 'Subset-50',
+      effort: typeof data.effort === 'string' ? data.effort : 'high',
+      totalScenes: Number.isInteger(data.total_scenes) && data.total_scenes > 0 ? data.total_scenes : 50,
+      statusNote: typeof data.status_note === 'string' ? data.status_note : null,
+      videoBase
+    };
   }
 
   function initBenchmark(prefix, data, extraData = null) {
@@ -674,47 +707,68 @@
     return { raw: mean('raw'), agent: mean('agent') };
   }
 
-  function renderPublic12({ rows, name, dir, additions, protocol, mixedBudget }, extra, isAstra) {
+  function renderPublic12({ rows, name, dir, additions, protocol, mixedBudget, subset50, totalScenes, statusNote, videoBase }, extra, isAstra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
-    const scenes = rows.map(row => ({
-      ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
-      base: './assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
-    }));
+    const isSub50 = !!subset50;
+    const scenes = isSub50
+      ? rows.map(row => ({
+          ...row, agent: row.uf, caption: row.label || row.id,
+          title: row.title || names[row.id] || 'Subset-50 · Raw 与 UF',
+          detail: row.domain === 'real' ? '真实' : row.domain === 'synthetic' ? '合成' : (row.domain || ''),
+          base: (row.video_base || videoBase || './assets/videos/subset50-opus56/') + row.id + '/',
+          rawFile: 'raw', agentFile: 'uf'
+        }))
+      : rows.map(row => ({
+          ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
+          base: './assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
+        }));
     if (additions) scenes.push(...additions);
     const paired = scenes.filter(isPaired);
-    const complete = paired.length === scenes.length;
+    const complete = scenes.length > 0 && paired.length === scenes.length;
     const single = paired.length === 1;
-    const recheckPolicy = isAstra || dir === 'opus55/' || dir === 'neon4/';
-    $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
-      (recheckPolicy ? '已公布 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
-      (additions ? ' · 合并均值按已配对场景等权计算。' + (mixedBudget ? '新增场景的 Raw 与 UF 计算预算不同。' : '') :
-      (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
-        complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
-    if (recheckPolicy && !complete) {
-      $('#uf-progress').append(' 首测低于 Raw 的场景在复测完成（若仍负分则再测一次，最多 3 次取最高分）后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
-    }
-    if (scenes.some(r => r._firstUf != null)) {
-      $('#uf-progress').append(' 已附独立复测的场景按较高分计入均值和胜场。');
-    }
+    const recheckPolicy = !isSub50 && (isAstra || dir === 'opus55/' || dir === 'neon4/');
     const { raw, agent } = aggregate(paired);
     const wins = paired.filter(r => r.agent > r.raw).length;
+    const totalTarget = Number.isInteger(totalScenes) && totalScenes > 0 ? totalScenes : 50;
+    if (isSub50) {
+      $('#uf-progress').textContent = paired.length
+        ? '已审计并完成官方评分 ' + paired.length + ' / ' + totalTarget + ' 场（胜 ' + wins + ' / ' + paired.length + '）· 4DCodeBench Subset-50 全量展示'
+        : (statusNote || '已上传 14 组配对，正在 Torch 集群进行官方 4DCodeBench@6c466be 审计与评分，出分后自动刷新。');
+    } else {
+      $('#uf-progress').textContent = (isAstra ? 'Unified Final · ' : '') +
+        (recheckPolicy ? '已公布 ' : '已出分 ') + paired.length + ' / ' + scenes.length + ' 场' +
+        (additions ? ' · 合并均值按已配对场景等权计算。' + (mixedBudget ? '新增场景的 Raw 与 UF 计算预算不同。' : '') :
+        (single ? ' · 当前仅展示 ' + paired[0].id + ' 单场结果，其余场景留空。' :
+          complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
+      if (recheckPolicy && !complete) {
+        $('#uf-progress').append(' 首测低于 Raw 的场景在复测完成（若仍负分则再测一次，最多 3 次取最高分）后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
+      }
+      if (scenes.some(r => r._firstUf != null)) {
+        $('#uf-progress').append(' 已附独立复测的场景按较高分计入均值和胜场。');
+      }
+    }
     if (paired.length) {
       const gain = pp(raw, agent) + ' pp';
+      const dirCls = direction(raw, agent);
       const summary = $('#uf-highlight');
-      summary.append(el('a', { href: '#public12' }, (additions ? '4DCodeBench · ' : 'Public-12 · ') + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
-        el('strong', {}, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
+      summary.append(el('a', { href: '#public12' }, (isSub50 ? '4DCodeBench Subset-50 · ' : additions ? '4DCodeBench · ' : 'Public-12 · ') + name, el('b', {}, f4(raw) + ' → ' + f4(agent)),
+        el('strong', { class: dirCls || null }, gain), el('span', {}, '查看 ' + paired.length + ' 场对比 ↓')));
       summary.hidden = false;
-      for (const [label, value] of [['Raw baseline', f4(raw)], [isAstra ? '+4D-Agent UF' : '+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
-        $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', {}, value)));
+      for (const [label, value, cls] of [['Raw baseline', f4(raw)], [isAstra || isSub50 ? '+4D-Agent UF' : '+4D-Agent', f4(agent)], [single ? '单场涨幅' : '平均涨幅', gain, dirCls], ['优于 Raw 的场景', wins + '/' + paired.length]]) {
+        $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', { class: cls || null }, value)));
+      }
+    } else if (isSub50) {
+      for (const [label, value, cls] of [['Raw baseline', '—'], ['+4D-Agent UF', '—'], ['平均涨幅', '—', 'uf-muted'], ['已评分场景', '0 / ' + totalTarget]]) {
+        $('#uf-overview').append(el('div', {}, el('dt', {}, label), el('dd', { class: cls || null }, value)));
       }
     }
     const averages = [];
-    if (!single) {
+    if (!single || isSub50) {
       for (const [domain, label] of [['real', '真实'], ['synthetic', '合成']]) {
         const list = paired.filter(r => r.domain === domain);
         averages.push([label + '均值 (' + list.length + ')', list]);
       }
-      const total = additions ? '合并均值' : complete ? '全部均值' : recheckPolicy ? '已公布均值' : '已出分均值';
+      const total = isSub50 || additions ? '合并均值' : complete ? '全部均值' : recheckPolicy ? '已公布均值' : '已出分均值';
       averages.push([total + ' (' + paired.length + ')', paired]);
     }
     if (additions) {
@@ -726,7 +780,17 @@
     } else if (isAstra) {
       $('#uf-progress').append(' · 新增场景数据加载失败，请刷新重试。');
     }
-    return renderComparisons('uf', '#public12', scenes, averages, f4, isAstra);
+    const cleanup = renderComparisons('uf', '#public12', scenes, averages, f4, isAstra || isSub50);
+    if (isSub50 && !scenes.length) {
+      const tbody = $('#public12 .uf-table').tBodies?.[0];
+      if (tbody && tbody.append) {
+        tbody.append(el('tr', { class: 'uf-empty' },
+          el('td', { colspan: $('#public12 .uf-table thead tr').cells.length },
+            statusNote || '已上传 14 组配对，正在 Torch 集群进行官方 4DCodeBench@6c466be 审计与评分，出分后自动刷新。')));
+      }
+      $('#uf-rows').append(el('p', { class: 'note' }, '官方 4DCodeBench@6c466be 评分与视频导出完成后，此处将自动展示全部已审计场景的 Input / Raw / +4D-Agent 同步视频对比。'));
+    }
+    return cleanup;
   }
 
   // Each benchmark owns its table, playback state and cleanup, including on model switches.
@@ -773,21 +837,22 @@
       const added = prefix === 'uf8';
       const ready = isPaired(row);
       const playable = prefix === 'uf8' ? ready : ready || prefix !== 'uf';
+      const hasVideo = playable && row.video !== false && (!!clips || (Number.isFinite(fps) && fps > 0 && Number.isFinite(frames) && frames > 0));
       const anchor = prefix + '-' + id;
       const caption = row.caption || (row.context ? id.toUpperCase() + ' · ' + row.title : id);
-      const label = el(playable ? 'a' : 'span', playable ? { href: '#' + anchor } : {}, caption);
+      const label = el(hasVideo ? 'a' : 'span', hasVideo ? { href: '#' + anchor } : {}, caption);
       label.append(el('small', {}, row.detail));
       const tr = scoreRow(label, row);
       tr.classList.toggle('uf-pending', !playable);
       if (added) tr.cells[0].title = id;
       table.tBodies[added ? 1 : 0].append(tr);
-      if (!playable) continue;
+      if (!hasVideo) continue;
 
       const grid = el('div', { class: 'uf-grid' });
       const columns = [['input', '输入', null], [rawFile, 'Raw baseline', raw], [agentFile, group === 'uf' ? '4D-Agent UF' : '+4D-Agent', agent]];
       const tracks = [];
       for (const [file, title, value] of columns) {
-        if (file !== 'input' && (value == null || (file === rawFile && row.rawVideo === false))) {
+        if (file !== 'input' && (value == null || (file === rawFile && row.rawVideo === false) || (file === agentFile && row.ufVideo === false))) {
           grid.append(el('div', { class: 'v2w-empty' }, el('div', { class: 'uf-label' }, title),
             el('div', { class: 'v2w-placeholder' }, '暂无回放')));
           continue;
@@ -795,7 +860,7 @@
         const src = base + file, cache = clips ? '?v=native' : '';
         const clip = clips ? clips[file] : row;
         const duration = clip.frames / clip.fps;
-        const v = el('video', { width, height, poster: src + '.jpg' + cache, preload: 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
+        const v = el('video', { width, height, poster: row.posters === false ? null : src + '.jpg' + cache, preload: row.posters === false ? 'metadata' : 'none', muted: '', playsinline: '', 'aria-label': id + ' ' + title });
         v.muted = true;
         const link = el('a', { href: src + '.mp4' + cache, target: '_blank', rel: 'noopener', title: '单独打开 ' + title }, title, icon('out'));
         const info = row.context ? duration.toFixed(1) + ' s' : clip.fps + ' fps';
@@ -1834,9 +1899,14 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-de593cd4a0f6' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-de593cd4a0f6' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-706409b63774' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-706409b63774' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
+      if (key === 'opus56') {
+        const sub50 = await readData('subset50-opus56').catch(() => null);
+        const parsed = safe(initSubset50Opus56, sub50);
+        return [key, { file: 'subset50-opus56', dir: 'subset50-opus56/', ...(parsed || { rows: null }) }];
+      }
       const file = key === 'astra' ? 'public12' : 'public12-' + key;
       const neon = key === 'neon4';
       const [rows, more, sub50] = await Promise.all([readData(file).catch(() => null),

@@ -809,6 +809,9 @@ html:has(.lb[open]){overflow:hidden}
 .uf-highlight a{margin-top:28px;border-block:1px solid var(--line-strong);padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;text-decoration:none;font-weight:500;color:var(--ink)}
 .uf-highlight b,.uf-highlight strong{font:500 clamp(16px,2vw,22px)/1.4 var(--mono)}
 .uf-highlight strong,.uf-scene strong,#uf-overview>div:nth-child(3) dd{color:var(--pos)}
+#uf-overview>div:nth-child(3) dd.neg,.uf-highlight strong.neg{color:var(--accent-ink)}
+#uf-overview>div:nth-child(3) dd.uf-muted{color:var(--ink-3)}
+#public12 .uf-empty td{text-align:left;font-family:var(--sans);color:var(--ink-2);white-space:normal;padding:18px 0}
 .uf-highlight span{margin-left:auto;color:var(--accent-ink);font-size:14px}
 .uf-highlight a:hover span{text-decoration:underline}
 .hero__legacy{margin-top:28px}
