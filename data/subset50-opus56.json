@@ -13,7 +13,7 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 27,
   "status": "scoring",
-  "status_note": "已完成 20 / 27 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 13 场胜场（均分 0.8188 → 0.8488，+3.00 pp），另有 7 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 7 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
+  "status_note": "已完成 23 / 27 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 15 场胜场（均分 0.8127 → 0.8403，+2.75 pp），另有 8 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 4 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -173,12 +173,38 @@
       "ufVideo": true
     },
     {
+      "id": "physics_iq_benchmark_11_small_ball_rolling",
+      "label": "physics_iq_11",
+      "domain": "real",
+      "raw": 0.715568724733522,
+      "uf": 0.7260336990653332,
+      "frames": 240,
+      "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
       "id": "robo360_05_robotic_arm_driving",
       "label": "robo360_05",
       "domain": "real",
       "raw": 0.8086860992326187,
       "uf": 0.8799132595122668,
       "frames": 240,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "t_rex_01_bimanual_robotic_hands",
+      "label": "t_rex_01",
+      "domain": "real",
+      "raw": 0.8311780748989666,
+      "uf": 0.8440224866764218,
+      "frames": 201,
       "fps": 24.0,
       "width": 640,
       "height": 360,
