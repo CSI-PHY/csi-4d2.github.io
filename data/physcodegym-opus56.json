@@ -79,6 +79,23 @@
       "height": 360
     },
     {
+      "id": "p36",
+      "scene": "physics_iq_0028_ball_train",
+      "title": "网球碰撞",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.705055277367786,
+          "rc2": 0.6872741488569449
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Final after 3 independent 4D-Agent runs, none above Raw (70.51): run 1 scored 68.33, run 2 scored 68.73, run 3 hit the 3h limit with no frames and was not scored. The score and video shown are from run 2, the best of the three."
+    },
+    {
       "id": "p37",
       "scene": "physics_iq_0034_block_domino",
       "title": "积木多米诺",
