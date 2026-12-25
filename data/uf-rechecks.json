@@ -217,6 +217,30 @@
       "overall": 0.7904957549301025,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/wisa_80k_49_cylinder_driving_flywheel/uf_r3.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "internet_09_soccer_ball_thrown",
+      "first_rid": "p1_f4fddfb7beda",
+      "first_uf": 0.7086838230828522,
+      "raw": 0.8410444089120852,
+      "rid": "p1_4d541eddba4c",
+      "score": "27846437",
+      "overall": 0.7177255160309999,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/internet_09_soccer_ball_thrown/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "internet_09_soccer_ball_thrown",
+      "first_rid": "p1_f4fddfb7beda",
+      "first_uf": 0.7086838230828522,
+      "raw": 0.8410444089120852,
+      "rid": "p1_0f7e132272fe",
+      "score": "27996548",
+      "overall": 0.7104447366796944,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/internet_09_soccer_ball_thrown/uf_r3.mp4"
     }
   ]
 }

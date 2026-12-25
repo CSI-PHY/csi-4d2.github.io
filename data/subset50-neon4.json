@@ -114,6 +114,18 @@
       "width": 1280,
       "height": 720,
       "rawVideo": true
+    },
+    {
+      "id": "internet_09_soccer_ball_thrown",
+      "label": "internet_09",
+      "domain": "real",
+      "raw": 0.8410444089120852,
+      "uf": 0.7086838230828522,
+      "frames": 120,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     }
   ]
 }
