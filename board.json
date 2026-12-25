@@ -1,22 +1,22 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T00:15:40Z",
+  "synced_utc": "2026-12-25T00:19:49Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 224,
     "running": 6,
     "completed": 0,
-    "uploaded": 51,
+    "uploaded": 52,
     "failed": 0,
-    "audit_failed": 1,
+    "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 280260.6,
+    "wall_s": 281160.6,
     "total_tokens": 704213259,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 51,
-    "issues": 1
+    "done": 52,
+    "issues": 0
   },
   "branches": [
     {
@@ -2606,20 +2606,20 @@
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
       "head_sha": "ca900816",
       "head_commit_utc": "2026-12-25T00:14:06Z",
-      "status_updated_utc": "2026-12-25T00:14:01Z",
+      "status_updated_utc": "2026-12-25T00:19:43Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 21,
         "running": 4,
         "completed": 0,
-        "uploaded": 24,
+        "uploaded": 25,
         "failed": 0,
-        "audit_failed": 1,
+        "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 157137.4,
+        "wall_s": 158037.4,
         "total_tokens": 433801540
       },
       "scenes": [
@@ -2781,13 +2781,13 @@
           "slot": 12,
           "scene": "physics_iq_benchmark_06_pouring_liquid_cup",
           "domain": "real",
-          "state": "audit_failed",
+          "state": "uploaded",
           "attempt": 1,
           "wall_s": 7868.02,
           "total_tokens": 17596610,
           "compactions": 0,
           "audits_passed": false,
-          "drive_uploaded": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T21:20:36Z",
           "finished_utc": "2026-12-24T23:31:44Z"
         },
@@ -2993,7 +2993,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 2700.0,
+          "wall_s": 3600.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
