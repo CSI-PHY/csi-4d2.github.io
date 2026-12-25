@@ -1002,6 +1002,12 @@ dialog::backdrop {
   * { transition: none !important; }
 }
 
+/* Editorial TBD highlight (Scale2Act-style crimson bracket markers) */
+.tbd {
+  color: #b83227;
+  font-weight: 500;
+}
+
 /* Blank-section editorial rhythm (heading + clean blank space below) */
 .project-intro-heading--blank {
   margin-bottom: 56px;
