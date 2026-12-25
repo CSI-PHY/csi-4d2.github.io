@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="is-locked">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>4D-Agent — Webpage Draft</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="draft.css" />
+  <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
+</head>
+<body>
+  <!-- Shared Internal Preview Password Gate (same session as CSI-4D2 Dashboard) -->
+  <div class="gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate__card" id="gate-form" novalidate>
+      <p class="gate__status"><span class="gate__dot" aria-hidden="true"></span>4D-Agent · Webpage Draft</p>
+      <h2 id="gate-title">输入访问密码</h2>
+      <p class="gate__desc">当前 Webpage Draft 处于内部评审与迭代阶段，请输入密码继续浏览。</p>
+      <label class="visually-hidden" for="gate-input">访问密码</label>
+      <div class="gate__row">
+        <input class="gate__input" id="gate-input" type="password" autocomplete="current-password" placeholder="请输入密码" autofocus required />
+        <button type="submit" class="gate__btn">进入</button>
+      </div>
+      <p class="gate__err" id="gate-err" role="alert" hidden>密码不正确，请重试。</p>
+      <noscript><p class="gate__err">需要启用 JavaScript 才能验证密码并打开页面。</p></noscript>
+    </form>
+  </div>
+
+  <a class="skip-link" href="#abstract">Skip to Abstract</a>
+
+  <!-- Top-Right Switcher back to CSI-4D2 Internal Dashboard -->
+  <a class="draft-switcher draft-switcher--on-dark" id="draft-switcher" href="../" aria-label="切换回 CSI-4D2 研发看板">
+    <span class="draft-switcher__dot" aria-hidden="true"></span>
+    <span>← 返回 CSI-4D2 研发看板</span>
+  </a>
+
+  <!-- Floating Right-Edge TOC (DEFTer exact pattern) -->
+  <aside class="contents" aria-label="On this page">
+    <nav>
+      <a href="#abstract">Abstract</a>
+      <a href="#why-4d-agent">Why 4D-Agent</a>
+      <a href="#problem-setup">Problem Setup</a>
+      <a href="#method">Method</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#generalization">Generalization</a>
+      <a href="#acknowledgments">Acknowledgments</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <!-- Section 0: Blank Opening Hero Stage (DEFTer #top) -->
+    <section class="cinematic-intro scroll-opening" id="top" aria-label="Opening showcase">
+      <div class="intro-stage">
+        <div class="intro-progress" aria-hidden="true"><span></span></div>
+        <div class="intro-transport">
+          <a id="intro-next" href="#project-intro" aria-label="Scroll to project overview">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Editorial White Canvas (DEFTer exact max-width 1256px) -->
+    <div class="page">
+      <div class="project-intro-heading project-intro-heading--blank" id="project-intro">
+        <h1 id="project-title">
+          <svg class="project-title-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="#f3f0fa" stroke="#c4a7e7" stroke-width="2.5" />
+            <polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="#2458d8" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M32 14v18m0 0 16-9M32 32 16 23m16 9v18" stroke="#8c6ec9" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          4D-<span>Agent</span>
+        </h1>
+      </div>
+
+      <!-- Horizontal Compact Contents Bar (below 1620px) -->
+      <nav class="mobile-contents" aria-label="On this page">
+        <a href="#abstract">Abstract</a>
+        <a href="#why-4d-agent">Why 4D-Agent</a>
+        <a href="#problem-setup">Problem Setup</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#generalization">Generalization</a>
+        <a href="#acknowledgments">Acknowledgments</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+
+      <section class="article-section abstract-section blank-section" id="abstract" aria-labelledby="abstract-heading" tabindex="-1">
+        <h2 id="abstract-heading">Abstract</h2>
+      </section>
+
+      <section class="article-section why-section blank-section" id="why-4d-agent" aria-labelledby="why-heading">
+        <h2 id="why-heading">Why 4D-Agent?</h2>
+      </section>
+
+      <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
+        <h2 id="problem-setup-heading">Problem Setup</h2>
+      </section>
+
+      <section class="article-section method-section blank-section" id="method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Method</h2>
+      </section>
+
+      <section class="article-section experiments-section blank-section" id="experiments" aria-labelledby="experiments-heading">
+        <h2 id="experiments-heading">Experiments</h2>
+      </section>
+
+      <section class="article-section real-world-section blank-section" id="generalization" aria-labelledby="generalization-heading">
+        <h2 id="generalization-heading">Real-World &amp; Cross-Benchmark Performance</h2>
+      </section>
+
+      <section class="article-section acknowledgments-section blank-section" id="acknowledgments" aria-labelledby="ack-heading">
+        <h2 id="ack-heading">Acknowledgments</h2>
+      </section>
+
+      <section class="article-section bibtex-section blank-section" id="bibtex" aria-labelledby="bibtex-heading">
+        <h2 id="bibtex-heading">BibTeX</h2>
+      </section>
+
+      <!-- Minimal DEFTer Footer -->
+      <footer class="footer">
+        <a class="wordmark" href="#top" aria-label="4D-Agent home">4D-<span>Agent</span></a>
+        <p></p>
+        <a class="icon-link" href="#top" aria-label="Back to top">↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Figure Enlarge Lightbox Dialog (ready for future figures) -->
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="dialog-heading">
+      <h2 id="figure-dialog-title">Figure Preview</h2>
+      <div class="figure-controls">
+        <button type="button" id="figure-zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="figure-fit" aria-label="Fit full figure">⤢</button>
+        <button type="button" id="figure-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="close-figure" aria-label="Close enlarged figure"><span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div class="figure-scroll">
+      <div class="dialog-zoom-target" id="figure-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script defer src="draft.js"></script>
+</body>
+</html>

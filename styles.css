@@ -76,10 +76,10 @@ pre code{font:inherit; background:none; padding:0; white-space:inherit}
 /* nav */
 .nav{position:sticky; top:0; z-index:30; background:rgba(250,249,246,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid transparent; transition:border-color var(--dur)}
 .nav.is-stuck{border-color:var(--line)}
-.nav__in{height:56px; display:flex; align-items:center; gap:28px}
-.nav__brand{font:600 18px/1 var(--serif); color:var(--ink); text-decoration:none; margin-right:auto}
-.nav__links{display:flex; gap:clamp(14px,calc(8vw - 68px),28px); height:100%}
-.nav__links a{display:flex; align-items:center; font-size:14px; color:var(--ink-2); text-decoration:none; border-block:2px solid transparent}
+.nav__in{height:56px; display:flex; align-items:center; gap:20px}
+.nav__brand{font:600 18px/1 var(--serif); color:var(--ink); text-decoration:none; margin-right:auto; white-space:nowrap}
+.nav__links{display:flex; gap:clamp(10px,calc(5vw - 44px),18px); height:100%}
+.nav__links a{display:flex; align-items:center; font-size:14px; color:var(--ink-2); text-decoration:none; border-block:2px solid transparent; white-space:nowrap}
 .nav__links a:hover{color:var(--ink)}
 .nav__links a[aria-current]{color:var(--ink); border-bottom-color:var(--accent)}
 .nav__menu{display:none}
