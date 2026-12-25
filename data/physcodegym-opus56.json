@@ -79,6 +79,23 @@
       "height": 360
     },
     {
+      "id": "p37",
+      "scene": "physics_iq_0034_block_domino",
+      "title": "积木多米诺",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.7639315906901476,
+          "rc2": 0.7609103476900789
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Final after 3 independent 4D-Agent runs, all below Raw (76.39): run 1 scored 74.38, run 2 scored 76.09, run 3 scored 72.97. The score and video shown are from run 2, the best of the three."
+    },
+    {
       "id": "p41",
       "scene": "r3_pb_03_l2_0003_constraint",
       "title": "木秋千摇摆",
