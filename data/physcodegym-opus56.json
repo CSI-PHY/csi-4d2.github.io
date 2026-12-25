@@ -93,6 +93,22 @@
       "fps": 30,
       "width": 640,
       "height": 360
+    },
+    {
+      "id": "p49",
+      "scene": "r3_pb_05_l2_0020_cloth",
+      "title": "旗帜飘扬",
+      "domain": "cloth",
+      "scores": {
+        "opus56": {
+          "raw": 0.413470615155478,
+          "rc2": 0.5301085010699362
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
     }
   ]
 }
