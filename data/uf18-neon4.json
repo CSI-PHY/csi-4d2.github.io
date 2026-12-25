@@ -118,13 +118,13 @@
       "id": "wisa_80k_49_cylinder_driving_flywheel",
       "label": "wisa_80k_49",
       "domain": "real",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.8163976673239256,
+      "uf": 0.7857158420914484,
+      "frames": 113,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "G_10",

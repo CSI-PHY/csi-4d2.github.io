@@ -193,6 +193,30 @@
       "overall": 0.7564730798000311,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/physics_iq_benchmark_05_continuous_stream_viscous/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "wisa_80k_49_cylinder_driving_flywheel",
+      "first_rid": "p1_6927698441e2",
+      "first_uf": 0.7857158420914484,
+      "raw": 0.8163976673239256,
+      "rid": "p1_bb3ff18471d3",
+      "score": "27760560",
+      "overall": 0.7961782652968159,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/wisa_80k_49_cylinder_driving_flywheel/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "wisa_80k_49_cylinder_driving_flywheel",
+      "first_rid": "p1_6927698441e2",
+      "first_uf": 0.7857158420914484,
+      "raw": 0.8163976673239256,
+      "rid": "p1_4d8429236199",
+      "score": "27878456",
+      "overall": 0.7904957549301025,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/wisa_80k_49_cylinder_driving_flywheel/uf_r3.mp4"
     }
   ]
 }
