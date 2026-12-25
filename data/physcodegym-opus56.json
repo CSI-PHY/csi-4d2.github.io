@@ -177,6 +177,22 @@
       "height": 360
     },
     {
+      "id": "p47",
+      "scene": "r3_nc_855391_liquid",
+      "title": "咖啡倒入瓷杯",
+      "domain": "liquid",
+      "scores": {
+        "opus56": {
+          "raw": 0.48002656437316804,
+          "rc2": 0.5506797381708941
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
       "id": "p48",
       "scene": "r3_pb_05_l2_0006_cloth",
       "title": "希腊国旗飘扬",
