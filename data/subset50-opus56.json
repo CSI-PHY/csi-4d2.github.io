@@ -12,8 +12,8 @@
   "uf_protocol": "GPU 6h",
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 37,
-  "status": "scoring",
-  "status_note": "已完成 35 / 37 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 21 场胜场（均分 0.8350 → 0.8613，+2.63 pp），另有 14 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 2 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
+  "status": "scored",
+  "status_note": "37 / 37 组已上传配对均已完成取证审计与官方 4DCodeBench@6c466be 评分：已公布 23 场胜场（均分 0.8396 → 0.8644，+2.49 pp），另有 14 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；目前没有待复核的场次。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
   "updated_at": "2026-12-25",
   "rows": [
     {
@@ -62,6 +62,32 @@
       "raw": 0.9446967286045312,
       "uf": 0.96137418942381,
       "frames": 150,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "B_23",
+      "label": "B_23",
+      "domain": "synthetic",
+      "raw": 0.9864916476881765,
+      "uf": 0.9886323343743957,
+      "frames": 260,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "CK_07",
+      "label": "CK_07",
+      "domain": "synthetic",
+      "raw": 0.7880928456596884,
+      "uf": 0.8055525942593669,
+      "frames": 100,
       "fps": 24.0,
       "width": 640,
       "height": 360,
