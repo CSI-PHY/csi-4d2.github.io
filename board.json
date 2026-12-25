@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T04:07:22Z",
+  "synced_utc": "2026-12-25T04:17:40Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 214,
-    "running": 6,
+    "running": 5,
     "completed": 0,
-    "uploaded": 62,
+    "uploaded": 63,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 364884.9,
-    "total_tokens": 857186345,
+    "wall_s": 365569.1,
+    "total_tokens": 862619829,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 62,
+    "done": 63,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "b48fb388",
-      "head_commit_utc": "2026-12-25T04:07:15Z",
-      "status_updated_utc": "2026-12-25T04:07:09Z",
+      "head_sha": "c030bebc",
+      "head_commit_utc": "2026-12-25T04:16:56Z",
+      "status_updated_utc": "2026-12-25T04:16:54Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 16,
-        "running": 4,
+        "running": 3,
         "completed": 0,
-        "uploaded": 30,
+        "uploaded": 31,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 209766.4,
-        "total_tokens": 528999063
+        "wall_s": 210450.6,
+        "total_tokens": 534432547
       },
       "scenes": [
         {
@@ -3089,15 +3089,15 @@
           "slot": 34,
           "scene": "B_23",
           "domain": "synthetic",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 1800.0,
-          "total_tokens": 0,
+          "wall_s": 2484.2,
+          "total_tokens": 5433484,
           "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "audits_passed": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-25T03:29:19Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-25T04:10:43Z"
         },
         {
           "slot": 35,
