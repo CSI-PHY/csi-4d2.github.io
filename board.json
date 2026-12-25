@@ -1,22 +1,22 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T09:19:33Z",
+  "synced_utc": "2026-12-25T09:21:38Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 201,
     "running": 6,
     "completed": 0,
-    "uploaded": 73,
+    "uploaded": 74,
     "failed": 0,
-    "audit_failed": 2,
+    "audit_failed": 1,
     "quota_hold": 0,
-    "wall_s": 473633.5,
+    "wall_s": 475433.5,
     "total_tokens": 1055074544,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 73,
-    "issues": 2
+    "done": 74,
+    "issues": 1
   },
   "branches": [
     {
@@ -1871,22 +1871,22 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "09664f56",
-      "head_commit_utc": "2026-12-25T09:13:55Z",
-      "status_updated_utc": "2026-12-25T09:13:48Z",
+      "head_sha": "c91cf684",
+      "head_commit_utc": "2026-12-25T09:20:53Z",
+      "status_updated_utc": "2026-12-25T09:20:47Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 9,
         "running": 3,
         "completed": 0,
-        "uploaded": 37,
+        "uploaded": 38,
         "failed": 0,
-        "audit_failed": 1,
+        "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 202856.3,
+        "wall_s": 203756.3,
         "total_tokens": 404804621
       },
       "scenes": [
@@ -2414,7 +2414,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 7200.1,
+          "wall_s": 8100.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -2426,13 +2426,13 @@
           "slot": 39,
           "scene": "G_04",
           "domain": "synthetic",
-          "state": "audit_failed",
+          "state": "uploaded",
           "attempt": 1,
           "wall_s": 6345.44,
           "total_tokens": 15297755,
           "compactions": 0,
           "audits_passed": false,
-          "drive_uploaded": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-25T07:10:25Z",
           "finished_utc": "2026-12-25T08:56:11Z"
         },
@@ -2604,9 +2604,9 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "f126486c",
-      "head_commit_utc": "2026-12-25T09:18:33Z",
-      "status_updated_utc": "2026-12-25T09:18:26Z",
+      "head_sha": "d9202223",
+      "head_commit_utc": "2026-12-25T09:20:56Z",
+      "status_updated_utc": "2026-12-25T09:20:47Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -2619,7 +2619,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 270777.2,
+        "wall_s": 271677.2,
         "total_tokens": 650269923
       },
       "scenes": [
@@ -3147,7 +3147,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 7200.1,
+          "wall_s": 8100.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
