@@ -178,13 +178,13 @@
       "id": "B_05",
       "label": "B_05",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.9764001479931397,
+      "uf": 0.8007084497773053,
+      "frames": 200,
+      "fps": 24.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
     },
     {
       "id": "B_07",
