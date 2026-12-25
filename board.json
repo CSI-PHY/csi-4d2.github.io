@@ -1,11 +1,11 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T02:48:39Z",
+  "synced_utc": "2026-12-25T02:50:43Z",
   "summary": {
     "branches": 8,
     "total": 282,
-    "pending": 218,
-    "running": 5,
+    "pending": 217,
+    "running": 6,
     "completed": 0,
     "uploaded": 59,
     "failed": 0,
@@ -1871,14 +1871,14 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "a680649a",
-      "head_commit_utc": "2026-12-25T02:46:56Z",
-      "status_updated_utc": "2026-12-25T02:45:54Z",
+      "head_sha": "78839326",
+      "head_commit_utc": "2026-12-25T02:49:19Z",
+      "status_updated_utc": "2026-12-25T02:49:13Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
-        "pending": 18,
-        "running": 2,
+        "pending": 17,
+        "running": 3,
         "completed": 0,
         "uploaded": 30,
         "failed": 0,
@@ -2342,14 +2342,14 @@
           "slot": 33,
           "scene": "B_08",
           "domain": "synthetic",
-          "state": "pending",
-          "attempt": 0,
+          "state": "running",
+          "attempt": 1,
           "wall_s": 0.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
           "drive_uploaded": false,
-          "started_utc": null,
+          "started_utc": "2026-12-25T02:46:04Z",
           "finished_utc": null
         },
         {
@@ -4263,8 +4263,8 @@
       "target": 40,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 4,
-      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 1/20 · 4D-Agent 1/20 · 在跑 4"
+      "running": 3,
+      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 1/20 · 4D-Agent 1/20 · 在跑 3"
     },
     {
       "lane": "GPT-6 Astra [Max] + 4D-Agent",
