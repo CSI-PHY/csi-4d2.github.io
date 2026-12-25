@@ -13,9 +13,22 @@
   "video_base": "./assets/videos/subset50-opus56/",
   "uploaded_pairs": 27,
   "status": "scoring",
-  "status_note": "已完成 15 / 27 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 10 场胜场（均分 0.8217 → 0.8486，+2.69 pp），另有 5 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 12 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
+  "status_note": "已完成 20 / 27 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 13 场胜场（均分 0.8188 → 0.8488，+3.00 pp），另有 7 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 7 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
   "updated_at": "2026-12-24",
   "rows": [
+    {
+      "id": "B_02",
+      "label": "B_02",
+      "domain": "synthetic",
+      "raw": 0.9339752953191077,
+      "uf": 0.9564440746230607,
+      "frames": 150,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
     {
       "id": "abc_130k_01_dual_arm_robotic",
       "label": "abc_130k_01",
@@ -134,6 +147,19 @@
       "ufVideo": true
     },
     {
+      "id": "physics_iq_benchmark_06_pouring_liquid_cup",
+      "label": "physics_iq_06",
+      "domain": "real",
+      "raw": 0.6842657952160187,
+      "uf": 0.7112883551046655,
+      "frames": 240,
+      "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
       "id": "physics_iq_benchmark_10_rolling_ball_collides",
       "label": "physics_iq_10",
       "domain": "real",
@@ -141,6 +167,19 @@
       "uf": 0.9166118611053974,
       "frames": 240,
       "fps": 30.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "robo360_05_robotic_arm_driving",
+      "label": "robo360_05",
+      "domain": "real",
+      "raw": 0.8086860992326187,
+      "uf": 0.8799132595122668,
+      "frames": 240,
+      "fps": 24.0,
       "width": 640,
       "height": 360,
       "rawVideo": true,
