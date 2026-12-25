@@ -3,7 +3,7 @@
   "effort": "xhigh",
   "release": "c6bbfa60",
   "scorer": "6c466be",
-  "subset": "Subset-50 (#31\u2013#50)",
+  "subset": "Subset-50 (#31–#50)",
   "raw_protocol": "GPU 6h",
   "uf_protocol": "GPU 6h",
   "rows": [
@@ -98,6 +98,18 @@
       "raw": 0.7456469582292004,
       "uf": 0.7580359904444274,
       "frames": 225,
+      "fps": 30.0,
+      "width": 1280,
+      "height": 720,
+      "rawVideo": true
+    },
+    {
+      "id": "physics_iq_benchmark_10_rolling_ball_collides",
+      "label": "physics_iq_10",
+      "domain": "real",
+      "raw": 0.8692932609858897,
+      "uf": 0.8708561827642963,
+      "frames": 240,
       "fps": 30.0,
       "width": 1280,
       "height": 720,
