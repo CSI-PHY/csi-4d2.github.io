@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T14:22:38Z",
+  "synced_utc": "2026-12-25T14:24:43Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -4237,12 +4237,12 @@
       "lane": "Gemini-4-Neon [xhigh] + 4D-Agent",
       "owner": "Core",
       "benchmark": "4DCodeBench",
-      "published": 27,
+      "published": 28,
       "target": 50,
       "wins": 20,
       "pending_rechecks": 1,
       "running": 0,
-      "detail": "已公开 27/50（胜 20/27）· 在跑 0 / 排队 3 · 待评分 0 · 待复测 1"
+      "detail": "已公开 28/50（胜 20/28）· 在跑 0 / 排队 3 · 待评分 0 · 待复测 1"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
