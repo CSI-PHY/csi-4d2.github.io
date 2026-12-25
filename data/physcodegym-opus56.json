@@ -309,6 +309,23 @@
       "fps": 30,
       "width": 640,
       "height": 360
+    },
+    {
+      "id": "p50",
+      "scene": "pexels_wind_0010_poppy_close_up",
+      "title": "罂粟花随风摇曳",
+      "domain": "wind",
+      "scores": {
+        "opus56": {
+          "raw": 0.6510902913104324,
+          "rc2": 0.6487065503426497
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Final after 3 independent 4D-Agent runs, none above Raw (65.11): run 1 hit the 3h limit with corrupt mixed-iteration frames and was not scored, run 2 scored 64.87, run 3 scored 62.52. The score and video shown are from run 2, the best of the three."
     }
   ]
 }
