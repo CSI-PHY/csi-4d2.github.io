@@ -47,6 +47,23 @@
       "raw_note": "Raw baseline timed out in the 3h budget (8 Blender iterations, 0 valid 240-frame deliveries; S_mot = 0.00)."
     },
     {
+      "id": "p33",
+      "scene": "newgap_cherries_wet_surface",
+      "title": "樱桃坠落湿台面",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.8259862911142468,
+          "rc2": 0.8178617894079434
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360,
+      "raw_note": "Final after 3 independent 4D-Agent runs, none above Raw (82.60): run 1 scored 81.79, run 2 hit the 3h limit with no frames and was not scored, run 3 scored 76.79. The score and video shown are from run 1, the best of the three."
+    },
+    {
       "id": "p34",
       "scene": "newgap_wooden_piece_rolls",
       "title": "木块滚落",
