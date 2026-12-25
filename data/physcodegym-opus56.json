@@ -95,6 +95,22 @@
       "height": 360
     },
     {
+      "id": "p43",
+      "scene": "r3_pv3_8035620_drop",
+      "title": "卡片飘落",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.3818737198680234,
+          "rc2": 0.8678578357781264
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
       "id": "p44",
       "scene": "physics_iq_0007_ball_hits_duck",
       "title": "小球撞小黄鸭",
