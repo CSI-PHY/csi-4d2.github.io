@@ -95,6 +95,22 @@
       "height": 360
     },
     {
+      "id": "p42",
+      "scene": "r3_pb_03_l2_0033_rotation",
+      "title": "旋转雷达天线",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.8561526581524761,
+          "rc2": 0.8726523331312404
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
       "id": "p43",
       "scene": "r3_pv3_8035620_drop",
       "title": "卡片飘落",
