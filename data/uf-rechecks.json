@@ -241,6 +241,30 @@
       "overall": 0.7104447366796944,
       "total_tokens": null,
       "video": "assets/videos/uf-rechecks/neon4/internet_09_soccer_ball_thrown/uf_r3.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "B_04",
+      "first_rid": "p1_1e58620c714d",
+      "first_uf": 0.8667649671431079,
+      "raw": 0.911265023563054,
+      "rid": "p1_27566c530253",
+      "score": "27874118",
+      "overall": 0.8838195081839664,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/B_04/uf.mp4"
+    },
+    {
+      "model": "neon4",
+      "tag": "B_04",
+      "first_rid": "p1_1e58620c714d",
+      "first_uf": 0.8667649671431079,
+      "raw": 0.911265023563054,
+      "rid": "p1_6d7bf71ad8d2",
+      "score": "27996587",
+      "overall": 0.9084636268338421,
+      "total_tokens": null,
+      "video": "assets/videos/uf-rechecks/neon4/B_04/uf_r3.mp4"
     }
   ]
 }
