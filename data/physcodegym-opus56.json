@@ -144,6 +144,22 @@
       "raw_note": "Raw baseline hit the 3h limit. In its only valid 240-frame render the ball shoots out of the pipe and away from the table without ever being seen, so no motion is detected in any frame (S_mot = 0.00)."
     },
     {
+      "id": "p45",
+      "scene": "r3_pb_03_l2_0012_constraint",
+      "title": "轮胎秋千摆动",
+      "domain": "rigid-body",
+      "scores": {
+        "opus56": {
+          "raw": 0.7880113452992525,
+          "rc2": 0.8023038125929692
+        }
+      },
+      "frames": 240,
+      "fps": 30,
+      "width": 640,
+      "height": 360
+    },
+    {
       "id": "p48",
       "scene": "r3_pb_05_l2_0006_cloth",
       "title": "希腊国旗飘扬",
