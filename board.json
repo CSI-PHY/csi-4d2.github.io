@@ -1,22 +1,22 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T19:47:10Z",
+  "synced_utc": "2026-12-25T19:49:15Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 182,
-    "running": 3,
-    "completed": 12,
+    "running": 1,
+    "completed": 13,
     "uploaded": 77,
     "failed": 0,
-    "audit_failed": 8,
+    "audit_failed": 9,
     "quota_hold": 0,
-    "wall_s": 691169.5,
-    "total_tokens": 1389752179,
+    "wall_s": 692585.6,
+    "total_tokens": 1424898182,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 89,
-    "issues": 8
+    "done": 90,
+    "issues": 9
   },
   "branches": [
     {
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "74326855",
-      "head_commit_utc": "2026-12-25T19:40:03Z",
-      "status_updated_utc": "2026-12-25T19:39:56Z",
+      "head_sha": "4c88a000",
+      "head_commit_utc": "2026-12-25T19:47:09Z",
+      "status_updated_utc": "2026-12-25T19:47:01Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 0,
-        "running": 3,
-        "completed": 7,
+        "running": 1,
+        "completed": 8,
         "uploaded": 37,
         "failed": 0,
-        "audit_failed": 3,
+        "audit_failed": 4,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 392280.8,
-        "total_tokens": 820799057
+        "wall_s": 393696.9,
+        "total_tokens": 855945060
       },
       "scenes": [
         {
@@ -3257,29 +3257,29 @@
           "slot": 46,
           "scene": "PF_03",
           "domain": "synthetic",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 13500.2,
-          "total_tokens": 0,
+          "wall_s": 13817.15,
+          "total_tokens": 11877758,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2026-12-25T15:49:16Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-25T19:39:33Z"
         },
         {
           "slot": 47,
           "scene": "PF_09",
           "domain": "synthetic",
-          "state": "running",
+          "state": "audit_failed",
           "attempt": 1,
-          "wall_s": 12600.2,
-          "total_tokens": 0,
+          "wall_s": 13699.33,
+          "total_tokens": 23268245,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": false,
           "drive_uploaded": false,
           "started_utc": "2026-12-25T15:53:26Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-25T19:41:46Z"
         },
         {
           "slot": 48,
