@@ -11,9 +11,9 @@
   "raw_protocol": "GPU 6h",
   "uf_protocol": "GPU 6h",
   "video_base": "./assets/videos/subset50-opus56/",
-  "uploaded_pairs": 14,
-  "status": "scored",
-  "status_note": "已完成首批 14 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 9 场胜场（均分 0.8273 → 0.8495，+2.22 pp），另有 5 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布。",
+  "uploaded_pairs": 27,
+  "status": "scoring",
+  "status_note": "已完成 15 / 27 组已上传配对的取证审计与官方 4DCodeBench@6c466be 评分：已公布 10 场胜场（均分 0.8217 → 0.8486，+2.69 pp），另有 5 场首测负分暂不计入，待独立复测完成（最多 3 次取最高分）后公布；其余 12 组正在评分或制作视频。当前统计仅含已公布场景，涨幅和胜率可能偏高。",
   "updated_at": "2026-12-24",
   "rows": [
     {
@@ -62,6 +62,19 @@
       "raw": 0.8280155191265196,
       "uf": 0.8433116069304196,
       "frames": 241,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true,
+      "ufVideo": true
+    },
+    {
+      "id": "aloha_unleashed_01_tying_shoelace_bow",
+      "label": "aloha_unleashed_01",
+      "domain": "real",
+      "raw": 0.7714762766121197,
+      "uf": 0.8406812806051184,
+      "frames": 276,
       "fps": 24.0,
       "width": 640,
       "height": 360,
