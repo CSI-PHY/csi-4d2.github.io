@@ -1,22 +1,22 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T01:09:27Z",
+  "synced_utc": "2026-12-25T01:13:33Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 223,
-    "running": 6,
+    "running": 4,
     "completed": 0,
-    "uploaded": 53,
+    "uploaded": 54,
     "failed": 0,
-    "audit_failed": 0,
+    "audit_failed": 1,
     "quota_hold": 0,
-    "wall_s": 301933.6,
-    "total_tokens": 716893637,
+    "wall_s": 302924.8,
+    "total_tokens": 765828588,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 53,
-    "issues": 0
+    "done": 54,
+    "issues": 1
   },
   "branches": [
     {
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "138d7d35",
-      "head_commit_utc": "2026-12-25T01:05:15Z",
-      "status_updated_utc": "2026-12-25T01:05:07Z",
+      "head_sha": "3cf895f5",
+      "head_commit_utc": "2026-12-25T01:11:49Z",
+      "status_updated_utc": "2026-12-25T01:11:47Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 21,
-        "running": 4,
+        "running": 2,
         "completed": 0,
-        "uploaded": 25,
+        "uploaded": 26,
         "failed": 0,
-        "audit_failed": 0,
+        "audit_failed": 1,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 171537.5,
-        "total_tokens": 433801540
+        "wall_s": 172528.7,
+        "total_tokens": 482736491
       },
       "scenes": [
         {
@@ -2977,29 +2977,29 @@
           "slot": 26,
           "scene": "B_01",
           "domain": "synthetic",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 12600.1,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 12976.14,
+          "total_tokens": 35394941,
+          "compactions": 1,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-24T21:32:46Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-25T01:09:02Z"
         },
         {
           "slot": 27,
           "scene": "B_02",
           "domain": "synthetic",
-          "state": "running",
+          "state": "audit_failed",
           "attempt": 1,
-          "wall_s": 6300.1,
-          "total_tokens": 0,
+          "wall_s": 6915.29,
+          "total_tokens": 13540010,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": false,
           "drive_uploaded": false,
           "started_utc": "2026-12-24T23:12:35Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-25T01:07:51Z"
         },
         {
           "slot": 28,
@@ -4237,12 +4237,12 @@
       "lane": "Gemini-4-Neon [xhigh] + 4D-Agent",
       "owner": "Core",
       "benchmark": "4DCodeBench",
-      "published": 25,
+      "published": 26,
       "target": 50,
       "wins": 20,
       "pending_rechecks": 5,
       "running": 0,
-      "detail": "已公开 25/50（胜 20/25）· 在跑 0 / 排队 3 · 待评分 0 · 待复测 5"
+      "detail": "已公开 26/50（胜 20/26）· 在跑 0 / 排队 3 · 待评分 0 · 待复测 5"
     },
     {
       "lane": "Gemini-4-Neon [xhigh] Raw",
