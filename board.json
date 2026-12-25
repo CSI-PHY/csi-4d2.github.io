@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-25T03:48:39Z",
+  "synced_utc": "2026-12-25T03:50:43Z",
   "summary": {
     "branches": 8,
     "total": 282,
@@ -1871,8 +1871,8 @@
       "target_total": 50,
       "note": "Subset-50 全量基线",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan1",
-      "head_sha": "c495eb6c",
-      "head_commit_utc": "2026-12-25T03:46:14Z",
+      "head_sha": "35dac264",
+      "head_commit_utc": "2026-12-25T03:48:36Z",
       "status_updated_utc": "2026-12-25T03:48:30Z",
       "fetch_ok": true,
       "counts": {
@@ -4263,8 +4263,8 @@
       "target": 40,
       "wins": null,
       "pending_rechecks": 0,
-      "running": 4,
-      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 1/20 · 4D-Agent 1/20 · 在跑 4"
+      "running": 3,
+      "detail": "20 题补充（补齐 43/43 全量 CF + 7 非 CF）· Raw 1/20 · 4D-Agent 1/20 · 在跑 3"
     },
     {
       "lane": "GPT-6 Astra [Max] + 4D-Agent",
