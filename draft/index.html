@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="draft.css?v=2" />
-  <link rel="stylesheet" href="components/why_v2.css?v=1" />
+  <link rel="stylesheet" href="components/why_v3.css?v=1" />
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 </head>
 <body>
@@ -102,116 +102,208 @@
         </div>
       </section>
 
-      <section class="article-section why-section" id="why-4d-agent" aria-labelledby="why-heading">
-        <h2 id="why-heading">Why 4D-agent?</h2>
-        <p class="lead-prose">
-          Frontier coding agents already write convincing static scenes. From a single video, though, three of the strongest models
-          stay faithful only until the first collision, and a result that looks right in 2D can still move wrong in 3D.
-          With an Agent-World Interface (AWI), the same backbone recovers motion the raw coding agent misses.
+      <section class="why-v3 article-section" id="why-4d-agent" aria-labelledby="why-v3-title" data-asset-base="assets/why_v3/">
+        <svg class="wv-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <symbol id="wv-i-check" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="wv-i-cross" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+          <symbol id="wv-i-play" viewBox="0 0 12 12"><path d="M3.6 2.2v7.6L10 6z" fill="currentColor"/></symbol>
+          <symbol id="wv-i-pause" viewBox="0 0 12 12"><path d="M3.2 2.4h2v7.2h-2zM6.8 2.4h2v7.2h-2z" fill="currentColor"/></symbol>
+          <symbol id="wv-i-replay" viewBox="0 0 12 12"><path d="M9.6 6a3.6 3.6 0 1 1-1.2-2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.7 1.2v2.5H6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        </svg>
+
+        <h2 id="why-v3-title">Why 4D-agent?</h2>
+        <p class="wv-lead">
+          Frontier coding agents excel at software because terminals give them fast search, instant tests, and clear feedback.
+          In 20 runs on monocular video, a raw coding agent inspected a median of ~14% of frames, measured motion or timing in 14,
+          and compared appearance in 19, yet never computed motion error across the full clip.
+          The Agent-World Interface (AWI) gives the agent tools to <b>measure</b> continuous events,
+          <b>calibrate</b> motion without rendering each trial, and <b>verify</b> objects across frames and views.
         </p>
 
-        <div class="why-grid" id="why-grid">
+        <div class="wv-grid">
 
-          <!-- 1. Same clip, three raw coding agents (PhysCodeGym p01) -->
-          <article class="why-panel" data-panel="diverge">
-            <h3>Same video, three different mistakes</h3>
-            <div class="demo-card card-diverge" id="diverge">
-              <div class="shot-grid" role="group" aria-label="One billiard clip rebuilt by three raw coding agents. All three match the input before the collision and differ after it.">
-                <figure class="shot" data-row="input">
-                  <div class="shot-frame" style="background-image:url(assets/why/p01_input.jpg)"></div>
-                  <figcaption><b>Input video</b><span class="say say-ref">Red ball drops in</span></figcaption>
-                </figure>
-                <figure class="shot" data-row="astra">
-                  <div class="shot-frame" style="background-image:url(assets/why/p01_astra.jpg)"></div>
-                  <figcaption><b>GPT-6 Astra</b><span class="say" data-bad="Ball jams in the pocket"></span></figcaption>
-                </figure>
-                <figure class="shot" data-row="neon">
-                  <div class="shot-frame" style="background-image:url(assets/why/p01_neon.jpg)"></div>
-                  <figcaption><b>Gemini 4 Neon</b><span class="say" data-bad="Hits too early"></span></figcaption>
-                </figure>
-                <figure class="shot" data-row="opus">
-                  <div class="shot-frame" style="background-image:url(assets/why/p01_opus.jpg)"></div>
-                  <figcaption><b>Claude Opus 5.5</b><span class="say" data-bad="Cue ball arrives late"></span></figcaption>
-                </figure>
+          <!-- ============ 01 Observe -> Measure ============ -->
+          <article class="wv-col" id="wv-measure" data-mode="raw">
+            <p class="wv-eyebrow">01 · Observe <span aria-hidden="true">→</span> <b>AWI Measure</b></p>
+            <h3>Sparse frames miss events</h3>
+            <div class="wv-card">
+              <div class="wv-mech">
+                <span class="wv-chip on-raw"><code>ffmpeg</code> → 8 uniform frames</span>
+                <span class="wv-chip wv-chip--awi on-awi">AWI Measure → 8 event-guided frames</span>
               </div>
 
-              <div class="stepper">
-                <button class="round-btn" id="diverge-toggle" type="button" aria-label="Pause">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="ico-pause" d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/><path class="ico-play" d="M5 2.8v10.4L13 8z"/></svg>
-                </button>
-                <div class="segmented" role="group" aria-label="Moment in the clip">
-                  <button type="button" data-stop="0" aria-pressed="false">Before</button>
-                  <button type="button" data-stop="13" aria-pressed="false">Impact</button>
-                  <button type="button" data-stop="25" aria-pressed="true">After</button>
+              <div class="wv-sheet" id="wv-sheet" aria-label="Eight sampled frames"></div>
+
+              <div class="wv-tl" id="wv-tl">
+                <svg id="wv-tl-svg" role="img"></svg>
+              </div>
+              <p class="wv-tl-legend">
+                <span class="on-raw"><i class="wv-sw wv-sw--miss"><svg class="wv-ic"><use href="#wv-i-cross"/></svg></i>impact not sampled</span>
+                <span class="on-raw"><i class="wv-sw wv-sw--blind"></i>92 of 100 frames unseen</span>
+                <span class="on-awi"><i class="wv-sw wv-sw--hit"><svg class="wv-ic"><use href="#wv-i-check"/></svg></i>impact sampled</span>
+                <span class="on-awi"><i class="wv-sw wv-sw--seen"></i>all 100 frames tracked</span>
+              </p>
+
+              <div class="wv-ctl">
+                <div class="wv-seg" role="group" aria-label="Frame sampling">
+                  <button type="button" data-set="raw" aria-pressed="true">Uniform sample</button>
+                  <button type="button" data-set="awi" aria-pressed="false">Event-guided sample</button>
                 </div>
               </div>
 
-              <p class="verdict verdict--bad">
-                <strong>3 of 3</strong>
-                <span>raw coding agents go wrong at the collision</span>
-              </p>
-            </div>
-          </article>
-
-          <!-- 2. 2D motion score does not predict 3D motion score (90 raw runs) -->
-          <article class="why-panel" data-panel="scatter">
-            <h3>Looks right in 2D, fails in 3D</h3>
-            <div class="demo-card card-scatter">
-              <div class="plot" id="plot" role="img"
-                   aria-label="Scatter plot of 90 raw runs on synthetic scenes. Horizontal axis: 2D motion score. Vertical axis: 3D motion score. The two are almost uncorrelated. One billiard scene scores 0.94 in 2D and 0.14 in 3D.">
-                <svg id="plot-svg" aria-hidden="true"></svg>
-                <div class="tip" id="plot-tip" hidden></div>
+              <div class="wv-verdict" aria-live="polite">
+                <strong class="on-raw">0 of 3</strong>
+                <span class="on-raw">impacts near 8 uniform frames</span>
+                <strong class="on-awi">3 of 3</strong>
+                <span class="on-awi">estimated impacts sampled in 8 frames</span>
               </div>
-              <p class="verdict verdict--bad">
-                <strong><i>r</i> = 0.11</strong>
-                <span>2D vs 3D motion score, 89 raw runs</span>
-              </p>
-              <p class="fact">0 of 188 raw agent logs check whole-sequence motion error.</p>
+              <p class="wv-fact on-raw"><b>~14%</b> median frames inspected across 20 raw runs</p>
+              <p class="wv-fact wv-fact--awi on-awi"><b>100%</b> of frames tracked before selecting 8 views</p>
             </div>
           </article>
 
-          <!-- 3. Same backbone with and without AWI (PhysCodeGym p43 / p48) -->
-          <article class="why-panel" data-panel="pair">
-            <h3>Same backbone, grounded by AWI</h3>
-            <div class="pair" id="pair">
-              <div class="pair-head">
-                <div class="segmented" role="group" aria-label="Example clip">
-                  <button type="button" data-clip="cards" aria-pressed="true">Cards</button>
-                  <button type="button" data-clip="flag" aria-pressed="false">Flag</button>
+          <!-- ============ 02 Edit -> Calibrate ============ -->
+          <article class="wv-col" id="wv-calibrate" data-mode="raw">
+            <p class="wv-eyebrow">02 · Edit <span aria-hidden="true">→</span> <b>AWI Calibrate</b></p>
+            <h3>Full builds slow iteration</h3>
+            <div class="wv-card">
+              <div class="wv-flow">
+                <p class="wv-flow-line wv-flow-line--raw">edit code <span aria-hidden="true">→</span> full Blender build (~5.4 min) <span aria-hidden="true">→</span> inspect</p>
+                <p class="wv-flow-line wv-flow-line--awi">edit physics <span aria-hidden="true">→</span> 117 evaluations (3.2 s) <span aria-hidden="true">→</span> build</p>
+              </div>
+
+              <div class="wv-sim" id="wv-sim">
+                <div class="wv-track wv-track--raw">
+                  <div class="wv-track-head"><span>Full build loop</span><em>example edit cycle</em></div>
+                  <div class="wv-rail wv-rail--build" id="wv-build"><i></i><span>Full Blender build · ~5.4 min</span></div>
+                  <div class="wv-scale" aria-hidden="true"><span style="left:0">edit</span><span style="left:18.44%">1 min</span><span style="left:36.89%">2</span><span style="left:55.33%">3</span><span style="left:73.78%">4</span><span style="left:92.22%">5</span></div>
+                  <p class="wv-rail-note">one bar = one full build, mean of 9 scenes, queue excluded</p>
                 </div>
-                <figure class="ref-tile">
-                  <video id="vid-input" muted playsinline preload="metadata" poster="assets/why/p43_input.jpg"></video>
-                  <figcaption>Input</figcaption>
-                </figure>
+
+                <div class="wv-track wv-track--awi">
+                  <div class="wv-track-head"><span>AWI Calibrate</span><em>1 segment, CK_04</em></div>
+                  <div class="wv-rail wv-rail--fit"><i></i><span>3.19 s, under 1% of one build</span></div>
+                  <div class="wv-funnel" aria-hidden="true"></div>
+                  <div class="wv-lens" id="wv-lens">
+                    <p class="wv-lens-head"><b>117</b> evaluations <i>·</i> <b>3.2 s</b> <i>·</i> <b>0</b> renders</p>
+                    <svg class="wv-ticks" id="wv-ticks" role="img" aria-label="117 render-free objective evaluations"></svg>
+                    <p class="wv-lens-row"><span>2D overlap <b>0.45 → 0.95</b></span><span>schematic pacing</span></p>
+                    <div class="wv-meter" aria-hidden="true"><i></i><u></u></div>
+                  </div>
+                </div>
               </div>
 
-              <figure class="demo-card pair-card">
-                <video id="vid-raw" muted playsinline preload="metadata" poster="assets/why/p43_raw.jpg"></video>
-                <figcaption>
-                  <span class="who">Raw coding agent</span>
-                  <span class="say say-bad" id="say-raw">Cards skip the fall</span>
-                  <span class="score" id="score-raw">motion 38</span>
-                </figcaption>
-              </figure>
+              <div class="wv-ctl">
+                <div class="wv-seg" role="group" aria-label="Loop">
+                  <button type="button" data-set="raw" aria-pressed="true">Build loop</button>
+                  <button type="button" data-set="awi" aria-pressed="false">+ AWI Calibrate</button>
+                </div>
+                <button type="button" class="wv-round" id="wv-sim-toggle" aria-label="Pause"><svg class="wv-ic"><use href="#wv-i-pause"/></svg></button>
+                <button type="button" class="wv-round" id="wv-sim-replay" aria-label="Replay"><svg class="wv-ic"><use href="#wv-i-replay"/></svg></button>
+              </div>
 
-              <figure class="demo-card pair-card pair-card--ours">
-                <video id="vid-ours" muted playsinline preload="metadata" poster="assets/why/p43_ours.jpg"></video>
-                <figcaption>
-                  <span class="who who--ours">4D-agent (Ours)</span>
-                  <span class="say say-good" id="say-ours">Cards tumble past the camera</span>
-                  <span class="score score--ours" id="score-ours">motion 87</span>
-                </figcaption>
-              </figure>
+              <div class="wv-verdict" aria-live="polite">
+                <strong class="on-raw">~5.4 min</strong>
+                <span class="on-raw">mean full build across 9 scenes</span>
+                <strong class="on-awi">3.2 s</strong>
+                <span class="on-awi">for 117 render-free evaluations (0 renders)</span>
+              </div>
+              <p class="wv-fact on-raw"><b>≥3 of 19</b> raw runs hit the 3 h limit (PhysCodeGym)</p>
+              <p class="wv-fact wv-fact--awi on-awi"><b>0.45 → 0.95</b> 2D overlap on CK_04 before rebuilding</p>
+            </div>
+          </article>
+
+          <!-- ============ 03 Check -> Verify ============ -->
+          <article class="wv-col" id="wv-verify" data-mode="raw">
+            <p class="wv-eyebrow">03 · Check <span aria-hidden="true">→</span> <b>AWI Verify</b></p>
+            <h3>Looks pass, 3D motion fails</h3>
+            <div class="wv-stack">
+              <div class="wv-card wv-sub">
+                <p class="wv-sub-title"><span>Raw runs compare appearance</span><em><b>19 of 20</b></em></p>
+                <div class="wv-pair">
+                  <figure><img data-wv-asset="b24_input.jpg" src="assets/why_v3/b24_input.jpg" alt="Input video frame: a billiard break" width="360" height="180" /><figcaption>Input video</figcaption></figure>
+                  <figure><img data-wv-asset="b24_raw.jpg" src="assets/why_v3/b24_raw.jpg" alt="Raw coding agent render of the same frame" width="360" height="180" /><figcaption>Raw render</figcaption></figure>
+                </div>
+                <div class="wv-offline">
+                  <span class="wv-offline-label">Offline eval, B_24</span>
+                  <span class="wv-check is-ok"><svg class="wv-ic"><use href="#wv-i-check"/></svg>Appearance 0.98</span>
+                  <span class="wv-check is-ok"><svg class="wv-ic"><use href="#wv-i-check"/></svg>2D motion 0.94</span>
+                </div>
+              </div>
+
+              <div class="wv-card wv-sub wv-sub--grow">
+                <p class="wv-sub-title">
+                  <span class="on-raw">What goes unchecked</span>
+                  <span class="on-awi">Checks AWI provides</span>
+                </p>
+                <div class="wv-checks">
+                  <span class="wv-check is-bad on-raw"><svg class="wv-ic"><use href="#wv-i-cross"/></svg>Full-clip motion error</span>
+                  <span class="wv-check is-awi on-awi"><svg class="wv-ic"><use href="#wv-i-check"/></svg>Per-object motion</span>
+                  <span class="wv-check is-awi on-awi"><svg class="wv-ic"><use href="#wv-i-check"/></svg>4-view 3D</span>
+                </div>
+
+                <div class="wv-plot" id="wv-plot">
+                  <svg id="wv-plot-svg" role="img" tabindex="0"></svg>
+                  <div class="wv-tip" id="wv-tip" role="status" hidden></div>
+                </div>
+
+                <div class="wv-ctl">
+                  <div class="wv-seg" role="group" aria-label="Checks">
+                    <button type="button" data-set="raw" aria-pressed="true">Raw self-check</button>
+                    <button type="button" data-set="awi" aria-pressed="false">Full AWI</button>
+                  </div>
+                </div>
+
+                <div class="wv-verdict" aria-live="polite">
+                  <strong class="on-raw">0 of 20</strong>
+                  <span class="on-raw">raw transcripts compute full-clip motion error</span>
+                  <strong class="on-awi">0.14 → 0.78</strong>
+                  <span class="on-awi">B_24 3D motion under full AWI (2D: 0.94 → 0.86)</span>
+                </div>
+                <p class="wv-fact on-raw"><b>0 of 188</b> matched motion-error keywords</p>
+                <p class="wv-fact wv-fact--awi on-awi"><b>check-4d + check-3d</b> offered after each build</p>
+              </div>
             </div>
           </article>
 
         </div>
 
-        <p class="source-line">
-          Left: PhysCodeGym p01 across three raw coding agents.
-          Middle: 90 synthetic raw runs from 4DCodeBench (<i>r</i> = 0.11 excluding 1 zero-score run; 0.24 across all 90).
-          Right: Claude Opus 5.6 with and without AWI on PhysCodeGym p43 and p48 (motion score out of 100).
+        <p class="wv-source">
+          Worked examples: CK_04 and B_24, synthetic scenes from 4DCodeBench. Counts: 20 raw-baseline transcripts on synthetic scenes,
+          188 GPT-6 Astra raw logs, and 19 Claude Opus 5.6 raw runs on PhysCodeGym. Build time is a 9-scene mean, and the fit covers one motion segment, not a whole run.
         </p>
+        <details class="wv-details">
+          <summary>Data provenance &amp; methodological notes</summary>
+          <div class="wv-details-body">
+            <p><b>Measure.</b> CK_04 has 100 frames. The impact times (frames 9.31, 24.56, 52.01) are estimated by AWI tracking.
+              The third is a lateral impact, so its height on the plot is interpolated between two fitted segments.
+              An impact counts as sampled when a shown frame lies within one frame of it. The uniform set is a simulated control at the same
+              8-frame budget; its nearest frames are 4.7, 3.4 and 5.0 frames away. The event-guided set is what the agent viewed with AWI,
+              picked from those same events (0.3, 0.4 and 0.0 frames away), so 3 of 3 is not an independent detection rate.
+              ~14% is the median share of frames viewed in 20 raw-baseline transcripts on synthetic scenes (median 21.5 frames per video).
+              Separately, a 200-scene dependency audit found 72 of 185 clear interactions coded as independent clocks; across 57 synthetic scenes,
+              runs with linked interactions scored 15.4 points higher on 3D motion (95% interval 8.0 to 23.9). That is an association across
+              scenes and says nothing about frame sampling.</p>
+            <p><b>Calibrate.</b> 325.3 s is the mean full build over 9 development scenes with GPU queueing excluded. It is a reference cost,
+              not a timing of raw runs. Both rails share that one-build scale, so 3.19 s is 0.98% of the bar. The fit is a single call on
+              CK_04 frames 10 to 24: 117 objective evaluations in 3.19 s on CPU with no render, same-window 2D IoU 0.449 to 0.951.
+              No accuracy outside that window is claimed, and the tick animation is paced for legibility. At least 3 of 19 Claude Opus 5.6 raw runs
+              on PhysCodeGym explicitly record hitting the 3 h limit (p31, p32, p44); the cause was not isolated. On an earlier AWI version
+              over three 4DCodeBench scenes each, total agent wall time was 2.00x raw for Gemini 4 Neon and 2.72x raw for Claude Opus 5.5.</p>
+            <p><b>Verify.</b> 19 of 20 and 0 of 20 come from the same 20 transcripts; 14 measured motion or timing and about 5 also compared positions.
+              0 of 188 is a keyword scan of raw agent messages for motion, temporal, trajectory or per-frame error.
+              The B_24 scores are offline evaluation that the agent never sees. The scatter shows 90 raw runs on synthetic scenes:
+              Pearson <i>r</i> = 0.24, or 0.11 without the zero-score run S_02. Of 54 runs with 2D motion at or above 0.80, only 4 fall below 0.50
+              on 3D motion, so B_24 is not the typical case. B_24 across three configurations (raw; time and 3D tools; plus fitting and motion checks):
+              3D motion 0.14, 0.79, 0.78 and 2D motion 0.94, 0.92, 0.86. The gain appears before the last configuration, so it is not credited to
+              verification alone. check-4d compares projected per-object motion with the tracked video and check-3d rasterises four views at keyframes.
+              Both are offered after a build; neither guarantees a fix.</p>
+            <details class="wv-runs">
+              <summary>All 90 runs in the scatter (scene, 2D motion, 3D motion)</summary>
+              <ol id="wv-run-list"></ol>
+            </details>
+          </div>
+        </details>
       </section>
 
       <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
@@ -264,6 +356,6 @@
   </dialog>
 
   <script defer src="draft.js"></script>
-  <script defer src="components/why_v2.js?v=1"></script>
+  <script defer src="components/why_v3.js?v=1"></script>
 </body>
 </html>
