@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-26T06:37:32Z",
+  "synced_utc": "2026-12-26T06:39:36Z",
   "summary": {
     "branches": 8,
     "total": 282,
     "pending": 182,
-    "running": 1,
+    "running": 0,
     "completed": 0,
-    "uploaded": 99,
+    "uploaded": 100,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 694385.6,
-    "total_tokens": 1424898182,
+    "wall_s": 694893.6,
+    "total_tokens": 1429664165,
     "prior_done_total": 32,
     "target_total_sum": 314,
-    "done": 99,
+    "done": 100,
     "issues": 0
   },
   "branches": [
@@ -2604,23 +2604,23 @@
       "target_total": 50,
       "note": "Subset-50 全量 +4D-Agent",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-22-JiangXuan2",
-      "head_sha": "fda25617",
-      "head_commit_utc": "2026-12-26T06:20:31Z",
-      "status_updated_utc": "2026-12-26T06:20:25Z",
+      "head_sha": "36e0a1e7",
+      "head_commit_utc": "2026-12-26T06:37:51Z",
+      "status_updated_utc": "2026-12-26T06:37:48Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 0,
-        "running": 1,
+        "running": 0,
         "completed": 0,
-        "uploaded": 49,
+        "uploaded": 50,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 395496.9,
-        "total_tokens": 855945060
+        "wall_s": 396004.9,
+        "total_tokens": 860711043
       },
       "scenes": [
         {
@@ -3313,15 +3313,15 @@
           "slot": 50,
           "scene": "Z_12",
           "domain": "synthetic",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 1800.0,
-          "total_tokens": 0,
+          "wall_s": 2308.03,
+          "total_tokens": 4765983,
           "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "audits_passed": true,
+          "drive_uploaded": true,
           "started_utc": "2026-12-26T05:50:01Z",
-          "finished_utc": null
+          "finished_utc": "2026-12-26T06:28:29Z"
         }
       ]
     },
