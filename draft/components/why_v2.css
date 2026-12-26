@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Why 4D-agent? (joint v2) — Scoped Component Styles for Draft Project Page
+   Pure white DEFTer cards, 1px hairline, 14px radius, 0px aligned bottoms.
+   ========================================================================== */
+
+#why-4d-agent {
+  --why-faint: #9aa1ad;
+  --why-line: #e6e8ec;
+  --why-wash: #f4f5f7;
+  --why-red: #dc2626;
+  --why-blue: #2563eb;
+  --why-green: #16a34a;
+}
+
+#why-4d-agent p,
+#why-4d-agent figure { margin: 0; }
+#why-4d-agent video,
+#why-4d-agent svg { display: block; }
+
+#why-4d-agent .lead-prose {
+  font-size: var(--reading-size);
+  line-height: 1.8;
+  color: var(--body);
+}
+
+/* ---------- three columns, bottoms aligned ---------- */
+#why-4d-agent .why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+  align-items: stretch;
+}
+#why-4d-agent .why-panel { min-width: 0; display: flex; flex-direction: column; }
+#why-4d-agent .why-panel > h3 {
+  font-size: var(--reading-size);
+  line-height: 1.4;
+  margin: 0 0 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+#why-4d-agent .demo-card {
+  min-width: 0;
+  border: 1px solid var(--why-line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+}
+#why-4d-agent .why-panel > .demo-card,
+#why-4d-agent .why-panel > .pair { flex: 1; display: flex; flex-direction: column; }
+#why-4d-agent .why-panel > .demo-card { padding: 16px 16px 18px; }
+
+/* ---------- shared small parts ---------- */
+#why-4d-agent .say { font-size: 0.78rem; line-height: 1.3; font-weight: 500; color: var(--muted); }
+#why-4d-agent .say-bad,
+#why-4d-agent .say.is-bad { color: var(--why-red); }
+#why-4d-agent .say-good,
+#why-4d-agent .say.is-ok { color: var(--why-green); }
+#why-4d-agent .say-ref { color: var(--muted); }
+
+#why-4d-agent .verdict { margin-top: auto; padding-top: 16px; text-align: center; line-height: 1.25; }
+#why-4d-agent .verdict strong {
+  display: block;
+  font-family: var(--heading);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+#why-4d-agent .verdict strong i { font-style: italic; font-weight: 700; margin-right: 0.06em; }
+#why-4d-agent .verdict--bad strong { color: var(--why-red); }
+#why-4d-agent .verdict > span { display: block; margin-top: 3px; font-size: 0.92rem; color: var(--muted); }
+#why-4d-agent .fact {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--why-line);
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+#why-4d-agent .segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--why-line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+#why-4d-agent .segmented button {
+  border: 0;
+  background: transparent;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: background-color 0.18s, color 0.18s;
+}
+#why-4d-agent .segmented button:hover { color: var(--ink); }
+#why-4d-agent .segmented button[aria-pressed="true"] { background: var(--why-wash); color: var(--ink); }
+#why-4d-agent .segmented button:focus-visible,
+#why-4d-agent .round-btn:focus-visible { outline: 2px solid var(--why-blue); outline-offset: 2px; }
+
+#why-4d-agent .round-btn {
+  width: 32px; height: 32px; flex: none;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--why-line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+#why-4d-agent .round-btn svg { width: 13px; height: 13px; fill: var(--ink); }
+#why-4d-agent .round-btn .ico-play { display: none; }
+#why-4d-agent .round-btn.is-paused .ico-play { display: block; }
+#why-4d-agent .round-btn.is-paused .ico-pause { display: none; }
+
+/* ---------- 1. same clip, three raw coding agents ---------- */
+#why-4d-agent .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+#why-4d-agent .shot figcaption { display: flex; flex-direction: column; padding: 6px 2px 0; line-height: 1.3; }
+#why-4d-agent .shot figcaption b { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+#why-4d-agent .shot .say { min-height: 1.3em; }
+#why-4d-agent .shot-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #1d1d1f;
+  background-repeat: no-repeat;
+  background-size: 1300% 200%;
+  background-position: 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+#why-4d-agent .shot-frame::before { content: ""; display: block; padding-top: 75%; }
+#why-4d-agent .shot[data-row="input"] .shot-frame { box-shadow: inset 0 0 0 2px var(--ink); }
+
+#why-4d-agent .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: auto; padding-top: 16px; }
+#why-4d-agent .card-diverge .verdict { padding-top: 14px; }
+
+/* ---------- 2. scatter ---------- */
+#why-4d-agent .plot { position: relative; flex: 1; min-height: 250px; }
+#why-4d-agent .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#why-4d-agent .plot .axis-line { stroke: #cfd3da; stroke-width: 1; }
+#why-4d-agent .plot .grid-line { stroke: #eef0f3; stroke-width: 1; }
+#why-4d-agent .plot .diag { stroke: #d9dce2; stroke-width: 1; stroke-dasharray: 3 4; }
+#why-4d-agent .plot .tick { font: 500 11px var(--sans); fill: var(--why-faint); }
+#why-4d-agent .plot .axis-title { font: 600 12px var(--sans); fill: var(--muted); }
+#why-4d-agent .plot .dot { fill: #7b8494; fill-opacity: 0.5; }
+#why-4d-agent .plot .dot--zero { fill: none; stroke: #9aa1ad; stroke-width: 1.2; }
+#why-4d-agent .plot .dot.is-hover { fill: var(--ink); fill-opacity: 1; }
+#why-4d-agent .plot .hit { fill: transparent; }
+#why-4d-agent .plot .star-ring { fill: rgba(220, 38, 38, 0.1); stroke: var(--why-red); stroke-width: 1.4; }
+#why-4d-agent .plot .star-dot { fill: var(--why-red); }
+#why-4d-agent .plot .leader { stroke: var(--why-red); stroke-width: 1; fill: none; }
+#why-4d-agent .plot .star-name { font: 700 12.5px var(--sans); fill: var(--ink); }
+#why-4d-agent .plot .star-meta { font: 500 11.5px var(--sans); fill: var(--muted); }
+#why-4d-agent .plot .star-bad { font: 700 12.5px var(--sans); fill: var(--why-red); }
+#why-4d-agent .plot .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+#why-4d-agent .tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ---------- 3. same backbone, with and without AWI ---------- */
+#why-4d-agent .pair { gap: 12px; }
+#why-4d-agent .pair-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#why-4d-agent .ref-tile { display: flex; align-items: center; gap: 9px; margin-right: 3px; }
+#why-4d-agent .ref-tile video {
+  width: 86px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink);
+  background: #1d1d1f;
+}
+#why-4d-agent .ref-tile figcaption { order: -1; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+#why-4d-agent .pair-card { flex: 1; display: flex; flex-direction: column; }
+#why-4d-agent .pair-card video { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #1d1d1f; }
+#why-4d-agent .pair-card figcaption {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 1px 10px;
+  padding: 7px 14px 8px;
+  line-height: 1.3;
+}
+#why-4d-agent .pair-card .who { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+#why-4d-agent .pair-card .who--ours { color: var(--why-blue); }
+#why-4d-agent .pair-card .say { grid-column: 1; grid-row: 2; }
+#why-4d-agent .pair-card .score {
+  grid-column: 2; grid-row: 1 / span 2; align-self: center;
+  padding: 3px 9px;
+  border: 1px solid var(--why-line);
+  border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; color: var(--why-red);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#why-4d-agent .pair-card .score--ours { color: var(--why-blue); }
+
+/* ---------- footer ---------- */
+#why-4d-agent .source-line { margin-top: 18px; font-size: 0.78rem; line-height: 1.55; color: var(--why-faint); }
+
+/* ---------- narrower three-column widths ---------- */
+@media (max-width: 1180px) {
+  #why-4d-agent .why-panel > h3 { font-size: 1.12rem; }
+  #why-4d-agent .why-panel > .demo-card { padding: 14px 14px 16px; }
+  #why-4d-agent .verdict strong { font-size: 1.85rem; }
+  #why-4d-agent .verdict > span { font-size: 0.86rem; }
+  #why-4d-agent .pair-card figcaption { padding: 8px 12px 9px; }
+  #why-4d-agent .segmented button { padding: 4px 11px; }
+}
+
+/* ---------- single column ---------- */
+@media (max-width: 1000px) {
+  #why-4d-agent .why-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  #why-4d-agent .why-panel > h3 { white-space: normal; }
+  #why-4d-agent .plot { min-height: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #why-4d-agent * { transition: none !important; animation: none !important; }
+}

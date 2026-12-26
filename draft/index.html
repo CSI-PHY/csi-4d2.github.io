@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="draft.css?v=2" />
+  <link rel="stylesheet" href="components/why_v2.css?v=1" />
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 </head>
 <body>
@@ -101,8 +102,116 @@
         </div>
       </section>
 
-      <section class="article-section why-section blank-section" id="why-4d-agent" aria-labelledby="why-heading">
+      <section class="article-section why-section" id="why-4d-agent" aria-labelledby="why-heading">
         <h2 id="why-heading">Why 4D-agent?</h2>
+        <p class="lead-prose">
+          Frontier coding agents already write convincing static scenes. From a single video, though, three of the strongest models
+          stay faithful only until the first collision, and a result that looks right in 2D can still move wrong in 3D.
+          With an Agent-World Interface (AWI), the same backbone recovers motion the raw coding agent misses.
+        </p>
+
+        <div class="why-grid" id="why-grid">
+
+          <!-- 1. Same clip, three raw coding agents (PhysCodeGym p01) -->
+          <article class="why-panel" data-panel="diverge">
+            <h3>Same video, three different mistakes</h3>
+            <div class="demo-card card-diverge" id="diverge">
+              <div class="shot-grid" role="group" aria-label="One billiard clip rebuilt by three raw coding agents. All three match the input before the collision and differ after it.">
+                <figure class="shot" data-row="input">
+                  <div class="shot-frame" style="background-image:url(assets/why/p01_input.jpg)"></div>
+                  <figcaption><b>Input video</b><span class="say say-ref">Red ball drops in</span></figcaption>
+                </figure>
+                <figure class="shot" data-row="astra">
+                  <div class="shot-frame" style="background-image:url(assets/why/p01_astra.jpg)"></div>
+                  <figcaption><b>GPT-6 Astra</b><span class="say" data-bad="Ball jams in the pocket"></span></figcaption>
+                </figure>
+                <figure class="shot" data-row="neon">
+                  <div class="shot-frame" style="background-image:url(assets/why/p01_neon.jpg)"></div>
+                  <figcaption><b>Gemini 4 Neon</b><span class="say" data-bad="Hits too early"></span></figcaption>
+                </figure>
+                <figure class="shot" data-row="opus">
+                  <div class="shot-frame" style="background-image:url(assets/why/p01_opus.jpg)"></div>
+                  <figcaption><b>Claude Opus 5.5</b><span class="say" data-bad="Cue ball arrives late"></span></figcaption>
+                </figure>
+              </div>
+
+              <div class="stepper">
+                <button class="round-btn" id="diverge-toggle" type="button" aria-label="Pause">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="ico-pause" d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z"/><path class="ico-play" d="M5 2.8v10.4L13 8z"/></svg>
+                </button>
+                <div class="segmented" role="group" aria-label="Moment in the clip">
+                  <button type="button" data-stop="0" aria-pressed="false">Before</button>
+                  <button type="button" data-stop="13" aria-pressed="false">Impact</button>
+                  <button type="button" data-stop="25" aria-pressed="true">After</button>
+                </div>
+              </div>
+
+              <p class="verdict verdict--bad">
+                <strong>3 of 3</strong>
+                <span>raw coding agents go wrong at the collision</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. 2D motion score does not predict 3D motion score (90 raw runs) -->
+          <article class="why-panel" data-panel="scatter">
+            <h3>Looks right in 2D, fails in 3D</h3>
+            <div class="demo-card card-scatter">
+              <div class="plot" id="plot" role="img"
+                   aria-label="Scatter plot of 90 raw runs on synthetic scenes. Horizontal axis: 2D motion score. Vertical axis: 3D motion score. The two are almost uncorrelated. One billiard scene scores 0.94 in 2D and 0.14 in 3D.">
+                <svg id="plot-svg" aria-hidden="true"></svg>
+                <div class="tip" id="plot-tip" hidden></div>
+              </div>
+              <p class="verdict verdict--bad">
+                <strong><i>r</i> = 0.11</strong>
+                <span>2D vs 3D motion score, 89 raw runs</span>
+              </p>
+              <p class="fact">0 of 188 raw agent logs check whole-sequence motion error.</p>
+            </div>
+          </article>
+
+          <!-- 3. Same backbone with and without AWI (PhysCodeGym p43 / p48) -->
+          <article class="why-panel" data-panel="pair">
+            <h3>Same backbone, grounded by AWI</h3>
+            <div class="pair" id="pair">
+              <div class="pair-head">
+                <div class="segmented" role="group" aria-label="Example clip">
+                  <button type="button" data-clip="cards" aria-pressed="true">Cards</button>
+                  <button type="button" data-clip="flag" aria-pressed="false">Flag</button>
+                </div>
+                <figure class="ref-tile">
+                  <video id="vid-input" muted playsinline preload="metadata" poster="assets/why/p43_input.jpg"></video>
+                  <figcaption>Input</figcaption>
+                </figure>
+              </div>
+
+              <figure class="demo-card pair-card">
+                <video id="vid-raw" muted playsinline preload="metadata" poster="assets/why/p43_raw.jpg"></video>
+                <figcaption>
+                  <span class="who">Raw coding agent</span>
+                  <span class="say say-bad" id="say-raw">Cards skip the fall</span>
+                  <span class="score" id="score-raw">motion 38</span>
+                </figcaption>
+              </figure>
+
+              <figure class="demo-card pair-card pair-card--ours">
+                <video id="vid-ours" muted playsinline preload="metadata" poster="assets/why/p43_ours.jpg"></video>
+                <figcaption>
+                  <span class="who who--ours">4D-agent (Ours)</span>
+                  <span class="say say-good" id="say-ours">Cards tumble past the camera</span>
+                  <span class="score score--ours" id="score-ours">motion 87</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="source-line">
+          Left: PhysCodeGym p01 across three raw coding agents.
+          Middle: 90 synthetic raw runs from 4DCodeBench (<i>r</i> = 0.11 excluding 1 zero-score run; 0.24 across all 90).
+          Right: Claude Opus 5.6 with and without AWI on PhysCodeGym p43 and p48 (motion score out of 100).
+        </p>
       </section>
 
       <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
@@ -155,5 +264,6 @@
   </dialog>
 
   <script defer src="draft.js"></script>
+  <script defer src="components/why_v2.js?v=1"></script>
 </body>
 </html>
