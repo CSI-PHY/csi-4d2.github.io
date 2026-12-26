@@ -1004,7 +1004,7 @@ dialog::backdrop {
 
 /* Editorial TBD highlight (Scale2Act-style crimson bracket markers) */
 .tbd {
-  color: #b83227;
+  color: #c0392b;
   font-weight: 500;
 }
 
