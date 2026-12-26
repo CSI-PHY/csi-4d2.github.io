@@ -130,13 +130,13 @@
       "id": "G_10",
       "label": "G_10",
       "domain": "synthetic",
-      "raw": null,
-      "uf": null,
-      "frames": null,
-      "fps": null,
-      "width": null,
-      "height": null,
-      "rawVideo": false
+      "raw": 0.9339660320032314,
+      "uf": 0.9255426350965203,
+      "frames": 65,
+      "fps": 24.0,
+      "width": 640,
+      "height": 360,
+      "rawVideo": true
     },
     {
       "id": "B_01",

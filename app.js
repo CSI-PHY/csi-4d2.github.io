@@ -406,6 +406,7 @@
       } else {
         parts = [
           el('span', {}, 'UF 首测 ', el('b', {}, f4(firstUf)), mark(0)),
+          ...(key === 'neon4' && first.id === 'G_10' ? [link({ video: first.base + 'uf_r1.mp4' }, '完整首测视频 ↗', '完整首测视频')] : []),
           ...list.map((item, i) => el('span', {}, '复测' + (i + 1) + ' ', el('b', {}, f4(item.overall)), mark(i + 1))),
           ...list.map((item, i) => el('span', {}, '复测' + (i + 1) + '较 Raw ',
             el('b', { class: direction(first.raw, item.overall) }, pp(first.raw, item.overall) + ' pp'))),
@@ -707,7 +708,7 @@
     return { raw: mean('raw'), agent: mean('agent') };
   }
 
-  function renderPublic12({ rows, name, dir, additions, protocol, mixedBudget, subset50, totalScenes, statusNote, videoBase }, extra, isAstra) {
+  function renderPublic12({ rows, name, dir, additions, protocol, mixedBudget, subset50, totalScenes, statusNote, videoBase, subset50Count }, extra, isAstra) {
     const names = { ...extra.scene_titles, PF_09: '四柱挤压', CK_02: '沙堡坍塌', abc_130k_01: '双臂折叠织物' };
     const isSub50 = !!subset50;
     const scenes = isSub50
@@ -742,6 +743,14 @@
           complete || recheckPolicy ? '。' : ' · 未出分场景留空，均值和胜场仅统计已出分的配对。'));
       if (recheckPolicy && !complete) {
         $('#uf-progress').append(' 首测低于 Raw 的场景在复测完成（若仍负分则再测一次，最多 3 次取最高分）后公布。当前统计仅含已公布场景，涨幅和胜率可能偏高。');
+      }
+      if (dir === 'neon4/' && additions) {
+        const target30 = scenes.slice(0, scenes.length - (subset50Count || 0));
+        const ready30 = target30.filter(isPaired).length;
+        if (target30.length === 30) {
+          $('#uf-progress').append(' Target-30 ' + ready30 + ' / ' + target30.length + ' 场' +
+            (ready30 === target30.length ? ' · 全部完成。' : '。'));
+        }
       }
       if (scenes.some(r => r._firstUf != null)) {
         $('#uf-progress').append(' 已附独立复测的场景按较高分计入均值和胜场。');
@@ -1899,7 +1908,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-4139d5b35d81' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-4139d5b35d81' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-d464c275f3f2' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-d464c275f3f2' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       if (key === 'opus56') {
