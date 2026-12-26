@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Figure 1 (Teaser): Input | Diverse 4D Physical Worlds | Executable 4D Reconstruction
+   Self-contained, all selectors prefixed .fig1-*. Inherits the draft.css tokens
+   (--ink, --accent, --sans, --heading) and falls back to the same values.
+
+   Sizing is driven by the figure's own width (container query units), so the
+   same markup holds on the 1256px page, a 1024px tablet, a 760px phone and
+   inside the wider #figure-dialog lightbox without any overflow.
+   ========================================================================== */
+
+.fig1 {
+  --fig1-ink: var(--ink, #20232b);
+  --fig1-body: var(--body, #343b47);
+  --fig1-muted: var(--muted, #68707e);
+  --fig1-accent: var(--accent, #2458d8);
+  --fig1-accent-soft: var(--accent-soft, #edf3ff);
+  --fig1-accent-border: var(--accent-border, #9eb9f6);
+  --fig1-rule: #c5ccd8;
+  --fig1-gap: 0.32em;          /* gap between filmstrip frames */
+  --fig1-tray: 0.3em;          /* padding of the strip tray (shared by both rows) */
+
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+  container-name: fig1;
+  background: #fff;
+  color: var(--fig1-ink);
+  font-family: var(--sans, "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-weight: 400;
+  text-align: center;
+  white-space: normal;
+}
+
+.fig1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.16em;
+  background: #eef0f4;
+}
+
+/* ---------- three-column canvas ---------- */
+.fig1-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5fr) minmax(0, 33fr) minmax(0, 48.5fr);
+  column-gap: 3%;
+  align-items: start;
+  padding: 28px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+@supports (width: 1cqw) {
+  .fig1-grid {
+    column-gap: 3cqw;
+    padding: 2.5cqw 2.5cqw 2.7cqw;
+    font-size: clamp(9px, 1.5cqw, 24px);
+  }
+}
+/* room for the round enlarge button, as in the reference layout */
+.figure-button > .fig1 > .fig1-grid { padding-bottom: calc(2.7cqw + 30px); }
+
+.fig1-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- shared type ---------- */
+.fig1-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65em;
+  font-family: var(--heading, "Manrope", sans-serif);
+  font-size: 1.06em;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--fig1-ink);
+  text-wrap: balance;
+}
+.fig1-title-sub { display: block; }
+.fig1-nowrap { white-space: nowrap; }
+
+/* second line of every panel: one shared band so the first image row lines up */
+.fig1-kicker {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 2.75em;
+  padding-bottom: 0.5em;
+  line-height: 1.22;
+  color: var(--fig1-ink);
+  text-wrap: balance;
+}
+
+/* ---------- left: input ---------- */
+.fig1-input-frames {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55em;
+}
+.fig1-note {
+  margin-top: 0.85em;
+  font-size: 0.8em;
+  line-height: 1.35;
+  color: var(--fig1-muted);
+}
+.fig1-arrow { color: var(--fig1-accent); font-weight: 600; }
+
+/* ---------- middle: breadth, 3 x 2 ---------- */
+.fig1-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0.6em;
+}
+.fig1-col-head {
+  font-size: 0.94em;
+  font-weight: 600;
+  min-height: calc(2.75em / 0.94);
+  padding-bottom: calc(0.5em / 0.94);
+}
+.fig1-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fig1-tile-label {
+  display: block;
+  padding: 0.45em 0 0.75em;
+  font-size: 0.94em;
+  line-height: 1.22;
+  color: var(--fig1-body);
+}
+.fig1-tile:nth-last-child(-n + 3) .fig1-tile-label { padding-bottom: 0; }
+
+/* ---------- right: raw vs ours filmstrips ---------- */
+.fig1-row-label {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: var(--fig1-tray);
+}
+/* the strip tray adds its own top padding: take it off the label so the first
+   frame row sits on the same line as the input and breadth images */
+.fig1-kicker.fig1-row-label {
+  min-height: calc(2.75em - var(--fig1-tray));
+  padding-bottom: calc(0.5em - var(--fig1-tray));
+}
+.fig1-row-label--ours {
+  display: block;
+  margin-top: 0.9em;
+  padding-bottom: 0.5em;
+  line-height: 1.22;
+  font-weight: 700;
+  color: var(--fig1-accent);
+}
+.fig1-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--fig1-gap);
+  padding: var(--fig1-tray);
+  border-radius: 0.36em;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+/* restrained highlight: soft blue tray with a hairline accent outline */
+.fig1-strip--ours {
+  background: var(--fig1-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--fig1-accent-border);
+}
+.fig1-phases {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--fig1-gap);
+  margin-top: 0.75em;
+  padding: 0 var(--fig1-tray);
+}
+.fig1-phases > span {
+  padding-top: 0.5em;
+  border-top: 1px solid var(--fig1-rule);
+  font-size: 0.94em;
+  line-height: 1.22;
+  color: var(--fig1-ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- lightbox copy ---------- */
+#figure-dialog .fig1 {
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 8px;
+}
+
+/* ---------- stacked layout when the figure itself is narrow ---------- */
+@container fig1 (max-width: 759px) {
+  .fig1-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.1em;
+    padding: 4.4cqw 4cqw 4.8cqw;
+    font-size: clamp(11.5px, 3.3cqw, 17px);
+  }
+  .figure-button > .fig1 > .fig1-grid { padding-bottom: calc(4.8cqw + 44px); }
+  .fig1-title { display: block; min-height: 0; }
+  .fig1-title-sub { display: inline; }
+  .fig1-kicker,
+  .fig1-kicker.fig1-row-label { min-height: 0; padding-top: 0.5em; }
+  .fig1-col-head { min-height: 0; padding-top: 0.6em; padding-bottom: 0.5em; }
+  .fig1-input-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em; }
+  .fig1-phases > span { font-size: 0.86em; }
+}
+
+/* ---------- very old engines without container queries ---------- */
+@supports not (container-type: inline-size) {
+  @media (max-width: 820px) {
+    .fig1-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding: 18px 16px 62px; font-size: 13px; }
+    .fig1-title { display: block; min-height: 0; }
+    .fig1-title-sub { display: inline; }
+    .fig1-kicker, .fig1-col-head { min-height: 0; padding-top: 0.5em; }
+    .fig1-input-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}

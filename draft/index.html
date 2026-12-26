@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="draft.css?v=2" />
+  <link rel="stylesheet" href="draft.css?v=3" />
+  <link rel="stylesheet" href="components/figure1.css?v=1" />
+  <link rel="stylesheet" href="components/why_section.css?v=1" />
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 </head>
 <body>
@@ -99,10 +101,259 @@
             Coding agents are increasingly being tasked with turning visual observations of the physical world into executable 4D simulations. Just as strong code generation alone falls short of software engineering without interfaces for repository navigation and test feedback, we posit that turning plausible graphics scripts into faithful 4D world models requires specially-built interfaces that ground discrete programs in continuous visual and physical observations. We investigate how interface design affects the performance of coding agents in 4D world modeling. As a result of this exploration, we introduce 4D-agent: a system that enables coding agents to autonomously reconstruct and simulate dynamic 4D scenes from monocular video. 4D-agent's custom agent-world interface (AWI) significantly enhances an agent's ability to measure spatiotemporal scene structure from video, calibrate physical parameters without slow full renders, and verify edits through decoupled visual-physical diagnostics and regression guardrails. We evaluate 4D-agent on 4DCodeBench, PhysCodeGym, and our newly introduced 4D-bench, achieving <span class="tbd" style="color:#c0392b;font-weight:500;">[state-of-the-art performance across all three benchmarks, with gains of +X.X%, +Y.Y%, and +Z.Z%, respectively]</span>, far exceeding raw coding agents. Finally, we provide insight into how the design of the AWI impacts agents' behavior and performance.
           </p>
         </div>
+
+        <figure class="paper-figure teaser-figure" id="figure-1">
+          <div class="figure-viewport">
+            <button type="button" class="figure-button" data-title="Figure 1: Executable 4D World Modeling with 4D-agent" aria-label="Enlarge Figure 1: Executable 4D World Modeling with 4D-agent">
+              <span class="fig1">
+                <span class="fig1-grid">
+
+                  <!-- Left: input video of the hero scene -->
+                  <span class="fig1-panel fig1-input">
+                    <span class="fig1-title">Input: <span class="fig1-nowrap">Monocular Video</span></span>
+                    <span class="fig1-kicker">Real robot video</span>
+                    <span class="fig1-input-frames">
+                      <img src="assets/fig1/input_1.jpg" width="640" height="360" alt="Input video, start: two robot hands rest beside a plaid cloth on a table" decoding="async" />
+                      <img src="assets/fig1/input_2.jpg" width="640" height="360" alt="Input video, middle: both hands lift the cloth above the table" decoding="async" />
+                      <img src="assets/fig1/input_3.jpg" width="640" height="360" alt="Input video, end: the cloth lies folded on the table" decoding="async" />
+                    </span>
+                    <span class="fig1-note">Observed video <span class="fig1-arrow">→</span> <span class="fig1-nowrap">Executable 4D code</span></span>
+                  </span>
+
+                  <!-- Middle: breadth of reconstructed worlds, 3 columns x 2 rows -->
+                  <span class="fig1-panel fig1-breadth">
+                    <span class="fig1-title">Diverse 4D Physical Worlds</span>
+                    <span class="fig1-tiles">
+                      <span class="fig1-kicker fig1-col-head">Rigid &amp; Fracture</span>
+                      <span class="fig1-kicker fig1-col-head">Articulated &amp; Robotics</span>
+                      <span class="fig1-kicker fig1-col-head">Deformation &amp; Fluids</span>
+
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_cookie.jpg" width="432" height="360" alt="4D-agent reconstruction: a cookie snaps in two inside a cardboard box" decoding="async" />
+                        <span class="fig1-tile-label">Cookie fracture</span>
+                      </span>
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_shoelace.jpg" width="432" height="360" alt="4D-agent reconstruction: two robot grippers pull the laces of a sneaker" decoding="async" />
+                        <span class="fig1-tile-label">Shoelace tying</span>
+                      </span>
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_press.jpg" width="432" height="360" alt="4D-agent reconstruction: a hydraulic press squashes a neon ball" decoding="async" />
+                        <span class="fig1-tile-label">Hydraulic press</span>
+                      </span>
+
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_tray.jpg" width="432" height="360" alt="4D-agent reconstruction: a wooden ball rolls around a round tray" decoding="async" />
+                        <span class="fig1-tile-label">Ball in tray</span>
+                      </span>
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_fork.jpg" width="432" height="360" alt="4D-agent reconstruction: a robot arm lifts a cucumber slice with a fork" decoding="async" />
+                        <span class="fig1-tile-label">Fork pickup</span>
+                      </span>
+                      <span class="fig1-tile">
+                        <img src="assets/fig1/breadth_pour.jpg" width="432" height="360" alt="4D-agent reconstruction: red liquid overflows a glass and spreads across a tray" decoding="async" />
+                        <span class="fig1-tile-label">Liquid pouring</span>
+                      </span>
+                    </span>
+                  </span>
+
+                  <!-- Right: visual proof on the hero scene, same five timestamps in both rows -->
+                  <span class="fig1-panel fig1-proof">
+                    <span class="fig1-title">Executable 4D Reconstruction <span class="fig1-title-sub">(Bimanual Cloth Folding)</span></span>
+                    <span class="fig1-kicker fig1-row-label">Raw Coding Agent</span>
+                    <span class="fig1-strip">
+                      <img src="assets/fig1/hero_raw_1.jpg" width="420" height="360" alt="Raw coding agent, approach" decoding="async" />
+                      <img src="assets/fig1/hero_raw_2.jpg" width="420" height="360" alt="Raw coding agent, grasp: the hands rest on the table away from the cloth" decoding="async" />
+                      <img src="assets/fig1/hero_raw_3.jpg" width="420" height="360" alt="Raw coding agent, lift" decoding="async" />
+                      <img src="assets/fig1/hero_raw_4.jpg" width="420" height="360" alt="Raw coding agent, spread" decoding="async" />
+                      <img src="assets/fig1/hero_raw_5.jpg" width="420" height="360" alt="Raw coding agent, fold: the cloth stays flat" decoding="async" />
+                    </span>
+                    <span class="fig1-row-label fig1-row-label--ours">4D-agent (Ours)</span>
+                    <span class="fig1-strip fig1-strip--ours">
+                      <img src="assets/fig1/hero_ours_1.jpg" width="420" height="360" alt="4D-agent, approach" decoding="async" />
+                      <img src="assets/fig1/hero_ours_2.jpg" width="420" height="360" alt="4D-agent, grasp: both hands pinch the near corners of the cloth" decoding="async" />
+                      <img src="assets/fig1/hero_ours_3.jpg" width="420" height="360" alt="4D-agent, lift" decoding="async" />
+                      <img src="assets/fig1/hero_ours_4.jpg" width="420" height="360" alt="4D-agent, spread" decoding="async" />
+                      <img src="assets/fig1/hero_ours_5.jpg" width="420" height="360" alt="4D-agent, fold: the cloth lies crumpled in a fold as in the input" decoding="async" />
+                    </span>
+                    <span class="fig1-phases" aria-hidden="true">
+                      <span>Approach</span>
+                      <span>Grasp</span>
+                      <span>Lift</span>
+                      <span>Spread</span>
+                      <span>Fold</span>
+                    </span>
+                  </span>
+
+                </span>
+              </span>
+              <span class="enlarge-label" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+          <figcaption>
+            <strong>Executable 4D World Modeling with 4D-agent.</strong>
+            From a single monocular video, 4D-agent uses an agent-world interface (AWI) to write simulation code that re-executes the observed scene. Its reconstructions on 4DCodeBench and PhysCodeGym span rigid contact and fracture, articulated robot manipulation, and deformation and fluids. On a real bimanual cloth-folding video, a raw coding agent drifts in camera viewpoint, arm pose, and cloth shape, while 4D-agent stays aligned with the input from approach to fold.
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="article-section why-section blank-section" id="why-4d-agent" aria-labelledby="why-heading">
+      <section class="article-section why-section" id="why-4d-agent" aria-labelledby="why-heading">
         <h2 id="why-heading">Why 4D-agent?</h2>
+        <p class="prose">Frontier coding agents can build software and animate convincing 3D scenes from scratch. Even strong models struggle to recover motion from monocular video in a bare terminal. The Agent-World Interface (AWI) lets <span class="why-name">4D-agent</span> measure motion, calibrate physics, and catch regressions after each edit.</p>
+
+        <div class="why-grid">
+          <div class="why-panel">
+            <h3>Systematic gaps across raw agents</h3>
+            <div class="demo-card why-matrix">
+              <table title="4DCodeBench raw scores. Red marks the lowest score in each row." aria-label="4DCodeBench raw scores. Red marks the lowest score in each row.">
+                <thead>
+                  <tr><th scope="col">Raw</th><th scope="col">Astra</th><th scope="col">Neon 4</th><th scope="col">Opus 5.5</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-scene="piq_11" data-note="Marking the tube static raised Astra’s score to 0.8506.">
+                    <th scope="row">Labels</th>
+                    <td><button type="button" class="why-cell why-low" aria-pressed="true" aria-label="piq_11, Astra, raw score 0.6997">
+                      <img src="assets/why/piq_11-astra.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6997</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="piq_11, Neon 4, raw score 0.7240">
+                      <img src="assets/why/piq_11-neon4.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.7240</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="piq_11, Opus 5.5, raw score 0.7207">
+                      <img src="assets/why/piq_11-opus55.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.7207</span>
+                    </button></td>
+                  </tr>
+                  <tr data-scene="robo360_05" data-note="A side view revealed a +0.11 m height offset.">
+                    <th scope="row">Depth</th>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="robo360_05, Astra, raw score 0.7565">
+                      <img src="../assets/videos/public12/robo360_05/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.7565</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="robo360_05, Neon 4, raw score 0.7387">
+                      <img src="../assets/videos/public12/neon4/robo360_05/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.7387</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell why-low" aria-pressed="false" aria-label="robo360_05, Opus 5.5, raw score 0.6876">
+                      <img src="../assets/videos/public12/opus55/robo360_05/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6876</span>
+                    </button></td>
+                  </tr>
+                  <tr data-scene="B_24" data-note="Astra scored 0.9833 on looks but 0.1442 on 3D motion.">
+                    <th scope="row">Motion</th>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="B_24, Astra, raw score 0.6781">
+                      <img src="../assets/videos/public12/B_24/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6781</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell why-low" aria-pressed="false" aria-label="B_24, Neon 4, raw score 0.5573">
+                      <img src="../assets/videos/public12/neon4/B_24/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.5573</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="B_24, Opus 5.5, raw score 0.8673">
+                      <img src="../assets/videos/public12/opus55/B_24/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.8673</span>
+                    </button></td>
+                  </tr>
+                  <tr data-scene="CK_04" data-note="Eight evenly spaced frames missed all three impacts.">
+                    <th scope="row">Timing</th>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="CK_04, Astra, raw score 0.8705">
+                      <img src="../assets/videos/public12/CK_04/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.8705</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="CK_04, Neon 4, raw score 0.9432">
+                      <img src="../assets/videos/public12/neon4/CK_04/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.9432</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell why-low" aria-pressed="false" aria-label="CK_04, Opus 5.5, raw score 0.8658">
+                      <img src="../assets/videos/public12/opus55/CK_04/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.8658</span>
+                    </button></td>
+                  </tr>
+                  <tr data-scene="t_rex_02" data-note="Astra gained in 2D motion but lost in appearance.">
+                    <th scope="row">Edits</th>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="t_rex_02, Astra, raw score 0.6073">
+                      <img src="../assets/videos/public12/t_rex_02/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6073</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell" aria-pressed="false" aria-label="t_rex_02, Neon 4, raw score 0.6585">
+                      <img src="../assets/videos/public12/neon4/t_rex_02/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6585</span>
+                    </button></td>
+                    <td><button type="button" class="why-cell why-low" aria-pressed="false" aria-label="t_rex_02, Opus 5.5, raw score 0.6039">
+                      <img src="../assets/videos/public12/opus55/t_rex_02/raw.jpg" loading="lazy" decoding="async" alt="" />
+                      <span>0.6039</span>
+                    </button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="card-controls why-steps">
+                <button type="button" class="why-toggle" aria-label="Play diagnostics"></button>
+                <input class="card-seek" type="range" min="1" max="5" value="1" aria-label="Diagnostic row" />
+                <button type="button" class="why-expand" aria-label="Enlarge score matrix"></button>
+              </div>
+              <p class="why-note" aria-live="off"><b>piq_11</b> Marking the tube static raised Astra’s score to 0.8506.</p>
+              <p class="card-body combination-count" title="Mean full build time across nine scenes, excluding GPU queue time">5 systemic gaps · 5.4 min / full build</p>
+            </div>
+          </div>
+
+          <div class="why-panel why-pair">
+            <h3>Forward synthesis ≠ inverse grounding</h3>
+            <div class="demo-card why-grounding">
+              <svg class="why-diagram" viewBox="0 0 360 108" role="img" aria-label="A text prompt allows many plausible paths. A video specifies one observed target that a plausible reconstruction can miss.">
+                <path stroke="var(--line)" d="M180 12v84" />
+                <g fill="currentColor" text-anchor="middle" font-size="15" font-weight="600">
+                  <text x="90" y="22">Text → 4D</text>
+                  <text x="270" y="22">Video → 4D</text>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="28" y="45" width="25" height="22" rx="3" />
+                  <path d="M34 51h13m-13 5h13m-13 5h7" />
+                  <rect x="208" y="45" width="29" height="22" rx="3" />
+                  <path d="M220 51l7 5-7 5Z" fill="currentColor" />
+                  <g stroke="#73808e">
+                    <path d="M61 56h58m-5-4 5 4-5 4M61 56c28 0 27-18 58-18m-5-4 5 4-5 4M61 56c28 0 27 18 58 18m-5-4 5 4-5 4" />
+                    <path d="M246 56h70" stroke-dasharray="3 5" />
+                    <circle cx="316" cy="56" r="10" />
+                    <circle cx="316" cy="56" r="3" fill="#73808e" />
+                  </g>
+                  <g stroke="#52804c" fill="#f1f7ed">
+                    <circle cx="132" cy="38" r="5" /><circle cx="132" cy="56" r="5" /><circle cx="132" cy="74" r="5" />
+                  </g>
+                  <path d="M246 56c24 0 27-20 54-20m-5-4 5 4-5 4m14-9 10 10m0-10-10 10" stroke="#b34b40" />
+                </g>
+                <g text-anchor="middle" font-size="14" font-weight="500">
+                  <text x="90" y="98" fill="#47753f">Plausible ✓</text>
+                  <text x="270" y="98" fill="#ac4239">Faithful ✗</text>
+                </g>
+              </svg>
+              <div class="card-media why-media">
+                <video muted loop playsinline preload="none" aria-label="Observed billiard break" poster="../assets/videos/public12/B_24/input.jpg" src="../assets/videos/public12/B_24/input.mp4"></video>
+                <span class="why-tag">Observed Video</span>
+              </div>
+              <div class="card-media why-media">
+                <video muted loop playsinline preload="none" aria-label="Billiard break reconstructed by raw GPT-6 Astra" poster="../assets/videos/public12/B_24/raw.jpg" src="../assets/videos/public12/B_24/raw.mp4"></video>
+                <span class="why-tag">Raw Coding Agent · Astra</span>
+              </div>
+              <p class="card-body why-mismatch">Watch the balls diverge after the break.<span>Appearance <b>0.9833</b> · 3D motion <b>0.1442</b></span></p>
+            </div>
+          </div>
+
+          <div class="why-panel why-pair" role="group" aria-label="PhysCodeGym p48, flag motion, Claude Opus 5.6. Scores are S_mot.">
+            <h3>Same backbone, different interface</h3>
+            <figure class="demo-card why-rl-example">
+              <div class="card-media why-media">
+                <video muted loop playsinline preload="none" aria-label="Raw flag reconstruction, no motion detected" poster="../assets/videos/physcodegym/p48/opus56-raw.jpg" src="../assets/videos/physcodegym/p48/opus56-raw.mp4"></video>
+              </div>
+              <figcaption class="card-body">Raw Coding Agent (Opus 5.6, 0.0000)<small>Flag motion falls below detection.</small></figcaption>
+            </figure>
+            <figure class="demo-card ours-video why-rl-example">
+              <div class="card-media why-media">
+                <video muted loop playsinline preload="none" aria-label="Flag reconstructed by 4D-agent on the same model" poster="../assets/videos/physcodegym/p48/opus56-rc2.jpg" src="../assets/videos/physcodegym/p48/opus56-rc2.mp4"></video>
+              </div>
+              <figcaption class="card-body">4D-agent (Ours · +AWI, 0.5023)<small>PhysCodeGym · Flag motion · S<sub>mot</sub></small></figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
 
       <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
@@ -154,6 +405,7 @@
     </div>
   </dialog>
 
-  <script defer src="draft.js"></script>
+  <script defer src="draft.js?v=3"></script>
+  <script defer src="components/why_section.js?v=1"></script>
 </body>
 </html>
