@@ -138,10 +138,10 @@
                 <svg id="wv-tl-svg" role="img"></svg>
               </div>
               <p class="wv-tl-legend">
-                <span class="on-raw"><i class="wv-sw wv-sw--miss"><svg class="wv-ic"><use href="#wv-i-cross"/></svg></i>impact not sampled</span>
-                <span class="on-raw"><i class="wv-sw wv-sw--blind"></i>92 of 100 frames unseen</span>
-                <span class="on-awi"><i class="wv-sw wv-sw--hit"><svg class="wv-ic"><use href="#wv-i-check"/></svg></i>impact sampled</span>
-                <span class="on-awi"><i class="wv-sw wv-sw--seen"></i>all 100 frames tracked</span>
+                <span class="on-raw"><i class="wv-sw wv-sw--miss"><svg class="wv-ic"><use href="#wv-i-cross"/></svg></i>event not sampled</span>
+                <span class="on-raw"><i class="wv-sw wv-sw--blind"></i>122 of 130 frames unseen</span>
+                <span class="on-awi"><i class="wv-sw wv-sw--hit"><svg class="wv-ic"><use href="#wv-i-check"/></svg></i>event sampled</span>
+                <span class="on-awi"><i class="wv-sw wv-sw--seen"></i>all 130 frames tracked</span>
               </p>
 
               <div class="wv-ctl">
@@ -153,9 +153,9 @@
 
               <div class="wv-verdict" aria-live="polite">
                 <strong class="on-raw">0 of 3</strong>
-                <span class="on-raw">impacts near 8 uniform frames</span>
+                <span class="on-raw">strike events near 8 uniform frames</span>
                 <strong class="on-awi">3 of 3</strong>
-                <span class="on-awi">estimated impacts sampled in 8 frames</span>
+                <span class="on-awi">strike events sampled in 8 frames</span>
               </div>
               <p class="wv-fact on-raw"><b>~14%</b> median frames inspected across 20 raw runs</p>
               <p class="wv-fact wv-fact--awi on-awi"><b>100%</b> of frames tracked before selecting 8 views</p>
@@ -269,17 +269,17 @@
         </div>
 
         <p class="wv-source">
-          Worked examples: CK_04 and B_24, synthetic scenes from 4DCodeBench. Counts: 20 raw-baseline transcripts on synthetic scenes,
+          Worked examples: B_03, CK_04, and B_24, synthetic scenes from 4DCodeBench. Counts: 20 raw-baseline transcripts on synthetic scenes,
           188 GPT-6 Astra raw logs, and 19 Claude Opus 5.6 raw runs on PhysCodeGym. Build time is a 9-scene mean, and the fit covers one motion segment, not a whole run.
         </p>
         <details class="wv-details">
           <summary>Data provenance &amp; methodological notes</summary>
           <div class="wv-details-body">
-            <p><b>Measure.</b> CK_04 has 100 frames. The impact times (frames 9.31, 24.56, 52.01) are estimated by AWI tracking.
-              The third is a lateral impact, so its height on the plot is interpolated between two fitted segments.
-              An impact counts as sampled when a shown frame lies within one frame of it. The uniform set is a simulated control at the same
-              8-frame budget; its nearest frames are 4.7, 3.4 and 5.0 frames away. The event-guided set is what the agent viewed with AWI,
-              picked from those same events (0.3, 0.4 and 0.0 frames away), so 3 of 3 is not an independent detection rate.
+            <p><b>Measure.</b> B_03 (bowling strike) has 130 frames at 24 fps. The curve plots measured Farneback optical-flow speed (mean of top-3% active pixels on the lane crop) across all 130 frames, peaking at frame 21.
+              The three marked strike events (frames 21.0, 30.9, and 44.4) come directly from AWI temporal-events output (E2 MERGE, E4 IMPACT, and E7 CONTACT).
+              An event counts as sampled when a shown frame lies within one frame of it. Under 8 uniform frames (0, 18, 37, 55, 74, 92, 111, 129),
+              the nearest frames are 3.0, 6.1, and 7.4 frames away (0 of 3 sampled, with 4 of 8 frames spent on the static tail f74 to f129).
+              The event-guided set (0, 21, 24, 27, 31, 35, 44, 129) is an illustrative 8-frame allocation anchored on those AWI events (0.0, 0.1, and 0.4 frames away), so 3 of 3 is not an independent detection rate.
               ~14% is the median share of frames viewed in 20 raw-baseline transcripts on synthetic scenes (median 21.5 frames per video).
               Separately, a 200-scene dependency audit found 72 of 185 clear interactions coded as independent clocks; across 57 synthetic scenes,
               runs with linked interactions scored 15.4 points higher on 3D motion (95% interval 8.0 to 23.9). That is an association across

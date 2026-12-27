@@ -58,49 +58,43 @@
   });
 
   /* ======================= 01 · sparse frames ======================= */
-  /* csi-4d2.github.io/data/page_extra.json:145-157 (ck04_motion), copied as is.
-     Segment = [first frame, last frame, a, b, c]; pixel y of the cookie = a t^2 + b t + c. */
-  const CK = {
-    frames: 100,
-    segments: [
-      [0, 9, 0.323997, 1.25111, 176.469681],
-      [10, 24, 0.32338, -11.144697, 291.922742],
-      [25, 35, 0.342194, -20.266129, 504.624198],
-      [37, 51, -0.033434, 4.518243, 99.723291],
-      [53, 75, 0.031777, -4.378204, 386.859058],
-      [76, 99, -0.002874, 0.754967, 195.839227],
-    ],
-    impacts: [9.31, 24.56, 52.01],
-    lateral: [false, false, true],   // page_extra.json:106, E5 is a lateral impact
-    uniform: [0, 14, 28, 42, 57, 71, 85, 99],
-    chosen: [0, 9, 17, 25, 35, 52, 70, 99],
+  /* B_03 (bowling strike, 4DCodeBench, 130 frames at 24 fps).
+     flow[t] = Farneback optical-flow speed (mean of top-3% active pixels, px/frame on 240x180 lane crop).
+     impacts = real AWI temporal-events output from t1/meta.json: E2 MERGE (21.0), E4 IMPACT (30.92), E7 CONTACT (44.39). */
+  const B03 = {
+    frames: 130,
+    flow: [0.0,0.46,0.22,0.09,0.09,0.14,0.1,0.07,0.09,0.06,0.08,0.09,0.09,0.15,0.07,0.08,0.09,4.58,8.91,19.42,18.95,21.82,15.61,13.49,12.13,9.56,9.21,8.74,7.24,6.15,8.3,7.31,8.08,5.8,3.83,4.53,2.18,2.12,2.76,2.42,2.82,2.78,1.75,1.55,1.47,1.52,1.58,1.58,1.63,1.51,1.51,1.14,1.44,1.5,1.63,1.94,2.72,3.54,5.88,2.91,2.53,2.02,0.94,1.0,1.63,1.9,1.72,1.59,1.34,0.81,0.44,0.82,0.81,1.07,1.23,1.1,0.85,0.68,0.27,0.47,0.7,0.9,1.12,0.95,0.67,0.3,0.36,0.71,0.8,1.06,0.87,0.69,0.41,0.18,0.42,0.55,0.79,0.94,0.89,0.63,0.41,0.24,0.44,0.66,0.8,0.79,0.62,0.45,0.24,0.22,0.4,0.65,0.8,0.75,0.65,0.5,0.34,0.34,0.5,0.65,0.71,0.69,0.46,0.34,0.16,0.28,0.47,0.68,0.7,0.59],
+    impacts: [21.0, 30.92, 44.39],
+    names: ['Strike', 'Rebound', 'Landing'],
+    codes: ['E2 MERGE', 'E4 IMPACT', 'E7 CONTACT'],
+    uniform: [0, 18, 37, 55, 74, 92, 111, 129],
+    idleRaw: [false, false, false, false, true, true, true, true],
+    chosen: [0, 21, 24, 27, 31, 35, 44, 129],
   };
   const HIT_TOL = 1; // frames; page_extra.json:163 hit_tol_frames
-  /* Same reading as csi-4d2.github.io/app.js motionAt: fitted inside a segment, linear across the gaps. */
   const at = (t) => {
-    const s = CK.segments.find((q) => t >= q[0] && t <= q[1]);
-    if (s) return s[2] * t * t + s[3] * t + s[4];
-    const p = [...CK.segments].reverse().find((q) => q[1] < t);
-    const n = CK.segments.find((q) => q[0] > t);
-    const a = at(p[1]), b = at(n[0]);
-    return a + (b - a) * (t - p[1]) / (n[0] - p[1]);
+    const i = Math.max(0, Math.min(B03.frames - 1, Math.floor(t)));
+    const j = Math.min(B03.frames - 1, i + 1);
+    const a = t - i;
+    return B03.flow[i] + (B03.flow[j] - B03.flow[i]) * a;
   };
-  const isHit = (f) => CK.impacts.some((q) => Math.abs(q - f) < HIT_TOL);
+  const hitIndex = (f) => B03.impacts.findIndex((q) => Math.abs(q - f) < HIT_TOL);
+  const isHit = (f) => hitIndex(f) >= 0;
   const nearest = (frames, q) => Math.min(...frames.map((f) => Math.abs(f - q)));
   const pad3 = (n) => String(n).padStart(3, '0');
 
   const measure = $('#wv-measure');
   const sheet = $('#wv-sheet');
-  const thumbs = CK.uniform.map((fRaw, i) => {
-    const fAwi = CK.chosen[i];
+  const thumbs = B03.uniform.map((fRaw, i) => {
+    const fAwi = B03.chosen[i];
+    const hIdx = hitIndex(fAwi);
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'wv-thumb' + (isHit(fAwi) ? ' is-hit' : '');
-    const hitNo = CK.chosen.slice(0, i + 1).filter(isHit).length;
+    b.className = 'wv-thumb' + (hIdx >= 0 ? ' is-hit' : '') + (B03.idleRaw[i] ? ' is-idle' : '');
     b.innerHTML =
-      `<img data-for="raw" src="${ASSET}ck04_f${pad3(fRaw)}.jpg" alt="" width="240" height="180" />` +
-      `<img data-for="awi" src="${ASSET}ck04_f${pad3(fAwi)}.jpg" alt="" width="240" height="180" />` +
-      (isHit(fAwi) ? `<span class="wv-hit"><span class="wv-hit-full">Impact ${hitNo}</span><span class="wv-hit-short">#${hitNo}</span></span>` : '') +
+      `<img data-for="raw" src="${ASSET}b03_f${pad3(fRaw)}.jpg" alt="" width="360" height="270" />` +
+      `<img data-for="awi" src="${ASSET}b03_f${pad3(fAwi)}.jpg" alt="" width="360" height="270" />` +
+      (hIdx >= 0 ? `<span class="wv-hit"><span class="wv-hit-full">${B03.names[hIdx]}</span><span class="wv-hit-short">#${hIdx + 1}</span></span>` : '') +
       `<span class="wv-fno on-raw">f${fRaw}</span><span class="wv-fno on-awi">f${fAwi}</span>`;
     sheet.append(b);
     return b;
@@ -108,9 +102,10 @@
   function labelThumbs() {
     const awi = measure.dataset.mode === 'awi';
     thumbs.forEach((b, i) => {
-      const f = (awi ? CK.chosen : CK.uniform)[i];
-      const k = CK.impacts.findIndex((q) => Math.abs(q - f) < HIT_TOL);
-      b.setAttribute('aria-label', `Shown frame ${i + 1} of 8: frame ${f}` + (awi && k >= 0 ? `, at impact ${k + 1}${CK.lateral[k] ? ' (lateral)' : ''}` : ''));
+      const f = (awi ? B03.chosen : B03.uniform)[i];
+      const k = hitIndex(f);
+      b.setAttribute('aria-label', `Shown frame ${i + 1} of 8: frame ${f}` +
+        (awi && k >= 0 ? `, at ${B03.names[k].toLowerCase()} (${B03.codes[k]})` : (!awi && B03.idleRaw[i] ? ', static tail' : '')));
     });
   }
 
@@ -123,39 +118,39 @@
     cancelTl();
     tlSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     tlSvg.replaceChildren();
-    const L = 7, R = 7, barH = 12;
-    const barY = H - 14 - barH, curveTop = 34, curveBot = barY - 14;
-    const X = (t) => L + (t / (CK.frames - 1)) * (W - L - R);
-    const Y = (v) => curveTop + ((v - 174) / (246 - 174)) * (curveBot - curveTop);
+    const L = 7, R = 7, barH = 12, MAX_V = 23.0;
+    const barY = H - 14 - barH, curveTop = 30, curveBot = barY - 10;
+    const X = (t) => L + (t / (B03.frames - 1)) * (W - L - R);
+    const Y = (v) => curveBot - (Math.min(MAX_V, Math.max(0, v)) / MAX_V) * (curveBot - curveTop);
 
     const defs = sv('defs');
     const pat = sv('pattern', { id: 'wv-hatch', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
     pat.append(sv('rect', { width: 5, height: 5, fill: '#f3f4f6' }), sv('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: '#d1d5db', 'stroke-width': 2 }));
     defs.append(pat);
     tlSvg.append(defs,
+      sv('rect', { class: 'tl-gap', x: X(18).toFixed(1), y: curveTop - 4, width: (X(37) - X(18)).toFixed(1), height: (barY - curveTop + 4).toFixed(1), rx: 3 }),
       sv('rect', { class: 'tl-blind', x: L - 4, y: barY, width: W - L - R + 8, height: barH, rx: 3, fill: 'url(#wv-hatch)' }),
       sv('rect', { class: 'tl-seen', x: L - 4, y: barY, width: W - L - R + 8, height: barH, rx: 3 }),
-      sv('text', { class: 'tl-axis', x: W - R, y: curveTop - 2, 'text-anchor': 'end' }, 'cookie height'),
+      sv('text', { class: 'tl-axis', x: W - R, y: curveTop - 2, 'text-anchor': 'end' }, 'motion speed'),
       sv('text', { class: 'tl-axis', x: L - 4, y: H - 1 }, 'frame 0'),
-      sv('text', { class: 'tl-axis', x: X(50), y: H - 1, 'text-anchor': 'middle' }, '50'),
-      sv('text', { class: 'tl-axis', x: W - R + 4, y: H - 1, 'text-anchor': 'end' }, '99'));
-    const marks = CK.impacts.map((t, k) => {
+      sv('text', { class: 'tl-axis', x: X(65), y: H - 1, 'text-anchor': 'middle' }, '65'),
+      sv('text', { class: 'tl-axis', x: W - R + 4, y: H - 1, 'text-anchor': 'end' }, '129'));
+    let dLine = '';
+    for (let t = 0; t < B03.frames; t += 1) dLine += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(B03.flow[t]).toFixed(1);
+    const dArea = `${dLine}L${X(B03.frames - 1).toFixed(1)} ${curveBot.toFixed(1)}L${X(0).toFixed(1)} ${curveBot.toFixed(1)}Z`;
+    tlSvg.append(sv('path', { class: 'tl-area', d: dArea }), sv('path', { class: 'tl-curve', d: dLine }));
+
+    const marks = B03.impacts.map((t) => {
       const g = sv('g', { transform: `translate(${X(t).toFixed(2)} 9)` });
       const title = sv('title'), glyph = sv('path', { class: 'tl-mark-glyph' });
       g.append(title, sv('circle', { class: 'tl-mark', r: 6.5 }), glyph);
       tlSvg.append(sv('line', { class: 'tl-imp', x1: X(t), x2: X(t), y1: 16, y2: barY + barH }), g);
-      if (CK.lateral[k]) tlSvg.append(sv('text', { class: 'tl-note', x: X(t) + 10, y: 12.5 }, 'lateral'));
       return { title, glyph };
-    });
-    CK.segments.forEach((s) => {
-      let d = '';
-      for (let t = s[0]; t <= s[1]; t += 0.5) d += (d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(at(t)).toFixed(1);
-      tlSvg.append(sv('path', { class: 'tl-curve', d }));
     });
     const guide = sv('line', { class: 'tl-guide', y1: 20, y2: barY + barH });
     tlSvg.append(guide);
-    const ticks = CK.uniform.map(() => { const r = sv('rect', { class: 'tl-tick', y: barY - 2, width: 3, height: barH + 4, rx: 1.5 }); tlSvg.append(r); return r; });
-    const dots = CK.uniform.map((_, i) => {
+    const ticks = B03.uniform.map(() => { const r = sv('rect', { class: 'tl-tick', y: barY - 2, width: 3, height: barH + 4, rx: 1.5 }); tlSvg.append(r); return r; });
+    const dots = B03.uniform.map((_, i) => {
       const c = sv('circle', { class: 'tl-dot', r: 4.5 });
       c.addEventListener('pointerenter', () => setActive(i));
       c.addEventListener('pointerleave', () => setActive(pinned));
@@ -178,7 +173,7 @@
   function paintTimeline(animate) {
     if (!tl) return;
     const awi = measure.dataset.mode === 'awi';
-    const fr = awi ? CK.chosen : CK.uniform;
+    const fr = awi ? B03.chosen : B03.uniform;
     const to = fr.map((f) => ({ x: tl.X(f), y: tl.Y(at(f)) }));
     cancelTl();
     if (animate && tl.pos) {
@@ -186,14 +181,14 @@
       cancelTl = tween(520, (e) => placeDots(to.map((p, i) => ({ x: from[i].x + (p.x - from[i].x) * e, y: from[i].y + (p.y - from[i].y) * e }))));
     } else placeDots(to);
     fr.forEach((f, i) => tl.dots[i].classList.toggle('is-hit', isHit(f)));
-    CK.impacts.forEach((q, k) => {
+    B03.impacts.forEach((q, k) => {
       const gap = nearest(fr, q), got = gap < HIT_TOL;
       tl.marks[k].glyph.setAttribute('d', got ? CHECK : CROSS);
-      tl.marks[k].title.textContent = `Impact ${k + 1} near frame ${q.toFixed(1)}${CK.lateral[k] ? ' (lateral, height interpolated between fitted segments)' : ''}: ` +
+      tl.marks[k].title.textContent = `${B03.names[k]} (${B03.codes[k]}) near frame ${q.toFixed(1)}: ` +
         (got ? `sampled, nearest shown frame is ${gap.toFixed(1)} frames away` : `not sampled, nearest shown frame is ${gap.toFixed(1)} frames away`);
     });
-    const caught = CK.impacts.filter((q) => nearest(fr, q) < HIT_TOL).length;
-    tlSvg.setAttribute('aria-label', `Cookie height over 100 frames of CK_04 with 3 estimated impacts. ${awi ? 'Event-guided' : 'Uniform'} sampling shows frames ${fr.join(', ')} and samples ${caught} of 3 impacts.`);
+    const caught = B03.impacts.filter((q) => nearest(fr, q) < HIT_TOL).length;
+    tlSvg.setAttribute('aria-label', `Measured motion speed over 130 frames of B_03 bowling strike with 3 AWI collision events. ${awi ? 'Event-guided' : 'Uniform'} sampling shows frames ${fr.join(', ')} and samples ${caught} of 3 events.`);
     paintActive();
     labelThumbs();
   }
