@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="draft.css?v=2" />
+  <link rel="stylesheet" href="draft.css?v=3" />
   <link rel="stylesheet" href="components/why_v3.css?v=1" />
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 </head>
@@ -314,8 +314,158 @@
         <h2 id="method-heading">Method</h2>
       </section>
 
-      <section class="article-section experiments-section blank-section" id="experiments" aria-labelledby="experiments-heading">
+      <section class="article-section experiments-section" id="experiments" aria-labelledby="experiments-heading">
         <h2 id="experiments-heading">Experiments</h2>
+
+        <div class="exp-block" id="results-4dcodebench">
+          <div class="exp-subhead">
+            <h3 id="results-4dcodebench-heading">Results on 4DCodeBench</h3>
+            <span class="exp-scope-pill">200 scenes · 100 Real / 100 Synthetic</span>
+          </div>
+          <p class="exp-caption">
+            Quantitative comparison on all 200 scenes of 4DCodeBench across the five official reconstruction metric families and the Overall score (<span aria-hidden="true">&uarr;</span> higher is better).
+          </p>
+
+          <div class="bench-card">
+            <div class="bench-table-wrap" role="region" aria-labelledby="results-4dcodebench-heading" tabindex="0">
+              <table class="bench-table">
+                <thead>
+                  <tr class="bench-head-groups">
+                    <th scope="col" rowspan="2" class="col-method">Method</th>
+                    <th scope="col" rowspan="2" class="col-harness">Harness</th>
+                    <th scope="col" class="col-group"><span class="bench-grp">All</span></th>
+                    <th scope="col" class="col-group"><span class="bench-grp">Mixed</span></th>
+                    <th scope="col" class="col-group"><span class="bench-grp">Real</span></th>
+                    <th scope="colgroup" colspan="2" class="col-group"><span class="bench-grp">Synthetic</span></th>
+                    <th scope="col" rowspan="2" class="col-overall">Overall<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                  </tr>
+                  <tr class="bench-head-metrics">
+                    <th scope="col" class="col-num">Perceptual<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                    <th scope="col" class="col-num">2D Dyn.<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                    <th scope="col" class="col-num">2.5D Geo.<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                    <th scope="col" class="col-num">3D Geo.<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                    <th scope="col" class="col-num">3D Dyn.<span class="metric-arrow" aria-hidden="true">&uarr;</span></th>
+                  </tr>
+                </thead>
+                <tbody class="bench-group">
+                  <tr>
+                    <th scope="row" class="col-method">GPT-6 Astra [Max]<sup>&dagger;</sup></th>
+                    <td class="col-harness">Codex</td>
+                    <td class="col-num">0.9062</td>
+                    <td class="col-num">0.5996</td>
+                    <td class="col-num">0.7911</td>
+                    <td class="col-num">0.9222</td>
+                    <td class="col-num">0.7349</td>
+                    <td class="col-overall">0.7908</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">Claude Opus 5.5 [High]<sup>&dagger;</sup></th>
+                    <td class="col-harness">Claude Code</td>
+                    <td class="col-num">0.8821</td>
+                    <td class="col-num">0.5560</td>
+                    <td class="col-num">0.7710</td>
+                    <td class="col-num">0.9371</td>
+                    <td class="col-num">0.7459</td>
+                    <td class="col-overall">0.7784</td>
+                  </tr>
+                </tbody>
+                <tbody class="bench-group">
+                  <tr>
+                    <th scope="row" class="col-method">GPT-6 Astra [Max]<sup>&ddagger;</sup></th>
+                    <td class="col-harness">Codex</td>
+                    <td class="col-num">0.9067</td>
+                    <td class="col-num">0.5998</td>
+                    <td class="col-num">0.7873</td>
+                    <td class="col-num">0.9380</td>
+                    <td class="col-num">0.7279</td>
+                    <td class="col-overall">0.7920</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">Claude Opus 5.5 [High]<sup>&ddagger;</sup></th>
+                    <td class="col-harness">Claude Code</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">Gemini 4 Neon [XHigh]<sup>&ddagger;</sup></th>
+                    <td class="col-harness">Antigravity</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">GPT-6.3 Astra [Max]<sup>&ddagger;</sup></th>
+                    <td class="col-harness">Codex</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                </tbody>
+                <tbody class="bench-group bench-group--ours">
+                  <tr>
+                    <th scope="row" class="col-method">GPT-6 Astra [Max] + <strong class="method-ours">4D-Agent</strong></th>
+                    <td class="col-harness">Codex</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">Claude Opus 5.5 [High] + <strong class="method-ours">4D-Agent</strong></th>
+                    <td class="col-harness">Claude Code</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">Gemini 4 Neon [XHigh] + <strong class="method-ours">4D-Agent</strong></th>
+                    <td class="col-harness">Antigravity</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="col-method">GPT-6.3 Astra [Max] + <strong class="method-ours">4D-Agent</strong></th>
+                    <td class="col-harness">Codex</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-num is-pending">&ndash;</td>
+                    <td class="col-overall is-pending">&ndash;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bench-notes">
+              <p>
+                <span><sup>&dagger;</sup> Official leaderboard results reported by 4DCodeBench.</span>
+                <span><sup>&ddagger;</sup> Evaluated by us using the unmodified 4DCodeBench harness and official scorer (single run per scene). Dashes (&ndash;) mark pending full 200-scene evaluations.</span>
+              </p>
+              <p>
+                <em>Protocol.</em> Each family averages the column means of its constituent metrics across applicable scenes (2D Dyn. combines DynIoU from both splits with real-only optical flow and 2D tracking; 6 transparent-object real scenes are excluded from 2D Dyn. and 2.5D Geo.; errors score 0). Overall is the unweighted mean of the five reconstruction families (excluding VQA and Elo). Abbreviations: Dyn. = Dynamics; Geo. = Geometry.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="article-section real-world-section blank-section" id="generalization" aria-labelledby="generalization-heading">
