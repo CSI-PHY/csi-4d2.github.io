@@ -1011,6 +1011,12 @@ figcaption strong { color: #293344; font-weight: 600; }
   font-weight: 700;
   color: var(--accent);
 }
+.bench-table .method-sub {
+  margin-left: 5px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+}
 
 @media (max-width: 760px) {
   .exp-subhead h3 { font-size: 1.28rem; }
