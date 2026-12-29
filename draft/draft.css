@@ -1012,35 +1012,10 @@ figcaption strong { color: #293344; font-weight: 600; }
   color: var(--accent);
 }
 
-.bench-notes {
-  padding: 14px 24px 16px;
-  border-top: 1px solid var(--line);
-  background: #fafbfd;
-  font-size: 0.855rem;
-  line-height: 1.62;
-  color: #566172;
-}
-.bench-notes p {
-  margin: 0;
-}
-.bench-notes p + p {
-  margin-top: 6px;
-}
-.bench-notes span + span {
-  margin-left: 14px;
-}
-.bench-notes em {
-  font-style: italic;
-  font-weight: 600;
-  color: #3d4654;
-}
-
 @media (max-width: 760px) {
   .exp-subhead h3 { font-size: 1.28rem; }
   .bench-table .col-method { padding-left: 16px; }
   .bench-table .col-overall { padding-right: 16px; }
-  .bench-notes { padding: 12px 16px 14px; }
-  .bench-notes span + span { display: inline-block; margin-left: 0; margin-top: 2px; }
 }
 
 /* Qualitative Rollout Tabs & Pairs (DEFTer exact) */
