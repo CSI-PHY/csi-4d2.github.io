@@ -1017,6 +1017,18 @@ figcaption strong { color: #293344; font-weight: 600; }
   font-weight: 500;
   color: var(--muted);
 }
+.bench-table .overall-delta {
+  margin-left: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bench-table .overall-delta.is-pos {
+  color: #157347;
+}
+.bench-table .overall-delta.is-neg {
+  color: #b42318;
+}
 
 @media (max-width: 760px) {
   .exp-subhead h3 { font-size: 1.28rem; }
