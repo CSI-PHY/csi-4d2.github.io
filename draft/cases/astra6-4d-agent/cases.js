@@ -20,7 +20,6 @@
   const tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   const deltaOf = row => row.scores?.delta?.overall;
   const families = {perceptual: "Perceptual", dyn2d: "2D Dyn.", geo25d: "2.5D Geo.", geo3d: "3D Geo.", dyn3d: "3D Dyn."};
-  const storageKey = "draft.astra.caseLayout";
   let filter = "all";
   let cards = [];
 
@@ -346,12 +345,6 @@
       (ordered.length === cards.length ? "" : " of " + cards.length);
     for (const pill of byId("filters").children) pill.setAttribute("aria-pressed", String(pill.dataset.filter === filter));
   }
-  function setLayout(layout) {
-    viewer.dataset.layout = layout;
-    for (const option of document.querySelectorAll("button[data-layout]")) {
-      option.setAttribute("aria-pressed", String(option.dataset.layout === layout));
-    }
-  }
   function visibleCard(card) {
     if (!card.isConnected) return false;
     const rect = card.getBoundingClientRect();
@@ -370,16 +363,6 @@
       pill.onclick = () => { filter = key; showCases(); };
       counts.append(pill);
     }
-    let layout = matchMedia("(max-width: 720px)").matches ? "stacked" : "columns";
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === "stacked" || saved === "columns") layout = saved;
-    } catch {}
-    setLayout(layout);
-    for (const option of document.querySelectorAll("button[data-layout]")) option.onclick = () => {
-      setLayout(option.dataset.layout);
-      try { localStorage.setItem(storageKey, option.dataset.layout); } catch {}
-    };
     byId("search").oninput = showCases;
     byId("sort").onchange = showCases;
     byId("speed").onchange = () => cards.forEach(item => item.setSpeed());

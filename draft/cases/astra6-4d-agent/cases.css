@@ -31,7 +31,7 @@ h1 span { color: var(--accent); }
 .ratio { background: var(--accent-soft); color: var(--accent); }
 .ratio.up { background: var(--tone-bg); color: #12643e; }
 .toolbar { position: sticky; top: 0; z-index: 4; margin-top: 1.5rem; padding: .75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 14px rgb(16 19 26 / 5%); }
-.toolbar-line, .filters, .layouts, .global-play, .transport, .pair { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.toolbar-line, .filters, .global-play, .transport, .pair { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
 .toolbar-line { justify-content: space-between; }
 .options { border-top: 1px solid var(--line); padding-top: .55rem; margin-top: .55rem; }
 button, select, input[type=search] {
@@ -58,7 +58,6 @@ input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px 
 .metric { display: inline-flex; gap: .4rem; align-items: baseline; padding: .22rem .55rem; border-radius: 6px; background: var(--panel-bg); color: var(--body); font-size: .74rem; }
 .metric small { font-size: .72rem; }
 .panels { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; }
-#viewer[data-layout=stacked] .panels { grid-template-columns: minmax(0,1fr); }
 .panel { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .panel.agent { border-color: var(--accent-border); }
 .panel.agent .panel-label { color: var(--accent); }
@@ -82,7 +81,7 @@ video { width: 100%; aspect-ratio: 16 / 9; max-height: 58vh; display: block; obj
   .topbar, main { width: 95%; }
   h1 { margin: 1.25rem 0 1rem; }
   .toolbar-line { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
-  .toolbar-line > *, .global-play, .layouts, .filters { flex: none; flex-wrap: nowrap; }
+  .toolbar-line > *, .global-play, .filters { flex: none; flex-wrap: nowrap; }
   .toolbar-line label { white-space: nowrap; }
   .toolbar { padding: .5rem; }
   .kpi { padding: .65rem; }
