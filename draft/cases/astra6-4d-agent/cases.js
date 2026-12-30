@@ -164,7 +164,7 @@
     range.setAttribute("aria-label", "Seek all videos for " + row.name);
     const clock = el("output", "clock");
     const loop = el("input");
-    loop.type = "checkbox"; loop.checked = true;
+    loop.type = "checkbox"; loop.checked = false;
     const loopLabel = el("label");
     loopLabel.append(loop, " Loop");
     const sync = button("Sync");
@@ -273,7 +273,7 @@
       }
       const screen = el("div", "screen");
       const video = el("video");
-      video.preload = "metadata"; video.muted = true; video.defaultMuted = true; video.playsInline = true; video.loop = true;
+      video.preload = "metadata"; video.muted = true; video.defaultMuted = true; video.playsInline = true; video.loop = false;
       video.setAttribute("aria-label", row.name + " · " + label);
       const src = mediaURL(meta[key]);
       if (src) video.dataset.src = src;
