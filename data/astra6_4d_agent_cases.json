@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T17:57:31.110246Z",
+  "generated_utc": "2026-12-30T19:08:48.358474Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent · Rolling results",
     "harness": "Codex",
-    "scored_count": 49,
+    "scored_count": 50,
     "total_count": 50,
     "real_count": 25,
-    "synthetic_count": 24,
+    "synthetic_count": 25,
     "summary": {
       "raw": {
-        "perceptual": 0.8996710029183602,
-        "dyn2d": 0.6126109379580855,
+        "perceptual": 0.9006131672859192,
+        "dyn2d": 0.6135710004912963,
         "geo25d": 0.7994346686767028,
-        "geo3d": 0.9362564329057932,
-        "dyn3d": 0.700717698670845,
-        "overall": 0.7897381482259573
+        "geo3d": 0.9340138095617294,
+        "dyn3d": 0.7059493616897651,
+        "overall": 0.7907164015410826
       },
       "agent": {
-        "perceptual": 0.8995795578372722,
-        "dyn2d": 0.6161739505311933,
+        "perceptual": 0.90069400370121,
+        "dyn2d": 0.6174832755003825,
         "geo25d": 0.8301606995909182,
-        "geo3d": 0.9510635134841626,
-        "dyn3d": 0.7653495417569904,
-        "overall": 0.8124654526401074
+        "geo3d": 0.9489918649569153,
+        "dyn3d": 0.7673996742030401,
+        "overall": 0.8129459035904932
       },
       "delta": {
-        "perceptual": -9.144508108799796e-05,
-        "dyn2d": 0.0035630125731077734,
+        "perceptual": 8.0836415290844e-05,
+        "dyn2d": 0.003912275009086201,
         "geo25d": 0.03072603091421544,
-        "geo3d": 0.01480708057836939,
-        "dyn3d": 0.06463184308614542,
-        "overall": 0.022727304414150006
+        "geo3d": 0.01497805539518594,
+        "dyn3d": 0.06145031251327507,
+        "overall": 0.0222295020494107
       },
-      "wins": 30,
+      "wins": 31,
       "losses": 19,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4863.734693877551,
-        "raw_median_wall_s": 4561.0,
-        "raw_n": 49,
-        "agent_mean_wall_s": 6179.812244897959,
-        "agent_median_wall_s": 5817.1,
-        "agent_n": 49,
-        "raw_mean_agent_s": 4862.263265306123,
-        "raw_median_agent_s": 4559.0,
-        "agent_mean_agent_s": 5135.4795918367345,
-        "agent_median_agent_s": 4617.3
+        "raw_mean_wall_s": 4838.94,
+        "raw_median_wall_s": 4560.5,
+        "raw_n": 50,
+        "agent_mean_wall_s": 6088.572,
+        "agent_median_wall_s": 5802.950000000001,
+        "agent_n": 50,
+        "raw_mean_agent_s": 4837.458,
+        "raw_median_agent_s": 4558.9,
+        "agent_mean_agent_s": 5049.754,
+        "agent_median_agent_s": 4607.4
       },
       "token_summary": {
-        "raw_mean_total_tokens": 9166137.489795918,
-        "raw_mean_output_tokens": 72846.42857142857,
-        "raw_mean_reasoning_tokens": 46357.4081632653,
-        "raw_n": 49,
-        "agent_mean_total_tokens": 17298085.81632653,
-        "agent_mean_output_tokens": 134270.55102040817,
-        "agent_mean_reasoning_tokens": 92814.36734693877,
-        "agent_n": 49,
-        "raw_mean_input_tokens": 9093291.06122449,
-        "raw_mean_cached_input_tokens": 8984019.591836736,
-        "raw_mean_uncached_input_tokens": 109271.4693877551,
-        "agent_mean_input_tokens": 17163815.265306123,
-        "agent_mean_cached_input_tokens": 16898703.591836736,
-        "agent_mean_uncached_input_tokens": 265111.67346938775
+        "raw_mean_total_tokens": 9098748.58,
+        "raw_mean_output_tokens": 72439.22,
+        "raw_mean_reasoning_tokens": 46045.78,
+        "raw_n": 50,
+        "agent_mean_total_tokens": 17095255.36,
+        "agent_mean_output_tokens": 132251.6,
+        "agent_mean_reasoning_tokens": 91309.3,
+        "agent_n": 50,
+        "raw_mean_input_tokens": 9026309.36,
+        "raw_mean_cached_input_tokens": 8918085.12,
+        "raw_mean_uncached_input_tokens": 108224.24,
+        "agent_mean_input_tokens": 16963003.76,
+        "agent_mean_cached_input_tokens": 16701922.22,
+        "agent_mean_uncached_input_tokens": 261081.54
       }
     }
   },
@@ -1279,6 +1279,70 @@
         "agent": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_11_small_ball_rolling/agent.mp4",
         "duration_s": 8.0,
         "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/PF_03",
+      "slug": "synthetic__PF_03",
+      "split": "synthetic",
+      "name": "PF_03",
+      "display_name": "PF_03",
+      "scores": {
+        "raw": {
+          "overall": 0.8794640992073117,
+          "perceptual": 0.9467792212963104,
+          "dyn2d": 0.8621784242553123,
+          "geo25d": null,
+          "geo3d": 0.8801908493041992,
+          "dyn3d": 0.828707901973425
+        },
+        "agent": {
+          "overall": 0.8867262314015687,
+          "perceptual": 0.9458887875080109,
+          "dyn2d": 0.8274802752175177,
+          "geo25d": null,
+          "geo3d": 0.88912034034729,
+          "dyn3d": 0.8844155225334562
+        },
+        "delta": {
+          "overall": 0.007262132194257,
+          "perceptual": -0.0008904337882995,
+          "dyn2d": -0.0346981490377946,
+          "geo25d": null,
+          "geo3d": 0.0089294910430908,
+          "dyn3d": 0.0557076205600312
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3624.0,
+        "agent_s": 3622.0,
+        "input_tokens": 5744206,
+        "cached_input_tokens": 5687296,
+        "uncached_input_tokens": 56910,
+        "output_tokens": 52486,
+        "reasoning_tokens": 30776,
+        "total_tokens": 5796692,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 6197.0,
+        "agent_s": 5035.4,
+        "input_tokens": 19293558,
+        "cached_input_tokens": 19072138,
+        "uncached_input_tokens": 221420,
+        "output_tokens": 124241,
+        "reasoning_tokens": 91385,
+        "total_tokens": 19417799,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/synthetic__PF_03/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/synthetic__PF_03/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/synthetic__PF_03/agent.mp4",
+        "duration_s": 2.5,
+        "fps": 60.0,
         "width": 854,
         "height": 480
       }
@@ -3027,20 +3091,20 @@
           "dyn3d": 0.874066955400033
         },
         "agent": {
-          "overall": 0.8950348605863498,
-          "perceptual": 0.9037085473537445,
-          "dyn2d": 0.8707921819597924,
+          "overall": 0.9042474320571906,
+          "perceptual": 0.9131216108798981,
+          "dyn2d": 0.9558901139865335,
           "geo25d": null,
-          "geo3d": 0.9451800361275673,
-          "dyn3d": 0.860458676904295
+          "geo3d": 0.9553319960832596,
+          "dyn3d": 0.7926460072790713
         },
         "delta": {
-          "overall": -0.0357037926022405,
-          "perceptual": -0.0319173932075501,
-          "dyn2d": -0.0669355036656149,
+          "overall": -0.0264912211313997,
+          "perceptual": -0.0225043296813965,
+          "dyn2d": 0.0181624283611262,
           "geo25d": null,
-          "geo3d": -0.0303539950400591,
-          "dyn3d": -0.013608278495738
+          "geo3d": -0.0202020350843668,
+          "dyn3d": -0.0814209481209617
         }
       },
       "raw_cost": {
@@ -3055,14 +3119,14 @@
         "telemetry_note": null
       },
       "agent_cost": {
-        "wall_s": 7683.2,
-        "agent_s": 7055.9,
-        "input_tokens": 20916708,
-        "cached_input_tokens": 20572211,
-        "uncached_input_tokens": 344497,
-        "output_tokens": 188664,
-        "reasoning_tokens": 138262,
-        "total_tokens": 21105372,
+        "wall_s": 3104.0,
+        "agent_s": 2869.7,
+        "input_tokens": 8746390,
+        "cached_input_tokens": 8559708,
+        "uncached_input_tokens": 186682,
+        "output_tokens": 97746,
+        "reasoning_tokens": 64438,
+        "total_tokens": 8844136,
         "telemetry_note": null
       },
       "videos": {
