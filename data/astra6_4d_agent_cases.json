@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T08:59:47.445783Z",
+  "generated_utc": "2026-12-30T10:04:03.014058Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent",
     "harness": "Codex",
-    "scored_count": 28,
+    "scored_count": 29,
     "total_count": 50,
     "real_count": 13,
-    "synthetic_count": 15,
+    "synthetic_count": 16,
     "summary": {
       "raw": {
-        "perceptual": 0.908,
-        "dyn2d": 0.6528,
+        "perceptual": 0.9094,
+        "dyn2d": 0.6543,
         "geo25d": 0.8395,
-        "geo3d": 0.9151,
-        "dyn3d": 0.6386,
-        "overall": 0.7908
+        "geo3d": 0.919,
+        "dyn3d": 0.6517,
+        "overall": 0.7948
       },
       "agent": {
-        "perceptual": 0.9063,
-        "dyn2d": 0.6404,
+        "perceptual": 0.9076,
+        "dyn2d": 0.6418,
         "geo25d": 0.8463,
-        "geo3d": 0.9448,
-        "dyn3d": 0.7281,
-        "overall": 0.8132
+        "geo3d": 0.9457,
+        "dyn3d": 0.7353,
+        "overall": 0.8154
       },
       "delta": {
-        "perceptual": -0.0017,
-        "dyn2d": -0.0123,
+        "perceptual": -0.0018,
+        "dyn2d": -0.0124,
         "geo25d": 0.0068,
-        "geo3d": 0.0296,
-        "dyn3d": 0.0895,
-        "overall": 0.0224
+        "geo3d": 0.0267,
+        "dyn3d": 0.0836,
+        "overall": 0.0206
       },
       "wins": 17,
-      "losses": 11,
+      "losses": 12,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4985.892857142857,
-        "raw_median_wall_s": 4728.5,
-        "raw_n": 28,
-        "agent_mean_wall_s": 5828.778571428571,
-        "agent_median_wall_s": 5802.950000000001,
-        "agent_n": 28,
-        "raw_mean_agent_s": 4984.446428571428,
-        "raw_median_agent_s": 4726.1,
-        "agent_mean_agent_s": 4632.946428571428,
-        "agent_median_agent_s": 4393.9
+        "raw_mean_wall_s": 4970.413793103448,
+        "raw_median_wall_s": 4713.0,
+        "raw_n": 29,
+        "agent_mean_wall_s": 6026.762068965517,
+        "agent_median_wall_s": 5817.1,
+        "agent_n": 29,
+        "raw_mean_agent_s": 4968.931034482759,
+        "raw_median_agent_s": 4709.5,
+        "agent_mean_agent_s": 4779.7827586206895,
+        "agent_median_agent_s": 4510.4
       },
       "token_summary": {
-        "raw_mean_total_tokens": 8825790.785714285,
-        "raw_mean_output_tokens": 73001.17857142857,
-        "raw_mean_reasoning_tokens": 46945.42857142857,
-        "raw_n": 28,
-        "agent_mean_total_tokens": 15805157.392857144,
-        "agent_mean_output_tokens": 117654.46428571429,
-        "agent_mean_reasoning_tokens": 79882.85714285714,
-        "agent_n": 28,
-        "raw_mean_input_tokens": 8752789.607142856,
-        "raw_mean_cached_input_tokens": 8635259.42857143,
-        "raw_mean_uncached_input_tokens": 117530.17857142857,
-        "agent_mean_input_tokens": 15687502.92857143,
-        "agent_mean_cached_input_tokens": 15453086.464285715,
-        "agent_mean_uncached_input_tokens": 234416.4642857143
+        "raw_mean_total_tokens": 8770842.448275862,
+        "raw_mean_output_tokens": 72547.06896551725,
+        "raw_mean_reasoning_tokens": 46568.10344827586,
+        "raw_n": 29,
+        "agent_mean_total_tokens": 16314043.827586208,
+        "agent_mean_output_tokens": 119565.24137931035,
+        "agent_mean_reasoning_tokens": 81575.58620689655,
+        "agent_n": 29,
+        "raw_mean_input_tokens": 8698295.379310345,
+        "raw_mean_cached_input_tokens": 8580321.103448275,
+        "raw_mean_uncached_input_tokens": 117974.27586206897,
+        "agent_mean_input_tokens": 16194478.586206896,
+        "agent_mean_cached_input_tokens": 15955607.896551725,
+        "agent_mean_uncached_input_tokens": 238870.6896551724
       }
     }
   },
@@ -1406,6 +1406,70 @@
         "raw": "../../assets/cases/astra6_4d_agent/real__wisa_80k_49_cylinder_driving_flywheel/raw.mp4",
         "agent": "../../assets/cases/astra6_4d_agent/real__wisa_80k_49_cylinder_driving_flywheel/agent.mp4",
         "duration_s": 3.766667,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/ML_02",
+      "slug": "synthetic__ML_02",
+      "split": "synthetic",
+      "name": "ML_02",
+      "display_name": "ML_02",
+      "scores": {
+        "raw": {
+          "overall": 0.9065307081061833,
+          "perceptual": 0.9478122293949127,
+          "dyn2d": 0.8560962538296115,
+          "geo25d": null,
+          "geo3d": 0.9774064384400845,
+          "dyn3d": 0.8448079107601246
+        },
+        "agent": {
+          "overall": 0.8990540929292499,
+          "perceptual": 0.9429802894592285,
+          "dyn2d": 0.8493461592318581,
+          "geo25d": null,
+          "geo3d": 0.9605127274990082,
+          "dyn3d": 0.8433771955269045
+        },
+        "delta": {
+          "overall": -0.0074766151769334,
+          "perceptual": -0.0048319399356842,
+          "dyn2d": -0.0067500945977534,
+          "geo25d": null,
+          "geo3d": -0.0168937109410763,
+          "dyn3d": -0.0014307152332201
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4537.0,
+        "agent_s": 4534.5,
+        "input_tokens": 7172457,
+        "cached_input_tokens": 7042048,
+        "uncached_input_tokens": 130409,
+        "output_tokens": 59832,
+        "reasoning_tokens": 36003,
+        "total_tokens": 7232289,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 11570.3,
+        "agent_s": 8891.2,
+        "input_tokens": 30389797,
+        "cached_input_tokens": 30026208,
+        "uncached_input_tokens": 363589,
+        "output_tokens": 173067,
+        "reasoning_tokens": 128972,
+        "total_tokens": 30562864,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/synthetic__ML_02/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/synthetic__ML_02/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/synthetic__ML_02/agent.mp4",
+        "duration_s": 4.4,
         "fps": 30.0,
         "width": 854,
         "height": 480
