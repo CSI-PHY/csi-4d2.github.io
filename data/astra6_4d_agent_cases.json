@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T19:08:48.358474Z",
+  "generated_utc": "2026-12-30T19:49:19.860596Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent · Rolling results",
     "harness": "Codex",
@@ -18,34 +18,34 @@
         "overall": 0.7907164015410826
       },
       "agent": {
-        "perceptual": 0.90069400370121,
-        "dyn2d": 0.6174832755003825,
+        "perceptual": 0.9007149940729141,
+        "dyn2d": 0.6177139390389292,
         "geo25d": 0.8301606995909182,
-        "geo3d": 0.9489918649569153,
-        "dyn3d": 0.7673996742030401,
-        "overall": 0.8129459035904932
+        "geo3d": 0.9495283192396164,
+        "dyn3d": 0.7699172295258602,
+        "overall": 0.8136070362936476
       },
       "delta": {
-        "perceptual": 8.0836415290844e-05,
-        "dyn2d": 0.003912275009086201,
+        "perceptual": 0.000101826786994946,
+        "dyn2d": 0.004142938547632878,
         "geo25d": 0.03072603091421544,
-        "geo3d": 0.01497805539518594,
-        "dyn3d": 0.06145031251327507,
-        "overall": 0.0222295020494107
+        "geo3d": 0.015514509677886956,
+        "dyn3d": 0.06396786783609511,
+        "overall": 0.022890634752565066
       },
-      "wins": 31,
-      "losses": 19,
+      "wins": 32,
+      "losses": 18,
       "ties": 0,
       "time_summary": {
         "raw_mean_wall_s": 4838.94,
         "raw_median_wall_s": 4560.5,
         "raw_n": 50,
-        "agent_mean_wall_s": 6088.572,
-        "agent_median_wall_s": 5802.950000000001,
+        "agent_mean_wall_s": 6047.796,
+        "agent_median_wall_s": 5663.3,
         "agent_n": 50,
         "raw_mean_agent_s": 4837.458,
         "raw_median_agent_s": 4558.9,
-        "agent_mean_agent_s": 5049.754,
+        "agent_mean_agent_s": 5026.768,
         "agent_median_agent_s": 4607.4
       },
       "token_summary": {
@@ -53,16 +53,16 @@
         "raw_mean_output_tokens": 72439.22,
         "raw_mean_reasoning_tokens": 46045.78,
         "raw_n": 50,
-        "agent_mean_total_tokens": 17095255.36,
-        "agent_mean_output_tokens": 132251.6,
-        "agent_mean_reasoning_tokens": 91309.3,
+        "agent_mean_total_tokens": 16985408.94,
+        "agent_mean_output_tokens": 132397.62,
+        "agent_mean_reasoning_tokens": 91419.22,
         "agent_n": 50,
         "raw_mean_input_tokens": 9026309.36,
         "raw_mean_cached_input_tokens": 8918085.12,
         "raw_mean_uncached_input_tokens": 108224.24,
-        "agent_mean_input_tokens": 16963003.76,
-        "agent_mean_cached_input_tokens": 16701922.22,
-        "agent_mean_uncached_input_tokens": 261081.54
+        "agent_mean_input_tokens": 16853011.32,
+        "agent_mean_cached_input_tokens": 16591458.72,
+        "agent_mean_uncached_input_tokens": 261552.6
       }
     }
   },
@@ -1022,6 +1022,70 @@
         "raw": "../../assets/cases/astra6_4d_agent/synthetic__Z_08/raw.mp4",
         "agent": "../../assets/cases/astra6_4d_agent/synthetic__Z_08/agent.mp4",
         "duration_s": 10.041667,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/HM_06",
+      "slug": "synthetic__HM_06",
+      "split": "synthetic",
+      "name": "HM_06",
+      "display_name": "HM_06",
+      "scores": {
+        "raw": {
+          "overall": 0.9389546279619948,
+          "perceptual": 0.9747788906097412,
+          "dyn2d": 0.9397303475427112,
+          "geo25d": null,
+          "geo3d": 0.9828473739326,
+          "dyn3d": 0.8584618997629266
+        },
+        "agent": {
+          "overall": 0.9561938741312255,
+          "perceptual": 0.9760527610778809,
+          "dyn2d": 0.9709072859275226,
+          "geo25d": null,
+          "geo3d": 0.9867097260430455,
+          "dyn3d": 0.8911057234764528
+        },
+        "delta": {
+          "overall": 0.0172392461692307,
+          "perceptual": 0.0012738704681397,
+          "dyn2d": 0.0311769383848114,
+          "geo25d": null,
+          "geo3d": 0.0038623521104455,
+          "dyn3d": 0.0326438237135262
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3605.0,
+        "agent_s": 3604.6,
+        "input_tokens": 5987294,
+        "cached_input_tokens": 5854720,
+        "uncached_input_tokens": 132574,
+        "output_tokens": 60686,
+        "reasoning_tokens": 39537,
+        "total_tokens": 6047980,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 3750.0,
+        "agent_s": 3361.1,
+        "input_tokens": 12992143,
+        "cached_input_tokens": 12767843,
+        "uncached_input_tokens": 224300,
+        "output_tokens": 105355,
+        "reasoning_tokens": 74565,
+        "total_tokens": 13097498,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/agent.mp4",
+        "duration_s": 6.875,
         "fps": 24.0,
         "width": 854,
         "height": 480
@@ -2751,70 +2815,6 @@
         "agent": "../../assets/cases/astra6_4d_agent/synthetic__G_04/agent.mp4",
         "duration_s": 8.571429,
         "fps": 21.0,
-        "width": 854,
-        "height": 480
-      }
-    },
-    {
-      "id": "synthetic/HM_06",
-      "slug": "synthetic__HM_06",
-      "split": "synthetic",
-      "name": "HM_06",
-      "display_name": "HM_06",
-      "scores": {
-        "raw": {
-          "overall": 0.9389546279619948,
-          "perceptual": 0.9747788906097412,
-          "dyn2d": 0.9397303475427112,
-          "geo25d": null,
-          "geo3d": 0.9828473739326,
-          "dyn3d": 0.8584618997629266
-        },
-        "agent": {
-          "overall": 0.9281940517549172,
-          "perceptual": 0.9750032424926758,
-          "dyn2d": 0.9363077551455211,
-          "geo25d": null,
-          "geo3d": 0.9732983689755201,
-          "dyn3d": 0.8281668404059517
-        },
-        "delta": {
-          "overall": -0.0107605762070776,
-          "perceptual": 0.0002243518829346,
-          "dyn2d": -0.0034225923971901,
-          "geo25d": null,
-          "geo3d": -0.0095490049570799,
-          "dyn3d": -0.0302950593569749
-        }
-      },
-      "raw_cost": {
-        "wall_s": 3605.0,
-        "agent_s": 3604.6,
-        "input_tokens": 5987294,
-        "cached_input_tokens": 5854720,
-        "uncached_input_tokens": 132574,
-        "output_tokens": 60686,
-        "reasoning_tokens": 39537,
-        "total_tokens": 6047980,
-        "telemetry_note": null
-      },
-      "agent_cost": {
-        "wall_s": 5788.8,
-        "agent_s": 4510.4,
-        "input_tokens": 18491765,
-        "cached_input_tokens": 18291018,
-        "uncached_input_tokens": 200747,
-        "output_tokens": 98054,
-        "reasoning_tokens": 69069,
-        "total_tokens": 18589819,
-        "telemetry_note": null
-      },
-      "videos": {
-        "input": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/input.mp4",
-        "raw": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/raw.mp4",
-        "agent": "../../assets/cases/astra6_4d_agent/synthetic__HM_06/agent.mp4",
-        "duration_s": 6.875,
-        "fps": 24.0,
         "width": 854,
         "height": 480
       }
