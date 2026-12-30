@@ -7,6 +7,16 @@
   const finite = Number.isFinite;
   const score = n => finite(n) ? n.toFixed(4) : "—";
   const change = n => finite(n) ? (n < 0 ? "−" : n > 0 ? "+" : "") + Math.abs(n).toFixed(4) : "—";
+  const pctChange = (delta, base) => {
+    if (!finite(delta) || !finite(base) || base <= 0) return "";
+    const pct = (delta / base) * 100;
+    return (pct < 0 ? "−" : pct > 0 ? "+" : "") + Math.abs(pct).toFixed(1) + "%";
+  };
+  const changeWithPct = (delta, base) => {
+    const abs = change(delta);
+    const pct = pctChange(delta, base);
+    return pct ? abs + " (" + pct + ")" : abs;
+  };
   const tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   const deltaOf = row => row.scores?.delta?.overall;
   const families = {perceptual: "Perceptual", dyn2d: "2D Dyn.", geo25d: "2.5D Geo.", geo3d: "3D Geo.", dyn3d: "3D Dyn."};
@@ -21,7 +31,7 @@
     return node;
   }
 
-  function badge(n) { return el("span", "delta " + tone(n), change(n)); }
+  function badge(n, base) { return el("span", "delta " + tone(n), changeWithPct(n, base)); }
   function button(label) {
     const node = el("button", "", label);
     node.type = "button";
@@ -67,7 +77,7 @@
     }
     const note = (card, text) => card.append(el("p", "", text));
     const overall = kpi("Matched overall · " + cohort.scored_count + "/" + cohort.total_count,
-      el("b", "num", score(summary.raw.overall) + " → " + score(summary.agent.overall)), badge(summary.delta.overall));
+      el("b", "num", score(summary.raw.overall) + " → " + score(summary.agent.overall)), badge(summary.delta.overall, summary.raw.overall));
     note(overall, cohort.real_count + " Real · " + cohort.synthetic_count + " Synthetic");
     const split = kpi("Win / loss split", summary.wins + " Wins / " + summary.losses + " Losses");
     const rate = cohort.scored_count ? (100 * summary.wins / cohort.scored_count).toFixed(1) + "%" : "—";
@@ -134,14 +144,15 @@
     const title = el("div", "scene-title");
     title.append(el("h3", "", row.display_name || row.name || row.id), el("span", "tag", row.split === "real" ? "Real" : "Synthetic"));
     const pair = el("div", "pair");
-    pair.append("Raw ", el("b", "", score(row.scores.raw.overall)), " → +4D ", el("b", "", score(row.scores.agent.overall)), badge(deltaOf(row)));
+    pair.append("Raw ", el("b", "", score(row.scores.raw.overall)), " → +4D ", el("b", "", score(row.scores.agent.overall)), badge(deltaOf(row), row.scores.raw.overall));
     heading.append(title, pair);
     const strip = el("div", "metrics");
     for (const [key, label] of Object.entries(families)) {
       const raw = row.scores.raw[key], agent = row.scores.agent[key], delta = row.scores.delta[key];
       if (!finite(raw) && !finite(agent)) continue;
       const chip = el("span", "metric");
-      chip.append(el("strong", "", label), el("small", "", score(raw) + " → " + score(agent)), el("small", tone(delta), "(" + change(delta) + ")"));
+      const pct = pctChange(delta, raw);
+      chip.append(el("strong", "", label), el("small", "", score(raw) + " → " + score(agent)), el("small", tone(delta), "(" + change(delta) + (pct ? " · " + pct : "") + ")"));
       strip.append(chip);
     }
     const panels = el("div", "panels");
@@ -258,7 +269,7 @@
         header.append(el("span", "num", info.join(" · ")));
       } else {
         const marks = el("span", "num", score(row.scores[key].overall));
-        if (key === "agent") marks.append(" ", badge(deltaOf(row)));
+        if (key === "agent") marks.append(" ", badge(deltaOf(row), row.scores.raw.overall));
         header.append(marks);
       }
       const screen = el("div", "screen");
