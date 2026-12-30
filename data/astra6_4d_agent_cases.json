@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T16:20:12.247177Z",
+  "generated_utc": "2026-12-30T16:28:29.791732Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent · Rolling results",
     "harness": "Codex",
-    "scored_count": 45,
+    "scored_count": 47,
     "total_count": 50,
-    "real_count": 23,
-    "synthetic_count": 22,
+    "real_count": 24,
+    "synthetic_count": 23,
     "summary": {
       "raw": {
-        "perceptual": 0.8980583561791314,
-        "dyn2d": 0.6156163240652008,
-        "geo25d": 0.7931968011215017,
-        "geo3d": 0.9320006914098155,
-        "dyn3d": 0.6906947893143143,
-        "overall": 0.7859133924179927
+        "perceptual": 0.8994739195133777,
+        "dyn2d": 0.6149342647278072,
+        "geo25d": 0.7940067613967162,
+        "geo3d": 0.9342281444241172,
+        "dyn3d": 0.6966636698313505,
+        "overall": 0.7878613519786738
       },
       "agent": {
-        "perceptual": 0.8980455266104804,
-        "dyn2d": 0.6226737617043514,
-        "geo25d": 0.8226625286518146,
-        "geo3d": 0.9485403161749921,
-        "dyn3d": 0.7587282490637364,
-        "overall": 0.8101300764410749
+        "perceptual": 0.8994017446294744,
+        "dyn2d": 0.6192295819848711,
+        "geo25d": 0.8262499816731571,
+        "geo3d": 0.949134718262307,
+        "dyn3d": 0.7620402711132845,
+        "overall": 0.8112112595326189
       },
       "delta": {
-        "perceptual": -1.282956865098e-05,
-        "dyn2d": 0.007057437639150505,
-        "geo25d": 0.029465727530312864,
-        "geo3d": 0.016539624765176657,
-        "dyn3d": 0.06803345974942211,
-        "overall": 0.02421668402308223
+        "perceptual": -7.217488390333192e-05,
+        "dyn2d": 0.004295317257063967,
+        "geo25d": 0.03224322027644079,
+        "geo3d": 0.014906573838189887,
+        "dyn3d": 0.06537660128193407,
+        "overall": 0.023349907553945073
       },
       "wins": 29,
-      "losses": 16,
+      "losses": 18,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4923.9111111111115,
+        "raw_mean_wall_s": 4910.574468085107,
         "raw_median_wall_s": 4713.0,
-        "raw_n": 45,
-        "agent_mean_wall_s": 6411.18,
-        "agent_median_wall_s": 5947.0,
-        "agent_n": 45,
-        "raw_mean_agent_s": 4922.433333333333,
+        "raw_n": 47,
+        "agent_mean_wall_s": 6347.204255319149,
+        "agent_median_wall_s": 5923.2,
+        "agent_n": 47,
+        "raw_mean_agent_s": 4909.110638297872,
         "raw_median_agent_s": 4709.5,
-        "agent_mean_agent_s": 5291.946666666667,
-        "agent_median_agent_s": 4786.9
+        "agent_mean_agent_s": 5250.765957446809,
+        "agent_median_agent_s": 4702.6
       },
       "token_summary": {
-        "raw_mean_total_tokens": 9231329.6,
-        "raw_mean_output_tokens": 72833.2,
-        "raw_mean_reasoning_tokens": 46320.444444444445,
-        "raw_n": 45,
-        "agent_mean_total_tokens": 18149211.17777778,
-        "agent_mean_output_tokens": 136011.33333333334,
-        "agent_mean_reasoning_tokens": 94416.75555555556,
-        "agent_n": 45,
-        "raw_mean_input_tokens": 9158496.4,
-        "raw_mean_cached_input_tokens": 9047096.888888888,
-        "raw_mean_uncached_input_tokens": 111399.51111111112,
-        "agent_mean_input_tokens": 18013199.844444446,
-        "agent_mean_cached_input_tokens": 17745956.155555554,
-        "agent_mean_uncached_input_tokens": 267243.68888888886
+        "raw_mean_total_tokens": 9313408.574468086,
+        "raw_mean_output_tokens": 73235.51063829787,
+        "raw_mean_reasoning_tokens": 46580.425531914894,
+        "raw_n": 47,
+        "agent_mean_total_tokens": 17878316.085106384,
+        "agent_mean_output_tokens": 135561.59574468085,
+        "agent_mean_reasoning_tokens": 93817.23404255319,
+        "agent_n": 47,
+        "raw_mean_input_tokens": 9240173.063829787,
+        "raw_mean_cached_input_tokens": 9129333.10638298,
+        "raw_mean_uncached_input_tokens": 110839.9574468085,
+        "agent_mean_input_tokens": 17742754.489361703,
+        "agent_mean_cached_input_tokens": 17474421.617021278,
+        "agent_mean_uncached_input_tokens": 268332.87234042556
       }
     }
   },
@@ -2052,6 +2052,70 @@
       }
     },
     {
+      "id": "synthetic/B_03",
+      "slug": "synthetic__B_03",
+      "split": "synthetic",
+      "name": "B_03",
+      "display_name": "B_03",
+      "scores": {
+        "raw": {
+          "overall": 0.9062961373687005,
+          "perceptual": 0.980054497718811,
+          "dyn2d": 0.8351518932495183,
+          "geo25d": null,
+          "geo3d": 0.9832321107387543,
+          "dyn3d": 0.8267460477677183
+        },
+        "agent": {
+          "overall": 0.903761439974939,
+          "perceptual": 0.9799440801143646,
+          "dyn2d": 0.8379853593988111,
+          "geo25d": null,
+          "geo3d": 0.9622115641832352,
+          "dyn3d": 0.834904756203345
+        },
+        "delta": {
+          "overall": -0.0025346973937615,
+          "perceptual": -0.0001104176044464,
+          "dyn2d": 0.0028334661492928,
+          "geo25d": null,
+          "geo3d": -0.0210205465555191,
+          "dyn3d": 0.0081587084356267
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4507.0,
+        "agent_s": 4505.5,
+        "input_tokens": 11625363,
+        "cached_input_tokens": 11521408,
+        "uncached_input_tokens": 103955,
+        "output_tokens": 75395,
+        "reasoning_tokens": 46436,
+        "total_tokens": 11700758,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 4408.5,
+        "agent_s": 4100.0,
+        "input_tokens": 11330259,
+        "cached_input_tokens": 11035986,
+        "uncached_input_tokens": 294273,
+        "output_tokens": 132191,
+        "reasoning_tokens": 83615,
+        "total_tokens": 11462450,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/synthetic__B_03/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/synthetic__B_03/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/synthetic__B_03/agent.mp4",
+        "duration_s": 5.416667,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
       "id": "synthetic/B_07",
       "slug": "synthetic__B_07",
       "split": "synthetic",
@@ -2174,6 +2238,70 @@
         "raw": "../../assets/cases/astra6_4d_agent/synthetic__B_01/raw.mp4",
         "agent": "../../assets/cases/astra6_4d_agent/synthetic__B_01/agent.mp4",
         "duration_s": 4.375,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/robo360_05_robotic_arm_driving",
+      "slug": "real__robo360_05_robotic_arm_driving",
+      "split": "real",
+      "name": "robo360_05_robotic_arm_driving",
+      "display_name": "Robo360 05 · Robotic arm driving",
+      "scores": {
+        "raw": {
+          "overall": 0.7565384373124399,
+          "perceptual": 0.8825936913490295,
+          "dyn2d": 0.574385772861638,
+          "geo25d": 0.812635847726652,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7510923782504988,
+          "perceptual": 0.8798892199993134,
+          "dyn2d": 0.464626513588148,
+          "geo25d": 0.908761401164035,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": -0.0054460590619411,
+          "perceptual": -0.0027044713497161,
+          "dyn2d": -0.10975925927349,
+          "geo25d": 0.096125553437383,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4714.0,
+        "agent_s": 4713.2,
+        "input_tokens": 10530433,
+        "cached_input_tokens": 10437888,
+        "uncached_input_tokens": 92545,
+        "output_tokens": 89180,
+        "reasoning_tokens": 58424,
+        "total_tokens": 10619613,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 5407.0,
+        "agent_s": 4548.4,
+        "input_tokens": 11985209,
+        "cached_input_tokens": 11693803,
+        "uncached_input_tokens": 291406,
+        "output_tokens": 118694,
+        "reasoning_tokens": 77041,
+        "total_tokens": 12103903,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/real__robo360_05_robotic_arm_driving/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/real__robo360_05_robotic_arm_driving/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/real__robo360_05_robotic_arm_driving/agent.mp4",
+        "duration_s": 10.0,
         "fps": 24.0,
         "width": 854,
         "height": 480
