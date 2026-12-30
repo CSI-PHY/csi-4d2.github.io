@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T13:23:32.551663Z",
+  "generated_utc": "2026-12-30T13:48:28.514572Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent",
     "harness": "Codex",
-    "scored_count": 40,
+    "scored_count": 41,
     "total_count": 50,
-    "real_count": 18,
+    "real_count": 19,
     "synthetic_count": 22,
     "summary": {
       "raw": {
-        "perceptual": 0.9029539689421654,
-        "dyn2d": 0.6338038068905902,
-        "geo25d": 0.8193320085890984,
+        "perceptual": 0.9016896580777517,
+        "dyn2d": 0.6363057836785916,
+        "geo25d": 0.8152959874316724,
         "geo3d": 0.9320006914098155,
         "dyn3d": 0.6906947893143143,
-        "overall": 0.7957570530291967
+        "overall": 0.7951973819824291
       },
       "agent": {
-        "perceptual": 0.901999120414257,
-        "dyn2d": 0.6303663273917,
-        "geo25d": 0.8393428897047713,
+        "perceptual": 0.9008775869520699,
+        "dyn2d": 0.6327916339681584,
+        "geo25d": 0.8350866787962963,
         "geo3d": 0.9459111363288354,
         "dyn3d": 0.7509513394234415,
-        "overall": 0.813714162652601
+        "overall": 0.8131236750937603
       },
       "delta": {
-        "perceptual": -0.00095484852790832,
-        "dyn2d": -0.003437479498890254,
-        "geo25d": 0.02001088111567293,
+        "perceptual": -0.0008120711256818,
+        "dyn2d": -0.0035141497104331956,
+        "geo25d": 0.019790691364623806,
         "geo3d": 0.013910444919019932,
         "dyn3d": 0.06025655010912728,
-        "overall": 0.017957109623404313
+        "overall": 0.017926293111331204
       },
-      "wins": 23,
+      "wins": 24,
       "losses": 17,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4855.575,
-        "raw_median_wall_s": 4636.5,
-        "raw_n": 40,
-        "agent_mean_wall_s": 6103.285,
-        "agent_median_wall_s": 5907.049999999999,
-        "agent_n": 40,
-        "raw_mean_agent_s": 4854.1425,
-        "raw_median_agent_s": 4634.15,
-        "agent_mean_agent_s": 4870.34,
-        "agent_median_agent_s": 4607.4
+        "raw_mean_wall_s": 4946.951219512195,
+        "raw_median_wall_s": 4713.0,
+        "raw_n": 41,
+        "agent_mean_wall_s": 6139.056097560975,
+        "agent_median_wall_s": 5923.2,
+        "agent_n": 41,
+        "raw_mean_agent_s": 4945.509756097561,
+        "raw_median_agent_s": 4709.5,
+        "agent_mean_agent_s": 4900.9951219512195,
+        "agent_median_agent_s": 4617.3
       },
       "token_summary": {
-        "raw_mean_total_tokens": 8816994.95,
-        "raw_mean_output_tokens": 72916.025,
-        "raw_mean_reasoning_tokens": 46751.325,
-        "raw_n": 40,
-        "agent_mean_total_tokens": 16877996.65,
-        "agent_mean_output_tokens": 119556.375,
-        "agent_mean_reasoning_tokens": 81312.15,
-        "agent_n": 40,
-        "raw_mean_input_tokens": 8744078.925,
-        "raw_mean_cached_input_tokens": 8634774.4,
-        "raw_mean_uncached_input_tokens": 109304.525,
-        "agent_mean_input_tokens": 16758440.275,
-        "agent_mean_cached_input_tokens": 16521590.475,
-        "agent_mean_uncached_input_tokens": 236849.8
+        "raw_mean_total_tokens": 9061871.170731707,
+        "raw_mean_output_tokens": 72944.87804878049,
+        "raw_mean_reasoning_tokens": 46726.78048780488,
+        "raw_n": 41,
+        "agent_mean_total_tokens": 17024041.19512195,
+        "agent_mean_output_tokens": 119555.80487804877,
+        "agent_mean_reasoning_tokens": 81199.82926829268,
+        "agent_n": 41,
+        "raw_mean_input_tokens": 8988926.292682927,
+        "raw_mean_cached_input_tokens": 8874296.195121951,
+        "raw_mean_uncached_input_tokens": 114630.09756097561,
+        "agent_mean_input_tokens": 16904485.390243903,
+        "agent_mean_cached_input_tokens": 16667100.585365854,
+        "agent_mean_uncached_input_tokens": 237384.80487804877
       }
     }
   },
@@ -1343,6 +1343,70 @@
         "agent": "../../assets/cases/astra6_4d_agent/synthetic__B_08/agent.mp4",
         "duration_s": 6.875,
         "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/robo_cook_01_robotic_spatula_scrapes",
+      "slug": "real__robo_cook_01_robotic_spatula_scrapes",
+      "split": "real",
+      "name": "robo_cook_01_robotic_spatula_scrapes",
+      "display_name": "RoboCook 01 · Robotic spatula scrapes",
+      "scores": {
+        "raw": {
+          "overall": 0.7569176287164671,
+          "perceptual": 0.8511172235012054,
+          "dyn2d": 0.6769880560501894,
+          "geo25d": 0.7426476065980063,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7614139096167394,
+          "perceptual": 0.8560162484645844,
+          "dyn2d": 0.6697505979418876,
+          "geo25d": 0.758474882443746,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.0044962809002723,
+          "perceptual": 0.004899024963379,
+          "dyn2d": -0.0072374581083018,
+          "geo25d": 0.0158272758457397,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 8602.0,
+        "agent_s": 8600.2,
+        "input_tokens": 18782821,
+        "cached_input_tokens": 18455168,
+        "uncached_input_tokens": 327653,
+        "output_tokens": 74099,
+        "reasoning_tokens": 45745,
+        "total_tokens": 18856920,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 7569.9,
+        "agent_s": 6127.2,
+        "input_tokens": 22746290,
+        "cached_input_tokens": 22487505,
+        "uncached_input_tokens": 258785,
+        "output_tokens": 119533,
+        "reasoning_tokens": 76707,
+        "total_tokens": 22865823,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/agent.mp4",
+        "duration_s": 7.5,
+        "fps": 30.0,
         "width": 854,
         "height": 480
       }
