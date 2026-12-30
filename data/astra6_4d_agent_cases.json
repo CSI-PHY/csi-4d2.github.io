@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T16:28:29.791732Z",
+  "generated_utc": "2026-12-30T17:01:43.780837Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent · Rolling results",
     "harness": "Codex",
-    "scored_count": 47,
+    "scored_count": 48,
     "total_count": 50,
-    "real_count": 24,
+    "real_count": 25,
     "synthetic_count": 23,
     "summary": {
       "raw": {
-        "perceptual": 0.8994739195133777,
-        "dyn2d": 0.6149342647278072,
-        "geo25d": 0.7940067613967162,
+        "perceptual": 0.8983447762827078,
+        "dyn2d": 0.6110060261536995,
+        "geo25d": 0.7994346686767028,
         "geo3d": 0.9342281444241172,
         "dyn3d": 0.6966636698313505,
-        "overall": 0.7878613519786738
+        "overall": 0.7879354570737156
       },
       "agent": {
-        "perceptual": 0.8994017446294744,
-        "dyn2d": 0.6192295819848711,
-        "geo25d": 0.8262499816731571,
+        "perceptual": 0.8982542778054873,
+        "dyn2d": 0.6157273500833329,
+        "geo25d": 0.8301606995909182,
         "geo3d": 0.949134718262307,
         "dyn3d": 0.7620402711132845,
-        "overall": 0.8112112595326189
+        "overall": 0.811063463371066
       },
       "delta": {
-        "perceptual": -7.217488390333192e-05,
-        "dyn2d": 0.004295317257063967,
-        "geo25d": 0.03224322027644079,
+        "perceptual": -9.0498477220525e-05,
+        "dyn2d": 0.004721323929633404,
+        "geo25d": 0.03072603091421544,
         "geo3d": 0.014906573838189887,
         "dyn3d": 0.06537660128193407,
-        "overall": 0.023349907553945073
+        "overall": 0.023128006297350453
       },
-      "wins": 29,
+      "wins": 30,
       "losses": 18,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4910.574468085107,
-        "raw_median_wall_s": 4713.0,
-        "raw_n": 47,
-        "agent_mean_wall_s": 6347.204255319149,
-        "agent_median_wall_s": 5923.2,
-        "agent_n": 47,
-        "raw_mean_agent_s": 4909.110638297872,
-        "raw_median_agent_s": 4709.5,
-        "agent_mean_agent_s": 5250.765957446809,
-        "agent_median_agent_s": 4702.6
+        "raw_mean_wall_s": 4875.270833333333,
+        "raw_median_wall_s": 4637.0,
+        "raw_n": 48,
+        "agent_mean_wall_s": 6329.752083333333,
+        "agent_median_wall_s": 5907.049999999999,
+        "agent_n": 48,
+        "raw_mean_agent_s": 4873.814583333334,
+        "raw_median_agent_s": 4634.25,
+        "agent_mean_agent_s": 5240.302083333333,
+        "agent_median_agent_s": 4725.55
       },
       "token_summary": {
-        "raw_mean_total_tokens": 9313408.574468086,
-        "raw_mean_output_tokens": 73235.51063829787,
-        "raw_mean_reasoning_tokens": 46580.425531914894,
-        "raw_n": 47,
-        "agent_mean_total_tokens": 17878316.085106384,
-        "agent_mean_output_tokens": 135561.59574468085,
-        "agent_mean_reasoning_tokens": 93817.23404255319,
-        "agent_n": 47,
-        "raw_mean_input_tokens": 9240173.063829787,
-        "raw_mean_cached_input_tokens": 9129333.10638298,
-        "raw_mean_uncached_input_tokens": 110839.9574468085,
-        "agent_mean_input_tokens": 17742754.489361703,
-        "agent_mean_cached_input_tokens": 17474421.617021278,
-        "agent_mean_uncached_input_tokens": 268332.87234042556
+        "raw_mean_total_tokens": 9199606.75,
+        "raw_mean_output_tokens": 72914,
+        "raw_mean_reasoning_tokens": 46349.25,
+        "raw_n": 48,
+        "agent_mean_total_tokens": 17812038.958333332,
+        "agent_mean_output_tokens": 135503.60416666666,
+        "agent_mean_reasoning_tokens": 93811.70833333333,
+        "agent_n": 48,
+        "raw_mean_input_tokens": 9126692.75,
+        "raw_mean_cached_input_tokens": 9016770.666666666,
+        "raw_mean_uncached_input_tokens": 109922.08333333333,
+        "agent_mean_input_tokens": 17676535.354166668,
+        "agent_mean_cached_input_tokens": 17409227.75,
+        "agent_mean_uncached_input_tokens": 267307.6041666667
       }
     }
   },
@@ -1213,6 +1213,70 @@
         "input": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/input.mp4",
         "raw": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/raw.mp4",
         "agent": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/agent.mp4",
+        "duration_s": 8.0,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/physics_iq_benchmark_11_small_ball_rolling",
+      "slug": "real__physics_iq_benchmark_11_small_ball_rolling",
+      "split": "real",
+      "name": "physics_iq_benchmark_11_small_ball_rolling",
+      "display_name": "Physics-IQ 11 · Small ball rolling",
+      "scores": {
+        "raw": {
+          "overall": 0.6996961024791757,
+          "perceptual": 0.8452750444412231,
+          "dyn2d": 0.3241088195999242,
+          "geo25d": 0.9297044433963796,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7069791128262208,
+          "perceptual": 0.8443233370780945,
+          "dyn2d": 0.3525960717833812,
+          "geo25d": 0.9240179296171867,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.0072830103470451,
+          "perceptual": -0.0009517073631286,
+          "dyn2d": 0.028487252183457,
+          "geo25d": -0.0056865137791929,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3216.0,
+        "agent_s": 3214.9,
+        "input_tokens": 3793118,
+        "cached_input_tokens": 3726336,
+        "uncached_input_tokens": 66782,
+        "output_tokens": 57803,
+        "reasoning_tokens": 35484,
+        "total_tokens": 3850921,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 5509.5,
+        "agent_s": 4748.5,
+        "input_tokens": 14564236,
+        "cached_input_tokens": 14345116,
+        "uncached_input_tokens": 219120,
+        "output_tokens": 132778,
+        "reasoning_tokens": 93552,
+        "total_tokens": 14697014,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_11_small_ball_rolling/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_11_small_ball_rolling/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/real__physics_iq_benchmark_11_small_ball_rolling/agent.mp4",
         "duration_s": 8.0,
         "fps": 30.0,
         "width": 854,
