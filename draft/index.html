@@ -422,8 +422,9 @@
                   </tr>
                 </tbody>
                 <tbody class="bench-group bench-group--ours">
-                  <tr>
-                    <th scope="row" class="col-method">GPT-6 Astra [Max] + <strong class="method-ours">4D-Agent</strong> <span class="method-sub">(18/50)</span></th>
+                  <tr class="method-case-row" onclick="if (!event.target.closest('a') &amp;&amp; !window.getSelection()?.toString() &amp;&amp; !event.ctrlKey &amp;&amp; !event.metaKey &amp;&amp; !event.shiftKey &amp;&amp; !event.altKey) this.querySelector('a').click()">
+                    <th scope="row" class="col-method">GPT-6 Astra [Max] + <strong class="method-ours">4D-Agent</strong> <span class="method-sub">(18/50)</span>
+                      <a class="method-case-link" href="./cases/astra6-4d-agent/" aria-label="Inspect 18 matched cases for GPT-6 Astra [Max] + 4D-Agent">Inspect 18 cases <span aria-hidden="true">→</span></a></th>
                     <td class="col-harness">Codex</td>
                     <td class="col-num">0.9095</td>
                     <td class="col-num">0.6490</td>

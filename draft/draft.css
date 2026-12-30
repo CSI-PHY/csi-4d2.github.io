@@ -1329,3 +1329,22 @@ html.is-locked .gate {
   color: #b43c1a;
   margin: 12px 0 0;
 }
+
+.method-case-row { cursor: pointer; }
+.bench-table .method-case-row:is(:hover, :focus-within) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -1px var(--accent-border), 0 2px 6px rgb(36 88 216 / 9%);
+}
+.method-case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  margin-inline-start: .45rem;
+  padding: .17em .62em;
+  border: 1px solid var(--accent-border);
+  border-radius: 2em;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
