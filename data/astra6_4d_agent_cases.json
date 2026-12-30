@@ -1,68 +1,68 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T11:37:09.483854Z",
+  "generated_utc": "2026-12-30T11:44:56.584255Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent",
     "harness": "Codex",
-    "scored_count": 38,
+    "scored_count": 39,
     "total_count": 50,
-    "real_count": 17,
+    "real_count": 18,
     "synthetic_count": 21,
     "summary": {
       "raw": {
-        "perceptual": 0.9033786168223933,
-        "dyn2d": 0.6424478749838467,
-        "geo25d": 0.8240170586793997,
+        "perceptual": 0.901165552628346,
+        "dyn2d": 0.6335232231801027,
+        "geo25d": 0.8193320085890984,
         "geo3d": 0.9295664322340772,
         "dyn3d": 0.6805950716337791,
-        "overall": 0.7960010108706992
+        "overall": 0.7928364576530806
       },
       "agent": {
-        "perceptual": 0.9034696770341772,
-        "dyn2d": 0.6389122000772175,
-        "geo25d": 0.8468264969560391,
+        "perceptual": 0.900343079597522,
+        "dyn2d": 0.6311389197251236,
+        "geo25d": 0.8393428897047713,
         "geo3d": 0.9443698272197729,
         "dyn3d": 0.7442733241455659,
-        "overall": 0.8155703050865546
+        "overall": 0.8118936080785512
       },
       "delta": {
-        "perceptual": 9.106021178396578e-05,
-        "dyn2d": -0.0035356749066292113,
-        "geo25d": 0.022809438276639418,
+        "perceptual": -0.0008224730308239231,
+        "dyn2d": -0.002384303454979089,
+        "geo25d": 0.02001088111567293,
         "geo3d": 0.014803394985695675,
         "dyn3d": 0.0636782525117869,
-        "overall": 0.01956929421585535
+        "overall": 0.019057150425470498
       },
       "wins": 23,
-      "losses": 15,
+      "losses": 16,
       "ties": 0,
       "time_summary": {
-        "raw_mean_wall_s": 4867.894736842105,
-        "raw_median_wall_s": 4636.5,
-        "raw_n": 38,
-        "agent_mean_wall_s": 6136.421052631579,
-        "agent_median_wall_s": 5907.049999999999,
-        "agent_n": 38,
-        "raw_mean_agent_s": 4866.510526315789,
-        "raw_median_agent_s": 4634.15,
-        "agent_mean_agent_s": 4904.8105263157895,
-        "agent_median_agent_s": 4607.4
+        "raw_mean_wall_s": 4853.179487179487,
+        "raw_median_wall_s": 4560.0,
+        "raw_n": 39,
+        "agent_mean_wall_s": 6073.7692307692305,
+        "agent_median_wall_s": 5890.9,
+        "agent_n": 39,
+        "raw_mean_agent_s": 4851.784615384616,
+        "raw_median_agent_s": 4558.8,
+        "agent_mean_agent_s": 4860.066666666667,
+        "agent_median_agent_s": 4597.5
       },
       "token_summary": {
-        "raw_mean_total_tokens": 8843265.289473685,
-        "raw_mean_output_tokens": 72855.97368421052,
-        "raw_mean_reasoning_tokens": 46668.36842105263,
-        "raw_n": 38,
-        "agent_mean_total_tokens": 16948056.657894738,
-        "agent_mean_output_tokens": 120778.63157894737,
-        "agent_mean_reasoning_tokens": 82244.31578947368,
-        "agent_n": 38,
-        "raw_mean_input_tokens": 8770409.315789474,
-        "raw_mean_cached_input_tokens": 8661440,
-        "raw_mean_uncached_input_tokens": 108969.31578947368,
-        "agent_mean_input_tokens": 16827278.02631579,
-        "agent_mean_cached_input_tokens": 16587733.368421054,
-        "agent_mean_uncached_input_tokens": 239544.65789473685
+        "raw_mean_total_tokens": 8769977.307692308,
+        "raw_mean_output_tokens": 72480.41025641025,
+        "raw_mean_reasoning_tokens": 46284.61538461538,
+        "raw_n": 39,
+        "agent_mean_total_tokens": 16743791.205128206,
+        "agent_mean_output_tokens": 120258.48717948717,
+        "agent_mean_reasoning_tokens": 81767.66666666667,
+        "agent_n": 39,
+        "raw_mean_input_tokens": 8697496.897435898,
+        "raw_mean_cached_input_tokens": 8589837.128205128,
+        "raw_mean_uncached_input_tokens": 107659.76923076923,
+        "agent_mean_input_tokens": 16623532.717948718,
+        "agent_mean_cached_input_tokens": 16385488.256410256,
+        "agent_mean_uncached_input_tokens": 238044.46153846153
       }
     }
   },
@@ -1855,6 +1855,70 @@
         "agent": "../../assets/cases/astra6_4d_agent/synthetic__ML_02/agent.mp4",
         "duration_s": 4.4,
         "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/t_rex_01_bimanual_robotic_hands",
+      "slug": "real__t_rex_01_bimanual_robotic_hands",
+      "split": "real",
+      "name": "t_rex_01_bimanual_robotic_hands",
+      "display_name": "T-REX 01 · Bimanual robotic hands",
+      "scores": {
+        "raw": {
+          "overall": 0.676957961663188,
+          "perceptual": 0.8170691132545471,
+          "dyn2d": 0.47411861468104094,
+          "geo25d": 0.7396861570539759,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.6672512782162309,
+          "perceptual": 0.7815323770046234,
+          "dyn2d": 0.5080998912108506,
+          "geo25d": 0.7121215664332186,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": -0.0097066834469571,
+          "perceptual": -0.0355367362499237,
+          "dyn2d": 0.03398127652980966,
+          "geo25d": -0.0275645906207573,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4294.0,
+        "agent_s": 4292.2,
+        "input_tokens": 5926825,
+        "cached_input_tokens": 5868928,
+        "uncached_input_tokens": 57897,
+        "output_tokens": 58209,
+        "reasoning_tokens": 31702,
+        "total_tokens": 5985034,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 3693.0,
+        "agent_s": 3159.8,
+        "input_tokens": 8881211,
+        "cached_input_tokens": 8700174,
+        "uncached_input_tokens": 181037,
+        "output_tokens": 100493,
+        "reasoning_tokens": 63655,
+        "total_tokens": 8981704,
+        "telemetry_note": null
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/real__t_rex_01_bimanual_robotic_hands/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/real__t_rex_01_bimanual_robotic_hands/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/real__t_rex_01_bimanual_robotic_hands/agent.mp4",
+        "duration_s": 8.375,
+        "fps": 24.0,
         "width": 854,
         "height": 480
       }
