@@ -149,7 +149,7 @@
       if (z) { const i = $('img', z), f = z.closest('figure'); const c = f && $('figcaption:not([hidden])', f);
         return open(i.currentSrc || i.src, i.alt, c ? c.firstChild && [...c.childNodes].filter(n => n.nodeName !== 'BUTTON').map(n => n.textContent).join('').replace('点击放大。', '').replace('点击看全图；', '').trim() : '', z); }
       const s = e.target.closest('[data-zoom-src]');
-      if (s) open(`./assets/figures/${s.dataset.zoomSrc}.png`, s.textContent, NOTES[s.dataset.zoomSrc], s);
+      if (s) open(`../assets/figures/${s.dataset.zoomSrc}.png`, s.textContent, NOTES[s.dataset.zoomSrc], s);
     });
     img.addEventListener('click', e => { e.stopPropagation(); d.classList.toggle('is-full'); });
     d.addEventListener('click', e => { if (e.target !== img && !e.target.closest('.lb__cap')) d.close(); });
@@ -157,7 +157,7 @@
 
     radios($('#arch-lang'), v => {
       $$('.fig--arch figcaption').forEach(c => { c.hidden = c.dataset.lang !== v; });
-      const a = $('#arch-img'); a.src = `./assets/figures/architecture_${v}.png`;
+      const a = $('#arch-img'); a.src = `../assets/figures/architecture_${v}.png`;
       a.alt = v === 'cn' ? '架构图从视频输入开始，依次展示观测、写程序、参数反演和验证，再将反馈送回 Agent。' : '英文架构图标出从单目视频输入到独立可执行程序的阶段，以及评分隔离边界。';
     });
   }
@@ -467,7 +467,7 @@
             : model.additionsNote)
           : uf8Default.note;
         $('#uf8-download a').href = neon
-          ? './data/uf18-neon4.json' + new URL($('script[src*="app.js"]').src).search : uf8Default.href;
+          ? '../data/uf18-neon4.json' + new URL($('script[src*="app.js"]').src).search : uf8Default.href;
       }
       $('#uf-description').textContent = model.description || (isAstra ? '对比 Raw baseline 与 4D-Agent Unified Final（UF）的重建得分。' : description);
       $('#uf-unit').textContent = model.unit || (isAstra ? 'UF − Raw 以百分点（pp）表示。未出分的场景留空。' : unit);
@@ -479,7 +479,7 @@
       );
       $('#uf-title').textContent = model.name + ' + 4D-Agent';
       $('#uf-effort').textContent = model.effort;
-      $('#uf-download').href = './data/' + model.file + '.json' +
+      $('#uf-download').href = '../data/' + model.file + '.json' +
         (model.file === 'public12-opus55' ? new URL($('script[src*="app.js"]').src).search : '');
       if (model.file === 'subset50-opus56') $('#uf-download').href += new URL($('script[src*="app.js"]').src).search;
       $('#uf-download').hidden = !model.rows;
@@ -512,7 +512,7 @@
     addEventListener('popstate', restore);
   }
 
-  function initUF8(data, videos = './assets/videos/uf8/', model = 'GPT-6-Astra') {
+  function initUF8(data, videos = '../assets/videos/uf8/', model = 'GPT-6-Astra') {
     if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.model !== model ||
         ![8, 18].includes(data.rows?.length)) return null;
     return data.rows.map(r => ({
@@ -522,7 +522,7 @@
     }));
   }
 
-  function initSubset50(data, videos = './assets/videos/subset50-neon4/', model = 'Gemini-4-Neon') {
+  function initSubset50(data, videos = '../assets/videos/subset50-neon4/', model = 'Gemini-4-Neon') {
     if (data?.release !== 'c6bbfa60' || data.scorer !== '6c466be' || data.model !== model ||
         !Array.isArray(data.rows) || data.rows.length > 20) return [];
     return data.rows
@@ -536,9 +536,9 @@
 
   function initSubset50Opus56(data) {
     if (!data || !Array.isArray(data.rows) || data.rows.length > 50) return null;
-    const normBase = v => (typeof v === 'string' && /^(?:\.\/)?assets\/(?:[A-Za-z0-9_-]+\/)*$/.test(v))
-      ? (v.startsWith('./') ? v : './' + v) : null;
-    const videoBase = normBase(data.video_base) || './assets/videos/subset50-opus56/';
+    const normBase = v => (typeof v === 'string' && /^(?:\.\.?\/)?assets\/(?:[A-Za-z0-9_-]+\/)*$/.test(v))
+      ? (v.startsWith('../') ? v : v.startsWith('./') ? '../' + v.slice(2) : '../' + v) : null;
+    const videoBase = normBase(data.video_base) || '../assets/videos/subset50-opus56/';
     const rank = d => d === 'real' ? 0 : d === 'synthetic' ? 1 : 2;
     const rows = data.rows
       .filter(r => r && typeof r.id === 'string' && /^[A-Za-z0-9_.-]+$/.test(r.id))
@@ -598,7 +598,7 @@
       const dl = pcg ? node('download') : null;
       if (dl) {
         const q = new URL($('script[src*="app.js"]').src).search;
-        dl.href = (isOpus56 ? './data/physcodegym-opus56.json' : './data/physcodegym.json') + q;
+        dl.href = (isOpus56 ? '../data/physcodegym-opus56.json' : '../data/physcodegym.json') + q;
       }
       const name = models[key], label = isOpus56 ? 'v2.0' : activeRc.toUpperCase();
       node('title').textContent = name + ' + 4D-Agent';
@@ -613,7 +613,7 @@
       const rows = source.rows.map(({ id, scene, title, scores, width, height, frames, fps, clips, raw_note }) => ({
         id, width, height, frames, fps, clips, raw: scores[key].raw, agent: scores[key][activeRc],
         title: titleOf(scene, title), detail: scene, context: name + ' · ' + label,
-        base: './assets/videos/' + section + '/' + id + '/',
+        base: '../assets/videos/' + section + '/' + id + '/',
         rawFile: key + '-raw', agentFile: key + '-' + activeRc, rawNote: raw_note
       }));
       const billiards = pcg && key === 'astra' && activeRc === 'rc2' ? rows.find(r => r.id === 'p01') : null;
@@ -716,12 +716,12 @@
           ...row, agent: row.uf, caption: row.label || row.id,
           title: row.title || names[row.id] || 'Subset-50 · Raw 与 UF',
           detail: row.domain === 'real' ? '真实' : row.domain === 'synthetic' ? '合成' : (row.domain || ''),
-          base: (row.video_base || videoBase || './assets/videos/subset50-opus56/') + row.id + '/',
+          base: (row.video_base || videoBase || '../assets/videos/subset50-opus56/') + row.id + '/',
           rawFile: 'raw', agentFile: 'uf'
         }))
       : rows.map(row => ({
           ...row, agent: row.uf, title: names[row.id], detail: row.domain === 'real' ? '真实' : '合成',
-          base: './assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
+          base: '../assets/videos/public12/' + dir + row.id + '/', rawFile: 'raw', agentFile: 'agent'
         }));
     if (additions) scenes.push(...additions);
     const paired = scenes.filter(isPaired);
@@ -1908,7 +1908,7 @@
       location.reload();
     });
 
-    const readData = n => fetch(`./data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-d464c275f3f2' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-d464c275f3f2' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const readData = n => fetch(`../data/${n}.json` + (['public12-astra-rc2', 'public12-opus55', 'public12-neon4'].includes(n) ? '?v=ship-d464c275f3f2' : ['video2world', 'physcodegym', 'physcodegym-opus56', 'uf18-neon4', 'subset50-neon4', 'subset50-opus56', 'uf8-astra', 'uf-rechecks'].includes(n) ? '?v=ship-d464c275f3f2' : '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const scores = Promise.all($$('#uf-model button').map(async button => {
       const key = button.dataset.v;
       if (key === 'opus56') {
@@ -1923,8 +1923,8 @@
         neon ? readData('subset50-neon4').catch(() => null) : null]);
       const model = { file, dir: key === 'astra' ? '' : key + '/', rows };
       if (neon) {
-        const baseAdd = safe(initUF8, more, './assets/videos/uf18-neon4/', 'Gemini-4-Neon');
-        const extra50 = safe(initSubset50, sub50, './assets/videos/subset50-neon4/', 'Gemini-4-Neon') || [];
+        const baseAdd = safe(initUF8, more, '../assets/videos/uf18-neon4/', 'Gemini-4-Neon');
+        const extra50 = safe(initSubset50, sub50, '../assets/videos/subset50-neon4/', 'Gemini-4-Neon') || [];
         model.additions = Array.isArray(baseAdd) ? (extra50.length ? [...baseAdd, ...extra50] : baseAdd) : null;
         model.subset50Count = extra50.length;
       }

@@ -5,7 +5,7 @@
     "https://api.github.com/repos/CSI-PHY/csi-4d2.github.io/contents/board.json?ref=board-data";
   const FALLBACK_RAW_BASE =
     "https://raw.githubusercontent.com/CSI-PHY/csi-4d2.github.io/board-data/board.json";
-  const FALLBACK_LOCAL_BASE = "./data/colleague-board.json";
+  const FALLBACK_LOCAL_BASE = "../data/colleague-board.json";
   const REFRESH_INTERVAL_MS = 60000;
 
   const STATE_LABELS = {

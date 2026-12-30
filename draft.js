@@ -71,29 +71,17 @@
     });
   }
 
-  /* 1. Floating Right TOC visibility & active section spy + top-right switcher theme */
+  /* 1. Floating Right TOC visibility & active section spy */
   function initNavigationSpy() {
-    const intro = $("#top");
     const contents = $(".contents");
-    const switcher = $("#draft-switcher");
     const tocLinks = $$(".contents nav a");
     const sections = tocLinks
       .map((a) => ({ a, el: $(a.getAttribute("href")) }))
       .filter((x) => x.el);
 
+    if (contents) contents.classList.add("is-visible");
+
     function onScroll() {
-      const introRect = intro ? intro.getBoundingClientRect() : null;
-      const pastIntro = !introRect || introRect.bottom < 110;
-      if (contents) contents.classList.toggle("is-visible", pastIntro);
-      if (switcher) switcher.classList.toggle("draft-switcher--on-dark", !pastIntro);
-
-      // Update opening scrub progress bar purely from scroll depth over intro
-      if (intro && introRect) {
-        const total = Math.max(1, intro.offsetHeight);
-        const prog = Math.max(0, Math.min(1, -introRect.top / total));
-        intro.style.setProperty("--scrub-progress", prog.toFixed(3));
-      }
-
       let active = sections[0];
       const probeY = window.innerHeight * 0.28;
       for (const item of sections) {
