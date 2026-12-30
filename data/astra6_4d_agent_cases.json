@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-30T17:09:10.201912Z",
+  "generated_utc": "2026-12-30T17:57:31.110246Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent · Rolling results",
     "harness": "Codex",
@@ -18,20 +18,20 @@
         "overall": 0.7897381482259573
       },
       "agent": {
-        "perceptual": 0.8994903935461628,
-        "dyn2d": 0.6159974533010107,
+        "perceptual": 0.8995795578372722,
+        "dyn2d": 0.6161739505311933,
         "geo25d": 0.8301606995909182,
-        "geo3d": 0.9507653921997795,
-        "dyn3d": 0.7650394768864925,
-        "overall": 0.8122906831048727
+        "geo3d": 0.9510635134841626,
+        "dyn3d": 0.7653495417569904,
+        "overall": 0.8124654526401074
       },
       "delta": {
-        "perceptual": -0.0001806093721973551,
-        "dyn2d": 0.00338651534292527,
+        "perceptual": -9.144508108799796e-05,
+        "dyn2d": 0.0035630125731077734,
         "geo25d": 0.03072603091421544,
-        "geo3d": 0.014508959293986354,
-        "dyn3d": 0.06432177821564751,
-        "overall": 0.022552534878915443
+        "geo3d": 0.01480708057836939,
+        "dyn3d": 0.06463184308614542,
+        "overall": 0.022727304414150006
       },
       "wins": 30,
       "losses": 19,
@@ -40,29 +40,29 @@
         "raw_mean_wall_s": 4863.734693877551,
         "raw_median_wall_s": 4561.0,
         "raw_n": 49,
-        "agent_mean_wall_s": 6272.212244897959,
-        "agent_median_wall_s": 5890.9,
+        "agent_mean_wall_s": 6179.812244897959,
+        "agent_median_wall_s": 5817.1,
         "agent_n": 49,
         "raw_mean_agent_s": 4862.263265306123,
         "raw_median_agent_s": 4559.0,
-        "agent_mean_agent_s": 5197.5,
-        "agent_median_agent_s": 4702.6
+        "agent_mean_agent_s": 5135.4795918367345,
+        "agent_median_agent_s": 4617.3
       },
       "token_summary": {
         "raw_mean_total_tokens": 9166137.489795918,
         "raw_mean_output_tokens": 72846.42857142857,
         "raw_mean_reasoning_tokens": 46357.4081632653,
         "raw_n": 49,
-        "agent_mean_total_tokens": 17619856.08163265,
-        "agent_mean_output_tokens": 134808.08163265305,
-        "agent_mean_reasoning_tokens": 93194.95918367348,
+        "agent_mean_total_tokens": 17298085.81632653,
+        "agent_mean_output_tokens": 134270.55102040817,
+        "agent_mean_reasoning_tokens": 92814.36734693877,
         "agent_n": 49,
         "raw_mean_input_tokens": 9093291.06122449,
         "raw_mean_cached_input_tokens": 8984019.591836736,
         "raw_mean_uncached_input_tokens": 109271.4693877551,
-        "agent_mean_input_tokens": 17485048,
-        "agent_mean_cached_input_tokens": 17219143.979591835,
-        "agent_mean_uncached_input_tokens": 265904.02040816325
+        "agent_mean_input_tokens": 17163815.265306123,
+        "agent_mean_cached_input_tokens": 16898703.591836736,
+        "agent_mean_uncached_input_tokens": 265111.67346938775
       }
     }
   },
@@ -2963,20 +2963,20 @@
           "dyn3d": 0.8982479485749071
         },
         "agent": {
-          "overall": 0.8698088283971952,
-          "perceptual": 0.966584712266922,
-          "dyn2d": 0.6431823134438824,
+          "overall": 0.8810364811017775,
+          "perceptual": 0.9709537625312805,
+          "dyn2d": 0.6691274062807104,
           "geo25d": null,
-          "geo3d": 0.9782786276191473,
-          "dyn3d": 0.891189660258829
+          "geo3d": 0.9854335384443402,
+          "dyn3d": 0.8986312171507789
         },
         "delta": {
-          "overall": -0.0340185185940565,
-          "perceptual": -0.0061174929141998,
-          "dyn2d": -0.1180567866647774,
+          "overall": -0.0227908658894742,
+          "perceptual": -0.0017484426498413,
+          "dyn2d": -0.0921116938279494,
           "geo25d": null,
-          "geo3d": -0.0048415064811707,
-          "dyn3d": -0.0070582883160781
+          "geo3d": 0.0023134043440222,
+          "dyn3d": 0.0003832685758718
         }
       },
       "raw_cost": {
@@ -2991,14 +2991,14 @@
         "telemetry_note": null
       },
       "agent_cost": {
-        "wall_s": 7254.4,
-        "agent_s": 5271.0,
-        "input_tokens": 22019835,
-        "cached_input_tokens": 21829577,
-        "uncached_input_tokens": 190258,
-        "output_tokens": 92174,
-        "reasoning_tokens": 63547,
-        "total_tokens": 22112009,
+        "wall_s": 2726.8,
+        "agent_s": 2232.0,
+        "input_tokens": 6279431,
+        "cached_input_tokens": 6127998,
+        "uncached_input_tokens": 151433,
+        "output_tokens": 65835,
+        "reasoning_tokens": 44898,
+        "total_tokens": 6345266,
         "telemetry_note": null
       },
       "videos": {
