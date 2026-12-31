@@ -1,45 +1,134 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T19:42:00Z",
+  "generated_utc": "2026-12-31T20:06:00Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
     "harness": "Claude Code",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 1,
+    "scored_count": 2,
     "total_count": 50,
-    "real_count": 1,
+    "real_count": 2,
     "synthetic_count": 0,
     "summary": {
       "raw": {
-        "perceptual": 0.9601957201957703,
-        "dyn2d": 0.9584335188980572,
-        "geo25d": 0.8214935625770262,
+        "perceptual": 0.9202154576778412,
+        "dyn2d": 0.8119246449222987,
+        "geo25d": 0.7951357131534667,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.9133742672236179
+        "overall": 0.8424252719178688
       },
       "agent": {
-        "perceptual": 0.9650976359844208,
-        "dyn2d": 0.9605181356028097,
-        "geo25d": 0.9093269065820745,
+        "perceptual": 0.9310130625963211,
+        "dyn2d": 0.8507092343883928,
+        "geo25d": 0.8848567837492542,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.9449808927231017
+        "overall": 0.8888596935779895
       },
       "delta": {
-        "perceptual": 0.0049019157886505,
-        "dyn2d": 0.0020846167047525,
-        "geo25d": 0.0878333440050483,
+        "perceptual": 0.0107976049184799,
+        "dyn2d": 0.0387845894660941,
+        "geo25d": 0.0897210705957875,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.0316066254994838
+        "overall": 0.0464344216601207
       },
-      "wins": 1,
+      "wins": 2,
       "losses": 0,
       "ties": 0
     }
   },
   "cases": [
+    {
+      "id": "real/aloha_unleashed_01_tying_shoelace_bow",
+      "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
+      "split": "real",
+      "name": "aloha_unleashed_01_tying_shoelace_bow",
+      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_9d8c08ac3ec4",
+      "scores": {
+        "raw": {
+          "overall": 0.7714762766121197,
+          "perceptual": 0.8802351951599121,
+          "dyn2d": 0.6654157709465401,
+          "geo25d": 0.7687778637299071,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.8327384944328772,
+          "perceptual": 0.8969284892082214,
+          "dyn2d": 0.740900333173976,
+          "geo25d": 0.8603866609164338,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.0612622178207575,
+          "perceptual": 0.0166932940483093,
+          "dyn2d": 0.0754845622274359,
+          "geo25d": 0.0916087971865267,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4527.5,
+        "agent_s": 4527.5,
+        "num_turns": 92,
+        "n_tool_uses": 90,
+        "builds_total": 4,
+        "builds_full": 4,
+        "full_avg_s": 384.4,
+        "uncached_input_tokens": 90,
+        "cache_creation_tokens": 318801,
+        "cached_input_tokens": 7497448,
+        "output_tokens": 125963,
+        "reasoning_tokens": 49510,
+        "fresh_tokens": 444854,
+        "total_tokens": 7942302,
+        "telemetry_note": "Colleague raw baseline p5_7e5da97e9bf8 (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 5858.0,
+        "agent_s": 5598.0,
+        "time_to_first_full_s": 4922.5,
+        "num_turns": 182,
+        "n_tool_uses": 163,
+        "builds_total": 15,
+        "builds_fast": 4,
+        "builds_preview": 7,
+        "builds_full": 4,
+        "fast_avg_s": 6.81,
+        "preview_avg_s": 145.82,
+        "full_avg_s": 242.25,
+        "uncached_input_tokens": 192,
+        "cache_creation_tokens": 602074,
+        "cached_input_tokens": 13193429,
+        "output_tokens": 217240,
+        "reasoning_tokens": 95858,
+        "fresh_tokens": 819506,
+        "total_tokens": 14012935,
+        "primitives": {
+          "status": 11,
+          "observe": 18,
+          "compile_total": 15,
+          "diff": 7,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/agent.mp4",
+        "duration_s": 11.5,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
     {
       "id": "real/phys101_04_suspended_spring_mass",
       "slug": "real__phys101_04_suspended_spring_mass",
