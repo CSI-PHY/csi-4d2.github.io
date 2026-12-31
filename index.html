@@ -88,19 +88,30 @@
 
         <figure class="paper-figure" id="fig-system-overview">
           <div class="figure-viewport">
-            <button type="button" class="figure-button" data-title="System Overview — 4D-agent &amp; Agent-World Interface (AWI)" aria-label="Enlarge System Overview figure">
+            <button type="button" class="figure-button" data-title="System Overview: 4D-agent &amp; Agent-World Interface (AWI)" aria-label="Enlarge System Overview figure">
               <img src="./assets/figures/awi_system_overview.svg" alt="System overview of 4D-agent illustrating the bidirectional loop between Agent (Foundation Model and Coding Agent Harness), the Agent-World Interface (AWI) bridge (observe, diff, status, compile, checkpoint), and the 4D World (World Simulator and Real/Synthetic 4D Scenes)." width="1660" height="468" style="display:block;width:100%;height:auto;" />
               <span class="enlarge-label" aria-hidden="true">⤢</span>
             </button>
           </div>
           <figcaption>
-            <strong>System Overview.</strong> The <strong>Agent&ndash;World Interface (AWI)</strong> bridges model-agnostic coding agents (<em>Foundation Model</em> + <em>Harness</em>) and executable <em>4D Worlds</em> (<em>World Simulator</em> + <em>4D Scenes</em>) through five minimal primitives: read-only perceptual priors and decoupled diagnostics (<code>observe</code>, <code>diff</code>, <code>status</code>) paired with tiered compilation and reversible snapshots (<code>compile</code>, <code>checkpoint</code>).
+            <strong>System Overview.</strong> The <strong>Agent-World Interface (AWI)</strong> bridges model-agnostic coding agents (<em>Foundation Model</em> + <em>Harness</em>) and executable <em>4D Worlds</em> (<em>World Simulator</em> + <em>4D Scenes</em>) through five minimal primitives: read-only perceptual priors and decoupled diagnostics (<code>observe</code>, <code>diff</code>, <code>status</code>) paired with tiered compilation and reversible snapshots (<code>compile</code>, <code>checkpoint</code>).
           </figcaption>
         </figure>
       </section>
 
-      <section class="article-section why-awi-section blank-section" id="why-awi" aria-labelledby="why-awi-heading">
+      <section class="article-section why-awi-section" id="why-awi" aria-labelledby="why-awi-heading" tabindex="-1">
         <h2 id="why-awi-heading">Why Agent-World Interface?</h2>
+        <div class="prose lead-prose">
+          <p>
+            <strong>We believe physical intelligence does not require a separate intelligence siloed from digital intelligence; it is a natural extension of general-purpose coding agents.</strong> Behind this belief is a bet on <strong>code as a universal, executable representation of the physical world</strong>. Looking toward general physical intelligence, we see a compounding flywheel: <strong>coding agents author faithful simulation code (<em>environment scaling</em>) &rarr; large-scale reinforcement learning trains physical agents inside those worlds &rarr; learned capabilities generalize to the real world.</strong> In this work, we focus squarely on the most upstream bottleneck of that flywheel: <em>can a general-purpose coding agent observe the real physical world and write faithful, executable 4D simulations?</em>
+          </p>
+          <p>
+            General-purpose coding agents are scaling rapidly, yet every time they conquer a new domain, progress hinges not only on stronger models, but on <strong>the right interface</strong> connecting the agent to its environment. In software engineering, the <strong>Agent-Computer Interface (ACI)</strong>, built around terminals, compilers, unit tests, and version control, made codebases legible, fast to verify, and reversible. More recently, minimal tool interfaces have begun connecting the same coding-agent loop directly to physical embodiments. <strong>Executable 4D world modeling is missing that exact bridge: an Agent-World Interface (AWI).</strong> Unlike a software repository, a continuous 4D physical world cannot be grepped, unit-tested in milliseconds, or diffed line by line. As a result, even frontier raw coding agents remain blind to metric 3D structure and dynamics, bottlenecked by slow simulation renders, and unable to iterate safely.
+          </p>
+          <p>
+            Cruially, building an AWI does <strong>not</strong> mean wrapping a coding agent in a heavy, domain-specific pipeline packed with hardcoded solvers, heuristic alarms, and opinionated judges. As foundation models advance across generations and families, rigid wrappers age poorly: they add tool-call friction for weaker models and actively compete with the native reasoning of stronger ones. Instead, we design the Agent-World Interface around a strict separation of concerns: <strong>measurement and execution belong to the interface; reasoning and judgment belong to the model.</strong> By exposing continuous physical observations as programmable data, making world simulation fast and reversible, and keeping diagnostics strictly quantitative and verdict-free, AWI remains <strong>model-agnostic</strong>, <strong>simulator-agnostic</strong>, and built to ride the scaling curve of future coding agents rather than fight it.
+          </p>
+        </div>
       </section>
 
       <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
