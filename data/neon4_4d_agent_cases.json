@@ -1,43 +1,133 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T19:42:00Z",
+  "generated_utc": "2026-12-31T22:32:00Z",
   "cohort": {
     "title": "Gemini 4 Neon [XHigh] + 4D-Agent · Rolling results",
     "harness": "Antigravity",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 0,
+    "scored_count": 1,
     "total_count": 50,
-    "real_count": 0,
+    "real_count": 1,
     "synthetic_count": 0,
     "summary": {
       "raw": {
-        "perceptual": null,
-        "dyn2d": null,
-        "geo25d": null,
+        "perceptual": 0.9530792832374573,
+        "dyn2d": 0.9295084900353382,
+        "geo25d": 0.700848781007049,
         "geo3d": null,
         "dyn3d": null,
-        "overall": null
+        "overall": 0.8611455180932815
       },
       "agent": {
-        "perceptual": null,
-        "dyn2d": null,
-        "geo25d": null,
+        "perceptual": 0.9602587521076202,
+        "dyn2d": 0.9455258286783166,
+        "geo25d": 0.9032546606183124,
         "geo3d": null,
         "dyn3d": null,
-        "overall": null
+        "overall": 0.9363464138014165
       },
       "delta": {
-        "perceptual": null,
-        "dyn2d": null,
-        "geo25d": null,
+        "perceptual": 0.0071794688701629,
+        "dyn2d": 0.0160173386429784,
+        "geo25d": 0.2024058796112634,
         "geo3d": null,
         "dyn3d": null,
-        "overall": null
+        "overall": 0.075200895708135
       },
-      "wins": 0,
+      "wins": 1,
       "losses": 0,
       "ties": 0
     }
   },
-  "cases": []
+  "cases": [
+    {
+      "id": "real/phys101_04_suspended_spring_mass",
+      "slug": "real__phys101_04_suspended_spring_mass",
+      "split": "real",
+      "name": "phys101_04_suspended_spring_mass",
+      "display_name": "Phys101 04 · Suspended spring mass",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_14fc1da76bdb",
+      "scores": {
+        "raw": {
+          "overall": 0.8611455180932815,
+          "perceptual": 0.9530792832374573,
+          "dyn2d": 0.9295084900353382,
+          "geo25d": 0.700848781007049,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.9363464138014165,
+          "perceptual": 0.9602587521076202,
+          "dyn2d": 0.9455258286783166,
+          "geo25d": 0.9032546606183124,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.075200895708135,
+          "perceptual": 0.0071794688701629,
+          "dyn2d": 0.0160173386429784,
+          "geo25d": 0.2024058796112634,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 18855.1,
+        "agent_s": 14247.0,
+        "num_turns": null,
+        "n_tool_uses": 258,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": 598.0,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": 155423,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_7873f404f26b (Torch closure; agy raw transcript purged on Mini, wall/builds/tools/thinking verified)"
+      },
+      "agent_cost": {
+        "wall_s": 14763.7,
+        "agent_s": 14700.3,
+        "time_to_first_full_s": 3267.3,
+        "num_turns": 616,
+        "n_tool_uses": 764,
+        "builds_total": 98,
+        "builds_fast": 14,
+        "builds_preview": 73,
+        "builds_full": 11,
+        "fast_avg_s": 5.35,
+        "preview_avg_s": 20.28,
+        "full_avg_s": 148.96,
+        "uncached_input_tokens": 2544444,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 175300804,
+        "output_tokens": 1308734,
+        "reasoning_tokens": 493522,
+        "fresh_tokens": 3853178,
+        "total_tokens": 179153982,
+        "primitives": {
+          "status": 4,
+          "observe": 82,
+          "compile_total": 98,
+          "diff": 107,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/real__phys101_04_suspended_spring_mass/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/real__phys101_04_suspended_spring_mass/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/real__phys101_04_suspended_spring_mass/agent.mp4",
+        "duration_s": 3.733333,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    }
+  ]
 }
