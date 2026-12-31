@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="draft.css?v=6" />
+  <link rel="stylesheet" href="draft.css?v=7" />
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
 </head>
 <body>
@@ -83,6 +83,18 @@
             Coding agents are increasingly being tasked with turning visual observations of the physical world into executable 4D simulations. Just as strong code generation alone falls short of software engineering without interfaces for repository navigation and test feedback, we posit that turning plausible graphics scripts into faithful 4D world models requires specially-built interfaces that ground discrete programs in continuous visual and physical observations. We investigate how interface design affects the performance of coding agents in 4D world modeling. As a result of this exploration, we introduce 4D-agent: a system that enables coding agents to autonomously reconstruct and simulate dynamic 4D scenes from monocular video. 4D-agent's custom agent-world interface (AWI) significantly enhances an agent's ability to measure spatiotemporal scene structure from video, calibrate physical parameters without slow full renders, and verify edits through decoupled visual-physical diagnostics and regression guardrails. We evaluate 4D-agent on 4DCodeBench, PhysCodeGym, and our newly introduced 4D-bench, achieving <span class="tbd" style="color:#c0392b;font-weight:500;">[state-of-the-art performance across all three benchmarks, with gains of +X.X%, +Y.Y%, and +Z.Z%, respectively]</span>, far exceeding raw coding agents. Finally, we provide insight into how the design of the AWI impacts agents' behavior and performance.
           </p>
         </div>
+
+        <figure class="paper-figure" id="fig-system-overview">
+          <div class="figure-viewport">
+            <button type="button" class="figure-button" data-title="System Overview — 4D-agent &amp; Agent-World Interface (AWI)" aria-label="Enlarge System Overview figure">
+              <img src="./assets/figures/awi_system_overview.svg" alt="System overview of 4D-agent illustrating the bidirectional loop between Agent (Foundation Model and Coding Agent Harness), the Agent-World Interface (AWI) bridge (observe, diff, status, compile, checkpoint), and the 4D World (World Simulator and Real/Synthetic 4D Scenes)." width="1660" height="468" style="display:block;width:100%;height:auto;" />
+              <span class="enlarge-label" aria-hidden="true">⤢</span>
+            </button>
+          </div>
+          <figcaption>
+            <strong>System Overview.</strong> The <strong>Agent&ndash;World Interface (AWI)</strong> bridges model-agnostic coding agents (<em>Foundation Model</em> + <em>Harness</em>) and executable <em>4D Worlds</em> (<em>World Simulator</em> + <em>4D Scenes</em>) through five minimal primitives: read-only perceptual priors and decoupled diagnostics (<code>observe</code>, <code>diff</code>, <code>status</code>) paired with tiered compilation and reversible snapshots (<code>compile</code>, <code>checkpoint</code>).
+          </figcaption>
+        </figure>
       </section>
 
       <section class="article-section problem-setup-section blank-section" id="problem-setup" aria-labelledby="problem-setup-heading">
