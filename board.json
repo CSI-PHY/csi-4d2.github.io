@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-31T16:51:38Z",
+  "synced_utc": "2026-12-31T16:57:45Z",
   "summary": {
     "branches": 11,
     "total": 432,
     "pending": 279,
-    "running": 6,
+    "running": 5,
     "completed": 0,
-    "uploaded": 147,
+    "uploaded": 148,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 900286.3,
-    "total_tokens": 2236818662,
+    "wall_s": 901522.5,
+    "total_tokens": 2256408889,
     "prior_done_total": 32,
     "target_total_sum": 464,
-    "done": 147,
+    "done": 148,
     "issues": 0
   },
   "branches": [
@@ -5256,23 +5256,23 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "6266f6fb",
-      "head_commit_utc": "2026-12-31T16:49:53Z",
-      "status_updated_utc": "2026-12-31T16:49:49Z",
+      "head_sha": "ce1403b8",
+      "head_commit_utc": "2026-12-31T16:56:43Z",
+      "status_updated_utc": "2026-12-31T16:56:40Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 41,
-        "running": 6,
+        "running": 5,
         "completed": 0,
-        "uploaded": 3,
+        "uploaded": 4,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 99674.0,
-        "total_tokens": 42080628
+        "wall_s": 100910.2,
+        "total_tokens": 61670855
       },
       "scenes": [
         {
@@ -5391,15 +5391,15 @@
           "slot": 9,
           "scene": "agi_bot_world_02_dual_arm_robot",
           "domain": "real",
-          "state": "running",
+          "state": "uploaded",
           "attempt": 1,
-          "wall_s": 9000.1,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
-          "drive_uploaded": false,
+          "wall_s": 10236.31,
+          "total_tokens": 19590227,
+          "compactions": 1,
+          "audits_passed": false,
+          "drive_uploaded": true,
           "started_utc": "2026-12-31T14:03:10.941507+00:00",
-          "finished_utc": null
+          "finished_utc": "2026-12-31T16:53:47Z"
         },
         {
           "slot": 10,
