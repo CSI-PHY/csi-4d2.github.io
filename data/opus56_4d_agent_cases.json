@@ -75,9 +75,20 @@
         }
       },
       "raw_cost": {
-        "wall_s": null,
-        "agent_s": null,
-        "total_tokens": null,
+        "wall_s": 1827.5,
+        "agent_s": 1827.5,
+        "num_turns": 89,
+        "n_tool_uses": 79,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": 90.24,
+        "uncached_input_tokens": 94,
+        "cache_creation_tokens": 212650,
+        "cached_input_tokens": 4509974,
+        "output_tokens": 96101,
+        "reasoning_tokens": 34239,
+        "fresh_tokens": 308845,
+        "total_tokens": 4818819,
         "telemetry_note": "Colleague raw baseline p5_48f3de0a0f5a (4DCodeBench@6c466be)"
       },
       "agent_cost": {

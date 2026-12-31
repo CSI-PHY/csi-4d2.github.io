@@ -90,23 +90,31 @@
     const rate = cohort.scored_count ? (100 * summary.wins / cohort.scored_count).toFixed(1) + "%" : "—";
     note(split, rate + " win rate" + (summary.ties ? " · " + summary.ties + " tied" : ""));
 
+    const rawWall = avgOf(rows, r => r.raw_cost?.wall_s ?? r.raw_cost?.agent_s);
     const agentWall = avgOf(rows, r => r.agent_cost?.wall_s ?? r.agent_cost?.agent_s);
+    const rawBuilds = avgOf(rows, r => r.raw_cost?.builds_total);
     const agentBuilds = avgOf(rows, r => r.agent_cost?.builds_total);
+    const rawTurns = avgOf(rows, r => r.raw_cost?.num_turns);
     const agentTurns = avgOf(rows, r => r.agent_cost?.num_turns);
     const firstFull = avgOf(rows, r => r.agent_cost?.time_to_first_full_s);
     const minutes = n => finite(n) ? (n / 60).toFixed(1) + " min" : "—";
     const timing = kpi("Mean time & iterations",
-      el("b", "num", minutes(agentWall.mean)),
-      el("span", "ratio", finite(agentBuilds.mean) ? agentBuilds.mean.toFixed(1) + " builds" : "— builds"));
-    note(timing, (finite(agentTurns.mean) ? Math.round(agentTurns.mean) + " avg turns" : "— turns") +
-      (finite(firstFull.mean) ? " · 1st valid full @ " + minutes(firstFull.mean) : ""));
+      el("b", "num", (finite(rawWall.mean) ? minutes(rawWall.mean) + " → " : "") + minutes(agentWall.mean)),
+      el("span", "ratio", finite(agentBuilds.mean) ? (finite(rawBuilds.mean) ? rawBuilds.mean.toFixed(0) + "→" : "") + agentBuilds.mean.toFixed(1) + " builds" : "— builds"));
+    note(timing, "Turns " + (finite(rawTurns.mean) ? Math.round(rawTurns.mean) + " → " : "") + (finite(agentTurns.mean) ? Math.round(agentTurns.mean) : "—") +
+      (finite(firstFull.mean) ? " · 1st full @ " + minutes(firstFull.mean) : ""));
 
+    const rawTot = avgOf(rows, r => r.raw_cost?.total_tokens);
     const agentTot = avgOf(rows, r => r.agent_cost?.total_tokens);
+    const rawFresh = avgOf(rows, r => freshTokens(r.raw_cost));
     const agentFresh = avgOf(rows, r => freshTokens(r.agent_cost));
+    const rawOut = avgOf(rows, r => r.raw_cost?.output_tokens);
     const agentOut = avgOf(rows, r => r.agent_cost?.output_tokens);
+    const rawThink = avgOf(rows, r => r.raw_cost?.reasoning_tokens);
     const agentThink = avgOf(rows, r => r.agent_cost?.reasoning_tokens);
-    const tokenCard = kpi("Mean token usage", el("b", "num", tokens(agentTot.mean)));
-    note(tokenCard, "Fresh " + tokens(agentFresh.mean) + " · Output " + tokens(agentOut.mean) + " (thinking " + tokens(agentThink.mean) + ")");
+    const tokenCard = kpi("Mean token usage", el("b", "num", (finite(rawTot.mean) ? tokens(rawTot.mean) + " → " : "") + tokens(agentTot.mean)));
+    note(tokenCard, "Fresh " + (finite(rawFresh.mean) ? tokens(rawFresh.mean) + " → " : "") + tokens(agentFresh.mean));
+    note(tokenCard, "Output " + (finite(rawOut.mean) ? tokens(rawOut.mean) + " → " : "") + tokens(agentOut.mean) + " (think " + (finite(rawThink.mean) ? tokens(rawThink.mean) + " → " : "") + tokens(agentThink.mean) + ")");
   }
 
   function telemetryStrip(row) {

@@ -876,10 +876,10 @@ figcaption code {
 }
 .bench-table {
   width: 100%;
-  min-width: 820px;
+  min-width: 0;
   border-collapse: collapse;
-  font-size: 0.96rem;
-  line-height: 1.45;
+  font-size: 0.91rem;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -894,34 +894,34 @@ figcaption code {
   white-space: nowrap;
 }
 .bench-head-groups th {
-  padding: 15px 14px 6px;
+  padding: 13px 8px 5px;
   vertical-align: bottom;
 }
 .bench-head-groups th.col-method,
 .bench-head-groups th.col-harness,
 .bench-head-groups th.col-overall {
-  padding-bottom: 14px;
-  font-size: 0.9rem;
+  padding-bottom: 12px;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--ink);
 }
 .bench-head-groups th.col-group {
   text-align: center;
-  padding: 13px 10px 4px;
+  padding: 11px 6px 4px;
 }
 .bench-grp {
   display: block;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
   border-bottom: 1px solid #d5dce7;
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .bench-head-metrics th {
-  padding: 5px 14px 14px;
-  font-size: 0.87rem;
+  padding: 4px 7px 12px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #3d4654;
 }
@@ -934,29 +934,49 @@ figcaption code {
 
 .bench-table .col-method {
   text-align: left;
-  padding-left: 24px;
-  padding-right: 16px;
+  padding-left: 16px;
+  padding-right: 10px;
   font-weight: 500;
   white-space: nowrap;
 }
+.bench-table .method-case-row .col-method {
+  white-space: normal;
+  line-height: 1.35;
+}
+.bench-table .method-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+.bench-table .method-meta .method-sub {
+  margin-left: 0;
+  font-size: 0.78rem;
+}
+.bench-table .method-meta .method-case-link {
+  margin-left: 0;
+  font-size: 0.74rem;
+  padding: 1px 8px;
+}
 .bench-table .col-harness {
   text-align: left;
-  padding-left: 12px;
-  padding-right: 18px;
+  padding-left: 8px;
+  padding-right: 10px;
   color: #566172;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   white-space: nowrap;
 }
 .bench-table .col-num {
   text-align: center;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: 7px;
+  padding-right: 7px;
   white-space: nowrap;
 }
 .bench-table .col-overall {
   text-align: center;
-  padding-left: 18px;
-  padding-right: 24px;
+  padding-left: 10px;
+  padding-right: 14px;
   border-left: 1px solid #e7ebf2;
   font-weight: 600;
   white-space: nowrap;
@@ -1039,8 +1059,11 @@ figcaption code {
   color: var(--muted);
 }
 .bench-table .overall-delta {
-  margin-left: 5px;
-  font-size: 0.78rem;
+  display: block;
+  margin-left: 0;
+  margin-top: 2px;
+  font-size: 0.73rem;
+  line-height: 1.15;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
