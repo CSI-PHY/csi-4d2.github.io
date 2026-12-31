@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-31T17:05:55Z",
+  "synced_utc": "2026-12-31T17:09:59Z",
   "summary": {
     "branches": 11,
     "total": 432,
-    "pending": 278,
+    "pending": 277,
     "running": 4,
-    "completed": 2,
+    "completed": 3,
     "uploaded": 148,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 905017.0,
-    "total_tokens": 2310419316,
+    "wall_s": 906136.7,
+    "total_tokens": 2338107714,
     "prior_done_total": 32,
     "target_total_sum": 464,
-    "done": 150,
+    "done": 151,
     "issues": 0
   },
   "branches": [
@@ -5256,23 +5256,23 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "84084c82",
-      "head_commit_utc": "2026-12-31T17:04:56Z",
-      "status_updated_utc": "2026-12-31T17:04:52Z",
+      "head_sha": "f48e4bd4",
+      "head_commit_utc": "2026-12-31T17:09:39Z",
+      "status_updated_utc": "2026-12-31T17:09:35Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
-        "pending": 40,
+        "pending": 39,
         "running": 4,
-        "completed": 2,
+        "completed": 3,
         "uploaded": 4,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 104404.7,
-        "total_tokens": 115681282
+        "wall_s": 105524.4,
+        "total_tokens": 143369680
       },
       "scenes": [
         {
@@ -5349,15 +5349,15 @@
           "slot": 6,
           "scene": "robo360_02_robotic_arm_gathering",
           "domain": "real",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 9900.1,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
+          "wall_s": 11019.75,
+          "total_tokens": 27688398,
+          "compactions": 1,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2026-12-31T14:03:00.922730+00:00",
-          "finished_utc": null
+          "finished_utc": "2026-12-31T17:06:40Z"
         },
         {
           "slot": 7,
@@ -5503,14 +5503,14 @@
           "slot": 17,
           "scene": "PF_03",
           "domain": "synthetic",
-          "state": "pending",
+          "state": "running",
           "attempt": 1,
           "wall_s": 3600.8,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
           "drive_uploaded": false,
-          "started_utc": "2026-12-30T17:56:14.584083+00:00",
+          "started_utc": "2026-12-31T17:08:29.041449+00:00",
           "finished_utc": null
         },
         {
