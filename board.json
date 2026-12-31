@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-31T15:34:15Z",
+  "synced_utc": "2026-12-31T15:36:21Z",
   "summary": {
     "branches": 11,
     "total": 432,
@@ -11,7 +11,7 @@
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 863605.6,
+    "wall_s": 867205.7,
     "total_tokens": 2215565388,
     "prior_done_total": 32,
     "target_total_sum": 464,
@@ -5256,9 +5256,9 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "9353712d",
-      "head_commit_utc": "2026-12-31T15:33:11Z",
-      "status_updated_utc": "2026-12-31T15:33:06Z",
+      "head_sha": "7ab4274f",
+      "head_commit_utc": "2026-12-31T15:35:26Z",
+      "status_updated_utc": "2026-12-31T15:35:22Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -5271,7 +5271,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 62993.3,
+        "wall_s": 66593.4,
         "total_tokens": 20827354
       },
       "scenes": [
@@ -5393,7 +5393,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.1,
+          "wall_s": 5400.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -5421,7 +5421,7 @@
           "domain": "real",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.1,
+          "wall_s": 5400.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -5449,7 +5449,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.0,
+          "wall_s": 5400.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
@@ -5477,7 +5477,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 4500.1,
+          "wall_s": 5400.1,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
