@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T20:06:00Z",
+  "generated_utc": "2026-12-31T21:13:00Z",
   "cohort": {
-    "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
+    "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 2,
+    "scored_count": 3,
     "total_count": 50,
-    "real_count": 2,
+    "real_count": 3,
     "synthetic_count": 0,
     "summary": {
       "raw": {
-        "perceptual": 0.9202154576778412,
-        "dyn2d": 0.8119246449222987,
-        "geo25d": 0.7951357131534667,
+        "perceptual": 0.8976633747418722,
+        "dyn2d": 0.7660652777801094,
+        "geo25d": 0.8427513556672533,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.8424252719178688
+        "overall": 0.8354933360630783
       },
       "agent": {
-        "perceptual": 0.9310130625963211,
-        "dyn2d": 0.8507092343883928,
-        "geo25d": 0.8848567837492542,
+        "perceptual": 0.9067310392856598,
+        "dyn2d": 0.7970565663379338,
+        "geo25d": 0.9041197170576066,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.8888596935779895
+        "overall": 0.8693024408937333
       },
       "delta": {
-        "perceptual": 0.0107976049184799,
-        "dyn2d": 0.0387845894660941,
-        "geo25d": 0.0897210705957875,
+        "perceptual": 0.009067664543787601,
+        "dyn2d": 0.030991288557824404,
+        "geo25d": 0.06136836139035329,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.0464344216601207
+        "overall": 0.033809104830655023
       },
-      "wins": 2,
+      "wins": 3,
       "losses": 0,
       "ties": 0
     }
@@ -45,7 +45,7 @@
       "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
       "split": "real",
       "name": "aloha_unleashed_01_tying_shoelace_bow",
-      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
+      "display_name": "Aloha Unleashed 01 \u00b7 Tying shoelace bow",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_9d8c08ac3ec4",
       "scores": {
@@ -134,7 +134,7 @@
       "slug": "real__phys101_04_suspended_spring_mass",
       "split": "real",
       "name": "phys101_04_suspended_spring_mass",
-      "display_name": "Phys101 04 · Suspended spring mass",
+      "display_name": "Phys101 04 \u00b7 Suspended spring mass",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_b65d00a457a8",
       "scores": {
@@ -213,6 +213,95 @@
         "raw": "../../assets/cases/opus56_4d_agent/real__phys101_04_suspended_spring_mass/raw.mp4",
         "agent": "../../assets/cases/opus56_4d_agent/real__phys101_04_suspended_spring_mass/agent.mp4",
         "duration_s": 3.733333,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/internet_09_soccer_ball_thrown",
+      "slug": "real__internet_09_soccer_ball_thrown",
+      "split": "real",
+      "name": "internet_09_soccer_ball_thrown",
+      "display_name": "Internet 09 \u00b7 Soccer ball thrown into pool",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_43ddac12aa89",
+      "scores": {
+        "raw": {
+          "overall": 0.8216294643534972,
+          "perceptual": 0.8525592088699341,
+          "dyn2d": 0.6743465434957306,
+          "geo25d": 0.9379826406948268,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.8301879355252213,
+          "perceptual": 0.8581669926643372,
+          "dyn2d": 0.6897512302370153,
+          "geo25d": 0.9426455836743116,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.008558471171724147,
+          "perceptual": 0.005607783794403076,
+          "dyn2d": 0.015404686741284701,
+          "geo25d": 0.004662942979484774,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3035.0,
+        "agent_s": 3035.0,
+        "num_turns": 75,
+        "n_tool_uses": 71,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": 442.68,
+        "uncached_input_tokens": 82,
+        "cache_creation_tokens": 223406,
+        "cached_input_tokens": 4212928,
+        "output_tokens": 101974,
+        "reasoning_tokens": 37647,
+        "fresh_tokens": 325462,
+        "total_tokens": 4538390,
+        "telemetry_note": "Colleague raw baseline p5_f15d19fc070d (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 4048.9,
+        "agent_s": 3978.9,
+        "time_to_first_full_s": 2493.5,
+        "num_turns": 114,
+        "n_tool_uses": 104,
+        "builds_total": 16,
+        "builds_fast": 0,
+        "builds_preview": 11,
+        "builds_full": 5,
+        "fast_avg_s": null,
+        "preview_avg_s": 51.21,
+        "full_avg_s": 286.64,
+        "uncached_input_tokens": 134,
+        "cache_creation_tokens": 343051,
+        "cached_input_tokens": 9839380,
+        "output_tokens": 130587,
+        "reasoning_tokens": 49584,
+        "fresh_tokens": 473772,
+        "total_tokens": 10313152,
+        "primitives": {
+          "status": 10,
+          "observe": 26,
+          "compile_total": 16,
+          "diff": 9,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__internet_09_soccer_ball_thrown/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__internet_09_soccer_ball_thrown/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__internet_09_soccer_ball_thrown/agent.mp4",
+        "duration_s": 4.0,
         "fps": 30.0,
         "width": 854,
         "height": 480
