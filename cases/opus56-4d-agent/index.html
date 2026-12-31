@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" class="is-locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Claude Opus 5.6 [High] + 4D-Agent · Matched cases</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Manrope:wght@500..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../draft.css?v=8">
+  <link rel="stylesheet" href="../shared/cases-awi.css?v=1">
+  <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
+  <script defer src="../shared/cases-awi.js?v=1"></script>
+</head>
+<body>
+  <div class="gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate__card" id="gate-form" novalidate>
+      <p class="gate__status"><span class="gate__dot" aria-hidden="true"></span>4D-agent · Matched Cases</p>
+      <h2 id="gate-title">输入访问密码</h2>
+      <p class="gate__desc">当前案例对比页处于内部评审阶段，请输入密码继续浏览。</p>
+      <label class="visually-hidden" for="gate-input">访问密码</label>
+      <div class="gate__row">
+        <input class="gate__input" id="gate-input" type="password" autocomplete="current-password" placeholder="请输入密码" autofocus required>
+        <button type="submit" class="gate__btn">进入</button>
+      </div>
+      <p class="gate__err" id="gate-err" role="alert" hidden>密码不正确，请重试。</p>
+      <noscript><p class="gate__err">需要启用 JavaScript 才能验证密码并打开页面。</p></noscript>
+    </form>
+  </div>
+  <a class="skip-link" href="#scene-list">Skip to cases</a>
+  <header class="topbar">
+    <a href="../../#experiments">← Back to 4D-agent Experiments</a>
+    <span>4DCodeBench · Matched Comparison (AWI v2.1.1b)</span>
+  </header>
+  <main data-cohort-json="../../data/opus56_4d_agent_cases.json" data-asset-dir="opus56_4d_agent" data-model-label="Claude Opus 5.6 [High]">
+    <h1 id="cohort-title">Claude Opus 5.6 [High] <span>+ 4D-Agent</span></h1>
+    <div class="kpis" id="summary" aria-label="Cohort summary"></div>
+    <p id="load-state" role="status">Loading matched cases…</p>
+    <button type="button" id="retry" hidden>Retry loading</button>
+    <noscript>Enable JavaScript to load scene comparisons.</noscript>
+    <section id="viewer" aria-label="Matched scenes" hidden>
+      <div class="toolbar">
+        <div class="toolbar-line">
+          <div class="filters" role="group" aria-label="Filter cases" id="filters"></div>
+          <input id="search" type="search" aria-label="Filter scene by name" placeholder="Filter scene…">
+        </div>
+        <div class="toolbar-line options">
+          <label>Sort <select id="sort">
+            <option value="gain-desc">Gain Δ (High → Low)</option>
+            <option value="gain-asc">Gain Δ (Low → High)</option>
+            <option value="agent">+4D Score (High → Low)</option>
+            <option value="raw">Raw Score (High → Low)</option>
+            <option value="agent_time">+4D Time (High → Low)</option>
+            <option value="builds">Builds (High → Low)</option>
+            <option value="name">Scene Name (A → Z)</option>
+          </select></label>
+          <div class="global-play">
+            <button type="button" id="play-visible">Play Visible</button>
+            <button type="button" id="pause-all">Pause All</button>
+            <label>Speed <select id="speed">
+              <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option>
+            </select></label>
+          </div>
+        </div>
+      </div>
+      <h2 id="case-count" aria-live="polite"></h2>
+      <div id="scene-list" tabindex="-1"></div>
+      <p id="empty" hidden>No scenes match these filters. <button type="button" id="clear">Clear filters</button></p>
+    </section>
+  </main>
+</body>
+</html>

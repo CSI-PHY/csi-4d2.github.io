@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-31T19:42:00Z",
+  "cohort": {
+    "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
+    "harness": "Claude Code",
+    "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
+    "scored_count": 1,
+    "total_count": 50,
+    "real_count": 1,
+    "synthetic_count": 0,
+    "summary": {
+      "raw": {
+        "perceptual": 0.9601957201957703,
+        "dyn2d": 0.9584335188980572,
+        "geo25d": 0.8214935625770262,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": 0.9133742672236179
+      },
+      "agent": {
+        "perceptual": 0.9650976359844208,
+        "dyn2d": 0.9605181356028097,
+        "geo25d": 0.9093269065820745,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": 0.9449808927231017
+      },
+      "delta": {
+        "perceptual": 0.0049019157886505,
+        "dyn2d": 0.0020846167047525,
+        "geo25d": 0.0878333440050483,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": 0.0316066254994838
+      },
+      "wins": 1,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "real/phys101_04_suspended_spring_mass",
+      "slug": "real__phys101_04_suspended_spring_mass",
+      "split": "real",
+      "name": "phys101_04_suspended_spring_mass",
+      "display_name": "Phys101 04 · Suspended spring mass",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_b65d00a457a8",
+      "scores": {
+        "raw": {
+          "overall": 0.9133742672236179,
+          "perceptual": 0.9601957201957703,
+          "dyn2d": 0.9584335188980572,
+          "geo25d": 0.8214935625770262,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.9449808927231017,
+          "perceptual": 0.9650976359844208,
+          "dyn2d": 0.9605181356028097,
+          "geo25d": 0.9093269065820745,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.0316066254994838,
+          "perceptual": 0.0049019157886505,
+          "dyn2d": 0.0020846167047525,
+          "geo25d": 0.0878333440050483,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "total_tokens": null,
+        "telemetry_note": "Colleague raw baseline p5_48f3de0a0f5a (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 2945.6,
+        "agent_s": 2876.2,
+        "time_to_first_full_s": 1778.4,
+        "num_turns": 151,
+        "n_tool_uses": 126,
+        "builds_total": 19,
+        "builds_fast": 3,
+        "builds_preview": 12,
+        "builds_full": 4,
+        "fast_avg_s": 6.64,
+        "preview_avg_s": 19.88,
+        "full_avg_s": 155.46,
+        "uncached_input_tokens": 184,
+        "cache_creation_tokens": 334717,
+        "cached_input_tokens": 11952901,
+        "output_tokens": 146142,
+        "reasoning_tokens": 44960,
+        "fresh_tokens": 481043,
+        "total_tokens": 12433944,
+        "primitives": {
+          "status": 5,
+          "observe": 24,
+          "compile_total": 19,
+          "diff": 11,
+          "checkpoint": 3
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__phys101_04_suspended_spring_mass/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__phys101_04_suspended_spring_mass/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__phys101_04_suspended_spring_mass/agent.mp4",
+        "duration_s": 3.733333,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    }
+  ]
+}

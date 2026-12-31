@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-31T19:42:00Z",
+  "cohort": {
+    "title": "Gemini 4 Neon [XHigh] + 4D-Agent · Rolling results",
+    "harness": "Antigravity",
+    "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
+    "scored_count": 0,
+    "total_count": 50,
+    "real_count": 0,
+    "synthetic_count": 0,
+    "summary": {
+      "raw": {
+        "perceptual": null,
+        "dyn2d": null,
+        "geo25d": null,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": null
+      },
+      "agent": {
+        "perceptual": null,
+        "dyn2d": null,
+        "geo25d": null,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": null
+      },
+      "delta": {
+        "perceptual": null,
+        "dyn2d": null,
+        "geo25d": null,
+        "geo3d": null,
+        "dyn3d": null,
+        "overall": null
+      },
+      "wins": 0,
+      "losses": 0,
+      "ties": 0
+    }
+  },
+  "cases": []
+}
