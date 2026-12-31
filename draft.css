@@ -994,6 +994,19 @@ figcaption code {
   color: #a1aab8;
   font-weight: 400;
 }
+.bench-table .is-struck,
+.bench-table .is-struck s {
+  color: #98a2b3;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: #7b8698;
+}
+.bench-table .is-struck .overall-delta {
+  color: #98a2b3;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: #7b8698;
+}
 
 .bench-group--ours {
   border-top-color: #c2d4f8;
