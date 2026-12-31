@@ -1,6 +1,6 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2026-12-31T14:35:08Z",
+  "synced_utc": "2026-12-31T14:37:13Z",
   "summary": {
     "branches": 11,
     "total": 432,
@@ -11,7 +11,7 @@
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 837505.0,
+    "wall_s": 838405.0,
     "total_tokens": 2215565388,
     "prior_done_total": 32,
     "target_total_sum": 464,
@@ -5256,9 +5256,9 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "024d96b3",
-      "head_commit_utc": "2026-12-31T14:34:21Z",
-      "status_updated_utc": "2026-12-31T14:34:17Z",
+      "head_sha": "3cfd0938",
+      "head_commit_utc": "2026-12-31T14:35:21Z",
+      "status_updated_utc": "2026-12-31T14:35:17Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
@@ -5271,7 +5271,7 @@
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 36892.7,
+        "wall_s": 37792.7,
         "total_tokens": 20827354
       },
       "scenes": [
@@ -5477,7 +5477,7 @@
           "domain": "synthetic",
           "state": "running",
           "attempt": 1,
-          "wall_s": 900.0,
+          "wall_s": 1800.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
