@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T05:40:00Z",
+  "generated_utc": "2027-01-01T12:32:03Z",
   "cohort": {
     "title": "Gemini 4 Neon [XHigh] + 4D-Agent \u00b7 Rolling results",
     "harness": "Antigravity",
-    "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 3,
+    "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
+    "scored_count": 4,
     "total_count": 50,
-    "real_count": 2,
+    "real_count": 3,
     "synthetic_count": 1,
     "summary": {
       "raw": {
-        "perceptual": 0.8455046614011129,
-        "dyn2d": 0.8043558223156935,
-        "geo25d": 0.7029526899422238,
+        "perceptual": 0.8503305166959763,
+        "dyn2d": 0.7824354405201996,
+        "geo25d": 0.7825187429688064,
         "geo3d": 0.9723092932254076,
         "dyn3d": 0.7354580061463644,
-        "overall": 0.7991378628363289
+        "overall": 0.8096144993552681
       },
       "agent": {
-        "perceptual": 0.888783872127533,
-        "dyn2d": 0.8411521444097342,
-        "geo25d": 0.8648270825762376,
+        "perceptual": 0.8804341331124306,
+        "dyn2d": 0.8225009257689501,
+        "geo25d": 0.8902383342012813,
         "geo3d": 0.980195764452219,
         "dyn3d": 0.7238823088324284,
-        "overall": 0.8601465220164309
+        "overall": 0.858692643459414
       },
       "delta": {
-        "perceptual": 0.04327921072642005,
-        "dyn2d": 0.03679632209404071,
-        "geo25d": 0.16187439263401382,
+        "perceptual": 0.030103616416454315,
+        "dyn2d": 0.04006548524875042,
+        "geo25d": 0.10771959123247488,
         "geo3d": 0.007886471226811409,
         "dyn3d": -0.011575697313935929,
-        "overall": 0.06100865918010201
+        "overall": 0.049078144104145904
       },
-      "wins": 3,
+      "wins": 4,
       "losses": 0,
       "ties": 0
     }
@@ -303,6 +303,95 @@
         "agent": "../../assets/cases/neon4_4d_agent/synthetic__Z_08/agent.mp4",
         "duration_s": 10.041667,
         "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/internet_09_soccer_ball_thrown",
+      "slug": "real__internet_09_soccer_ball_thrown",
+      "split": "real",
+      "name": "internet_09_soccer_ball_thrown",
+      "display_name": "Internet 09 \u00b7 Soccer ball thrown",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_03e6754e3164",
+      "scores": {
+        "raw": {
+          "overall": 0.8410444089120852,
+          "perceptual": 0.8648080825805664,
+          "dyn2d": 0.716674295133718,
+          "geo25d": 0.9416508490219713,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.8543310077883634,
+          "perceptual": 0.8553849160671234,
+          "dyn2d": 0.7665472698465977,
+          "geo25d": 0.9410608374513686,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.013286598876278144,
+          "perceptual": -0.009423166513442993,
+          "dyn2d": 0.04987297471287966,
+          "geo25d": -0.0005900115706026776,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3548.0,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_280139b6bcaf (Torch job 26575584, 59m08s wall verified via sacct; agy raw transcript purged, 4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 12486.5,
+        "agent_s": 12380.9,
+        "time_to_first_full_s": 5518.4,
+        "num_turns": 272,
+        "n_tool_uses": 312,
+        "builds_total": 33,
+        "builds_fast": 6,
+        "builds_preview": 20,
+        "builds_full": 7,
+        "fast_avg_s": 7.67,
+        "preview_avg_s": 45.07,
+        "full_avg_s": 667.83,
+        "uncached_input_tokens": 1243584,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 73388716,
+        "output_tokens": 711311,
+        "reasoning_tokens": 254054,
+        "fresh_tokens": 1954895,
+        "total_tokens": 75343611,
+        "primitives": {
+          "status": 3,
+          "observe": 49,
+          "compile_total": 33,
+          "diff": 76,
+          "checkpoint": 1
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/real__internet_09_soccer_ball_thrown/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/real__internet_09_soccer_ball_thrown/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/real__internet_09_soccer_ball_thrown/agent.mp4",
+        "duration_s": 4.0,
+        "fps": 30.0,
         "width": 854,
         "height": 480
       }
