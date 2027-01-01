@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Manrope:wght@500..800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../draft.css?v=6">
-  <link rel="stylesheet" href="cases.css?v=3">
+  <link rel="stylesheet" href="../../draft.css?v=8">
+  <link rel="stylesheet" href="../shared/cases-awi.css?v=1">
   <script>try{if(sessionStorage.getItem('csi4d2_auth')==='1')document.documentElement.classList.remove('is-locked');}catch(e){}</script>
-  <script defer src="cases.js?v=4"></script>
+  <script defer src="../shared/cases-awi.js?v=2"></script>
 </head>
 <body>
   <div class="gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -32,9 +32,9 @@
   <a class="skip-link" href="#scene-list">Skip to cases</a>
   <header class="topbar">
     <a href="../../#experiments">← Back to 4D-agent Experiments</a>
-    <span>4DCodeBench · Matched Comparison</span>
+    <span>4DCodeBench · Matched Comparison (AWI v2.1.2)</span>
   </header>
-  <main>
+  <main data-cohort-json="../../data/astra6_4d_agent_cases.json" data-asset-dir="astra6_4d_agent" data-model-label="GPT-6 Astra [Max]">
     <h1 id="cohort-title">GPT-6 Astra [Max] <span>+ 4D-Agent</span></h1>
     <div class="kpis" id="summary" aria-label="Cohort summary"></div>
     <p id="load-state" role="status">Loading matched cases…</p>
@@ -52,7 +52,8 @@
             <option value="gain-asc">Gain Δ (Low → High)</option>
             <option value="agent">+4D Score (High → Low)</option>
             <option value="raw">Raw Score (High → Low)</option>
-            <option value="agent_time">+4D Agent Time (High → Low)</option>
+            <option value="agent_time">+4D Time (High → Low)</option>
+            <option value="builds">Builds (High → Low)</option>
             <option value="name">Scene Name (A → Z)</option>
           </select></label>
           <div class="global-play">
