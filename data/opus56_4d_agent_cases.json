@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T21:13:00Z",
+  "generated_utc": "2027-01-01T00:10:19Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 3,
+    "scored_count": 4,
     "total_count": 50,
     "real_count": 3,
-    "synthetic_count": 0,
+    "synthetic_count": 1,
     "summary": {
       "raw": {
-        "perceptual": 0.8976633747418722,
-        "dyn2d": 0.7660652777801094,
+        "perceptual": 0.9204307869076729,
+        "dyn2d": 0.8244666013225976,
         "geo25d": 0.8427513556672533,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.8354933360630783
+        "geo3d": 0.9959286781959236,
+        "dyn3d": 0.9616343172016448,
+        "overall": 0.9090423478590184
       },
       "agent": {
-        "perceptual": 0.9067310392856598,
-        "dyn2d": 0.7970565663379338,
+        "perceptual": 0.9277576133608818,
+        "dyn2d": 0.8476876849919526,
         "geo25d": 0.9041197170576066,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.8693024408937333
+        "geo3d": 0.9964529727585614,
+        "dyn3d": 0.9720963621023078,
+        "overall": 0.929622870054262
       },
       "delta": {
-        "perceptual": 0.009067664543787601,
-        "dyn2d": 0.030991288557824404,
+        "perceptual": 0.007326826453208923,
+        "dyn2d": 0.023221083669354936,
         "geo25d": 0.06136836139035329,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.033809104830655023
+        "geo3d": 0.0005242945626378059,
+        "dyn3d": 0.010462044900662937,
+        "overall": 0.020580522195243645
       },
-      "wins": 3,
+      "wins": 4,
       "losses": 0,
       "ties": 0
     }
@@ -303,6 +303,93 @@
         "agent": "../../assets/cases/opus56_4d_agent/real__internet_09_soccer_ball_thrown/agent.mp4",
         "duration_s": 4.0,
         "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/B_23",
+      "slug": "synthetic__B_23",
+      "split": "synthetic",
+      "name": "B_23",
+      "display_name": "B_23 \u00b7 Newton's cradle",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_c5480452b69b",
+      "scores": {
+        "raw": {
+          "overall": 0.9864916476881765,
+          "perceptual": 0.9887330234050751,
+          "dyn2d": 0.9996705719500627,
+          "geo25d": null,
+          "geo3d": 0.9959286781959236,
+          "dyn3d": 0.9616343172016448
+        },
+        "agent": {
+          "overall": 0.9897419278503565,
+          "perceptual": 0.9908373355865479,
+          "dyn2d": 0.9995810409540091,
+          "geo25d": null,
+          "geo3d": 0.9964529727585614,
+          "dyn3d": 0.9720963621023078
+        },
+        "delta": {
+          "overall": 0.003250280162179986,
+          "perceptual": 0.0021043121814727783,
+          "dyn2d": -8.953099605357728e-05,
+          "geo25d": null,
+          "geo3d": 0.0005242945626378059,
+          "dyn3d": 0.010462044900662937
+        }
+      },
+      "raw_cost": {
+        "wall_s": 8432.1,
+        "agent_s": 8430.4,
+        "num_turns": 87,
+        "builds_total": 4,
+        "builds_full": 4,
+        "full_avg_s": 563.5,
+        "uncached_input_tokens": 98,
+        "cache_creation_tokens": 250841,
+        "cached_input_tokens": 6173650,
+        "output_tokens": 96930,
+        "reasoning_tokens": 35813,
+        "fresh_tokens": 347869,
+        "total_tokens": 6521519,
+        "telemetry_note": "Colleague raw baseline p5_102cf6da0e1c (H100, 4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 3686.4,
+        "agent_s": 3685.6,
+        "num_turns": 115,
+        "n_tool_uses": 111,
+        "builds_total": 16,
+        "builds_fast": 4,
+        "builds_preview": 9,
+        "builds_full": 3,
+        "fast_avg_s": 3.33,
+        "preview_avg_s": 30.13,
+        "full_avg_s": 294.77,
+        "uncached_input_tokens": 148,
+        "cache_creation_tokens": 312214,
+        "cached_input_tokens": 11537099,
+        "output_tokens": 134113,
+        "reasoning_tokens": 53392,
+        "fresh_tokens": 446475,
+        "total_tokens": 11983574,
+        "primitives": {
+          "status": 5,
+          "observe": 19,
+          "compile_total": 16,
+          "diff": 7,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/synthetic__B_23/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/synthetic__B_23/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_23/agent.mp4",
+        "duration_s": 10.83,
+        "fps": 24.0,
         "width": 854,
         "height": 480
       }
