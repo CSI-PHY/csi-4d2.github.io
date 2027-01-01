@@ -1,22 +1,22 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2027-01-01T07:33:34Z",
+  "synced_utc": "2027-01-01T07:35:38Z",
   "summary": {
     "branches": 11,
     "total": 432,
-    "pending": 251,
-    "running": 23,
+    "pending": 250,
+    "running": 25,
     "completed": 5,
     "uploaded": 152,
     "failed": 0,
-    "audit_failed": 1,
+    "audit_failed": 0,
     "quota_hold": 0,
     "wall_s": 1181078.7,
     "total_tokens": 2532283646,
     "prior_done_total": 32,
     "target_total_sum": 464,
     "done": 157,
-    "issues": 1
+    "issues": 0
   },
   "branches": [
     {
@@ -5256,18 +5256,18 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "2c11ecdc",
-      "head_commit_utc": "2027-01-01T07:32:44Z",
-      "status_updated_utc": "2027-01-01T07:32:40Z",
+      "head_sha": "31bfdf50",
+      "head_commit_utc": "2027-01-01T07:34:30Z",
+      "status_updated_utc": "2027-01-01T07:34:10Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
-        "pending": 13,
-        "running": 23,
+        "pending": 12,
+        "running": 25,
         "completed": 5,
         "uploaded": 8,
         "failed": 0,
-        "audit_failed": 1,
+        "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
@@ -5433,14 +5433,14 @@
           "slot": 12,
           "scene": "B_24",
           "domain": "synthetic",
-          "state": "pending",
+          "state": "running",
           "attempt": 1,
           "wall_s": 0.0,
           "total_tokens": 0,
           "compactions": 0,
           "audits_passed": null,
           "drive_uploaded": false,
-          "started_utc": "2027-01-01T05:12:42.117175+00:00",
+          "started_utc": "2027-01-01T07:31:13.008422+00:00",
           "finished_utc": null
         },
         {
@@ -5699,7 +5699,7 @@
           "slot": 31,
           "scene": "wisa_80k_27_mousetrap_snapping_shut",
           "domain": "real",
-          "state": "audit_failed",
+          "state": "running",
           "attempt": 1,
           "wall_s": 5413.24,
           "total_tokens": 14894671,
@@ -5707,7 +5707,7 @@
           "audits_passed": false,
           "drive_uploaded": false,
           "started_utc": "2027-01-01T03:42:33.881812+00:00",
-          "finished_utc": "2027-01-01T05:12:47Z"
+          "finished_utc": null
         },
         {
           "slot": 32,
