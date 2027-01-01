@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T15:28:05Z",
+  "generated_utc": "2027-01-01T19:28:48Z",
   "cohort": {
-    "title": "Gemini 4 Neon [XHigh] + 4D-Agent · Rolling results",
+    "title": "Gemini 4 Neon [XHigh] + 4D-Agent \u00b7 Rolling results",
     "harness": "Antigravity",
     "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 6,
+    "scored_count": 7,
     "total_count": 50,
     "real_count": 3,
-    "synthetic_count": 3,
+    "synthetic_count": 4,
     "summary": {
       "raw": {
-        "perceptual": 0.8943068285783132,
-        "dyn2d": 0.7642755385814635,
+        "perceptual": 0.8865614746298108,
+        "dyn2d": 0.7386231955915609,
         "geo25d": 0.7825187429688064,
-        "geo3d": 0.8696041284905126,
-        "dyn3d": 0.614325906361934,
-        "overall": 0.7965952153734922
+        "geo3d": 0.8267662285943516,
+        "dyn3d": 0.538701090214144,
+        "overall": 0.7697558152939784
       },
       "agent": {
-        "perceptual": 0.9158352166414261,
-        "dyn2d": 0.7971809123146246,
+        "perceptual": 0.9083995521068573,
+        "dyn2d": 0.7930243182841238,
         "geo25d": 0.8902383342012813,
-        "geo3d": 0.9865044697653502,
-        "dyn3d": 0.8622123917373553,
-        "overall": 0.8769796393660365
+        "geo3d": 0.9628959796973504,
+        "dyn3d": 0.8041818684724151,
+        "overall": 0.8643408025698708
       },
       "delta": {
-        "perceptual": 0.021528388063112858,
-        "dyn2d": 0.03290537373316116,
+        "perceptual": 0.02183807747704647,
+        "dyn2d": 0.05440112269256292,
         "geo25d": 0.10771959123247488,
-        "geo3d": 0.11690034127483762,
-        "dyn3d": 0.24788648537542135,
-        "overall": 0.08038442399254431
+        "geo3d": 0.13612975110299885,
+        "dyn3d": 0.2654807782582711,
+        "overall": 0.09458498727589237
       },
-      "wins": 6,
+      "wins": 7,
       "losses": 0,
       "ties": 0
     }
@@ -45,7 +45,7 @@
       "slug": "real__phys101_04_suspended_spring_mass",
       "split": "real",
       "name": "phys101_04_suspended_spring_mass",
-      "display_name": "Phys101 04 · Suspended spring mass",
+      "display_name": "Phys101 04 \u00b7 Suspended spring mass",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_14fc1da76bdb",
       "scores": {
@@ -134,7 +134,7 @@
       "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
       "split": "real",
       "name": "aloha_unleashed_01_tying_shoelace_bow",
-      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
+      "display_name": "Aloha Unleashed 01 \u00b7 Tying shoelace bow",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_130f884e7dee",
       "scores": {
@@ -223,7 +223,7 @@
       "slug": "synthetic__Z_08",
       "split": "synthetic",
       "name": "Z_08",
-      "display_name": "Z_08 · Peeling glazed skin",
+      "display_name": "Z_08 \u00b7 Peeling glazed skin",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_e02c3354f9d8",
       "scores": {
@@ -312,7 +312,7 @@
       "slug": "real__internet_09_soccer_ball_thrown",
       "split": "real",
       "name": "internet_09_soccer_ball_thrown",
-      "display_name": "Internet 09 · Soccer ball thrown",
+      "display_name": "Internet 09 \u00b7 Soccer ball thrown",
       "release_tag": "AWI v2.1.3 (b2ff40f4)",
       "run_id": "p1_03e6754e3164",
       "scores": {
@@ -401,7 +401,7 @@
       "slug": "synthetic__B_24",
       "split": "synthetic",
       "name": "B_24",
-      "display_name": "B_24 · Billiards break",
+      "display_name": "B_24 \u00b7 Billiards break",
       "release_tag": "AWI v2.1.3 (b2ff40f4)",
       "run_id": "p1_18469efff59b",
       "scores": {
@@ -490,7 +490,7 @@
       "slug": "synthetic__B_23",
       "split": "synthetic",
       "name": "B_23",
-      "display_name": "B_23 · Newton's cradle",
+      "display_name": "B_23 \u00b7 Newton's cradle",
       "release_tag": "AWI v2.1.3 (b2ff40f4)",
       "run_id": "p1_1b7a41a77d43",
       "scores": {
@@ -572,6 +572,84 @@
         "fps": 24.0,
         "width": 854,
         "height": 480
+      }
+    },
+    {
+      "id": "synthetic/CK_07",
+      "slug": "synthetic__CK_07",
+      "split": "synthetic",
+      "name": "CK_07",
+      "display_name": "CK_07",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_afe8ef3916b1",
+      "scores": {
+        "raw": {
+          "overall": 0.6087194148168962,
+          "perceptual": 0.840089350938797,
+          "dyn2d": 0.5847091376521454,
+          "geo25d": null,
+          "geo3d": 0.6982525289058685,
+          "dyn3d": 0.311826641770774
+        },
+        "agent": {
+          "overall": 0.7885077817928774,
+          "perceptual": 0.8637855648994446,
+          "dyn2d": 0.7680847541011196,
+          "geo25d": null,
+          "geo3d": 0.892070509493351,
+          "dyn3d": 0.6300902986775946
+        },
+        "delta": {
+          "overall": 0.17978836697598122,
+          "perceptual": 0.023696213960647583,
+          "dyn2d": 0.18337561644897427,
+          "geo25d": null,
+          "geo3d": 0.19381798058748245,
+          "dyn3d": 0.31826365690682057
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4261.6,
+        "agent_s": 4048.6,
+        "reasoning_tokens": 118115,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_b9d6a062cb1e (Torch job 27765689; agy raw transcript purged on Mini, lease/agent_s/thinking verified, 4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 16927.8,
+        "agent_s": 16925.9,
+        "time_to_first_full_s": 6639.3,
+        "num_turns": 698,
+        "n_tool_uses": 579,
+        "builds_total": 88,
+        "builds_fast": 44,
+        "builds_preview": 32,
+        "builds_full": 12,
+        "fast_avg_s": 47.89,
+        "preview_avg_s": 70.33,
+        "full_avg_s": 179.13,
+        "uncached_input_tokens": 2067735,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 164684121,
+        "output_tokens": 955634,
+        "reasoning_tokens": 443135,
+        "fresh_tokens": 3023369,
+        "total_tokens": 167707490,
+        "primitives": {
+          "status": 3,
+          "observe": 77,
+          "compile_total": 88,
+          "diff": 68,
+          "checkpoint": 1
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/synthetic__CK_07/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/synthetic__CK_07/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/synthetic__CK_07/agent.mp4",
+        "duration_s": 4.17,
+        "fps": 24.0,
+        "width": 1280,
+        "height": 720
       }
     }
   ]
