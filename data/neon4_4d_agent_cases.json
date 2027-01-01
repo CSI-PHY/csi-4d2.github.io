@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-31T22:32:00Z",
+  "generated_utc": "2027-01-01T00:25:00Z",
   "cohort": {
     "title": "Gemini 4 Neon [XHigh] + 4D-Agent · Rolling results",
     "harness": "Antigravity",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 1,
+    "scored_count": 2,
     "total_count": 50,
-    "real_count": 1,
+    "real_count": 2,
     "synthetic_count": 0,
     "summary": {
       "raw": {
-        "perceptual": 0.9530792832374573,
-        "dyn2d": 0.9295084900353382,
-        "geo25d": 0.700848781007049,
+        "perceptual": 0.839060053229332,
+        "dyn2d": 0.7475875922724068,
+        "geo25d": 0.7029526899422238,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.8611455180932815
+        "overall": 0.7632001118146542
       },
       "agent": {
-        "perceptual": 0.9602587521076202,
-        "dyn2d": 0.9455258286783166,
-        "geo25d": 0.9032546606183124,
+        "perceptual": 0.8915494084358215,
+        "dyn2d": 0.7909504732103108,
+        "geo25d": 0.8648270825762376,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.9363464138014165
+        "overall": 0.8491089880741233
       },
       "delta": {
-        "perceptual": 0.0071794688701629,
-        "dyn2d": 0.0160173386429784,
-        "geo25d": 0.2024058796112634,
+        "perceptual": 0.05248935520648956,
+        "dyn2d": 0.04336288093790397,
+        "geo25d": 0.16187439263401382,
         "geo3d": null,
         "dyn3d": null,
-        "overall": 0.075200895708135
+        "overall": 0.08590887625946908
       },
-      "wins": 1,
+      "wins": 2,
       "losses": 0,
       "ties": 0
     }
@@ -126,6 +126,95 @@
         "duration_s": 3.733333,
         "fps": 30.0,
         "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/aloha_unleashed_01_tying_shoelace_bow",
+      "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
+      "split": "real",
+      "name": "aloha_unleashed_01_tying_shoelace_bow",
+      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_130f884e7dee",
+      "scores": {
+        "raw": {
+          "overall": 0.665254705536027,
+          "perceptual": 0.7250408232212067,
+          "dyn2d": 0.5656666945094754,
+          "geo25d": 0.7050565988773987,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7618715623468302,
+          "perceptual": 0.8228400647640228,
+          "dyn2d": 0.6363751177423048,
+          "geo25d": 0.8263995045341628,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.09661685681080323,
+          "perceptual": 0.09779924154281616,
+          "dyn2d": 0.07070842323282944,
+          "geo25d": 0.12134290565676409,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3246.6,
+        "agent_s": 3246.6,
+        "num_turns": 94,
+        "n_tool_uses": 126,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": null,
+        "uncached_input_tokens": 462065,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 17456189,
+        "output_tokens": 288340,
+        "reasoning_tokens": 80155,
+        "fresh_tokens": 750405,
+        "total_tokens": 18206594,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_dba7c0ea1537 (Torch closure; 4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 21245.3,
+        "agent_s": 21032.9,
+        "time_to_first_full_s": 4633.9,
+        "num_turns": 419,
+        "n_tool_uses": 504,
+        "builds_total": 33,
+        "builds_fast": 3,
+        "builds_preview": 11,
+        "builds_full": 19,
+        "fast_avg_s": 56.71,
+        "preview_avg_s": 107.71,
+        "full_avg_s": 522.57,
+        "uncached_input_tokens": 1962973,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 111084389,
+        "output_tokens": 1030968,
+        "reasoning_tokens": 344479,
+        "fresh_tokens": 2993941,
+        "total_tokens": 114078330,
+        "primitives": {
+          "status": 11,
+          "observe": 88,
+          "compile_total": 33,
+          "diff": 49,
+          "checkpoint": 4
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/real__aloha_unleashed_01_tying_shoelace_bow/agent.mp4",
+        "duration_s": 11.5,
+        "fps": 24.0,
+        "width": 640,
         "height": 480
       }
     }
