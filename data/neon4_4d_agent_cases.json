@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T00:25:00Z",
+  "generated_utc": "2027-01-01T05:40:00Z",
   "cohort": {
-    "title": "Gemini 4 Neon [XHigh] + 4D-Agent · Rolling results",
+    "title": "Gemini 4 Neon [XHigh] + 4D-Agent \u00b7 Rolling results",
     "harness": "Antigravity",
     "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 2,
+    "scored_count": 3,
     "total_count": 50,
     "real_count": 2,
-    "synthetic_count": 0,
+    "synthetic_count": 1,
     "summary": {
       "raw": {
-        "perceptual": 0.839060053229332,
-        "dyn2d": 0.7475875922724068,
+        "perceptual": 0.8455046614011129,
+        "dyn2d": 0.8043558223156935,
         "geo25d": 0.7029526899422238,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.7632001118146542
+        "geo3d": 0.9723092932254076,
+        "dyn3d": 0.7354580061463644,
+        "overall": 0.7991378628363289
       },
       "agent": {
-        "perceptual": 0.8915494084358215,
-        "dyn2d": 0.7909504732103108,
+        "perceptual": 0.888783872127533,
+        "dyn2d": 0.8411521444097342,
         "geo25d": 0.8648270825762376,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.8491089880741233
+        "geo3d": 0.980195764452219,
+        "dyn3d": 0.7238823088324284,
+        "overall": 0.8601465220164309
       },
       "delta": {
-        "perceptual": 0.05248935520648956,
-        "dyn2d": 0.04336288093790397,
+        "perceptual": 0.04327921072642005,
+        "dyn2d": 0.03679632209404071,
         "geo25d": 0.16187439263401382,
-        "geo3d": null,
-        "dyn3d": null,
-        "overall": 0.08590887625946908
+        "geo3d": 0.007886471226811409,
+        "dyn3d": -0.011575697313935929,
+        "overall": 0.06100865918010201
       },
-      "wins": 2,
+      "wins": 3,
       "losses": 0,
       "ties": 0
     }
@@ -45,7 +45,7 @@
       "slug": "real__phys101_04_suspended_spring_mass",
       "split": "real",
       "name": "phys101_04_suspended_spring_mass",
-      "display_name": "Phys101 04 · Suspended spring mass",
+      "display_name": "Phys101 04 \u00b7 Suspended spring mass",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_14fc1da76bdb",
       "scores": {
@@ -134,7 +134,7 @@
       "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
       "split": "real",
       "name": "aloha_unleashed_01_tying_shoelace_bow",
-      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
+      "display_name": "Aloha Unleashed 01 \u00b7 Tying shoelace bow",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_130f884e7dee",
       "scores": {
@@ -215,6 +215,95 @@
         "duration_s": 11.5,
         "fps": 24.0,
         "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/Z_08",
+      "slug": "synthetic__Z_08",
+      "split": "synthetic",
+      "name": "Z_08",
+      "display_name": "Z_08 \u00b7 Peeling glazed skin",
+      "release_tag": "AWI v2.1.1b (de810e00)",
+      "run_id": "p1_e02c3354f9d8",
+      "scores": {
+        "raw": {
+          "overall": 0.8710133648796784,
+          "perceptual": 0.8583938777446747,
+          "dyn2d": 0.9178922824022667,
+          "geo25d": null,
+          "geo3d": 0.9723092932254076,
+          "dyn3d": 0.7354580061463644
+        },
+        "agent": {
+          "overall": 0.8822215899010462,
+          "perceptual": 0.8832527995109558,
+          "dyn2d": 0.9415554868085813,
+          "geo25d": null,
+          "geo3d": 0.980195764452219,
+          "dyn3d": 0.7238823088324284
+        },
+        "delta": {
+          "overall": 0.011208225021367757,
+          "perceptual": 0.024858921766281128,
+          "dyn2d": 0.02366320440631453,
+          "geo25d": null,
+          "geo3d": 0.007886471226811409,
+          "dyn3d": -0.011575697313935929
+        }
+      },
+      "raw_cost": {
+        "wall_s": 6549.1,
+        "agent_s": 6549.1,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": 974.0,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": 179016,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_edbefedfd30f (Torch closure; agy raw transcript purged on Mini, agent_s/builds/thinking verified)"
+      },
+      "agent_cost": {
+        "wall_s": 18456.7,
+        "agent_s": 18267.2,
+        "time_to_first_full_s": 7290.7,
+        "num_turns": 270,
+        "n_tool_uses": 374,
+        "builds_total": 25,
+        "builds_fast": 5,
+        "builds_preview": 16,
+        "builds_full": 4,
+        "fast_avg_s": 16.54,
+        "preview_avg_s": 57.75,
+        "full_avg_s": 3087.68,
+        "uncached_input_tokens": 2157477,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 68493905,
+        "output_tokens": 517395,
+        "reasoning_tokens": 194268,
+        "fresh_tokens": 2674872,
+        "total_tokens": 71168777,
+        "primitives": {
+          "status": 20,
+          "observe": 43,
+          "compile_total": 25,
+          "diff": 22,
+          "checkpoint": 2
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/synthetic__Z_08/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/synthetic__Z_08/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/synthetic__Z_08/agent.mp4",
+        "duration_s": 10.041667,
+        "fps": 24.0,
+        "width": 854,
         "height": 480
       }
     }
