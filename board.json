@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2027-01-01T16:48:09Z",
+  "synced_utc": "2027-01-01T16:52:14Z",
   "summary": {
     "branches": 11,
     "total": 432,
     "pending": 250,
-    "running": 2,
-    "completed": 0,
+    "running": 1,
+    "completed": 1,
     "uploaded": 180,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 1381031.6,
-    "total_tokens": 2925970160,
+    "wall_s": 1388881.1,
+    "total_tokens": 2937289215,
     "prior_done_total": 32,
     "target_total_sum": 464,
-    "done": 180,
+    "done": 181,
     "issues": 0
   },
   "branches": [
@@ -5256,23 +5256,23 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "7f259b38",
-      "head_commit_utc": "2027-01-01T16:46:58Z",
-      "status_updated_utc": "2027-01-01T16:46:55Z",
+      "head_sha": "bef117f1",
+      "head_commit_utc": "2027-01-01T16:50:37Z",
+      "status_updated_utc": "2027-01-01T16:50:33Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 12,
-        "running": 2,
-        "completed": 0,
+        "running": 1,
+        "completed": 1,
         "uploaded": 36,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 580419.3,
-        "total_tokens": 731232126
+        "wall_s": 588268.8,
+        "total_tokens": 742551181
       },
       "scenes": [
         {
@@ -5363,15 +5363,15 @@
           "slot": 7,
           "scene": "physics_iq_benchmark_06_pouring_liquid_cup",
           "domain": "real",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 0.0,
-          "total_tokens": 0,
+          "wall_s": 7849.56,
+          "total_tokens": 11319055,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2027-01-01T07:05:26.608302+00:00",
-          "finished_utc": null
+          "finished_utc": "2027-01-01T16:46:17Z"
         },
         {
           "slot": 8,
