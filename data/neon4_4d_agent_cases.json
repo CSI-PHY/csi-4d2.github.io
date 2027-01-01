@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T19:28:48Z",
+  "generated_utc": "2027-01-01T20:22:02Z",
   "cohort": {
     "title": "Gemini 4 Neon [XHigh] + 4D-Agent \u00b7 Rolling results",
     "harness": "Antigravity",
     "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 7,
+    "scored_count": 8,
     "total_count": 50,
-    "real_count": 3,
+    "real_count": 4,
     "synthetic_count": 4,
     "summary": {
       "raw": {
-        "perceptual": 0.8865614746298108,
-        "dyn2d": 0.7386231955915609,
-        "geo25d": 0.7825187429688064,
+        "perceptual": 0.8798676580190659,
+        "dyn2d": 0.7096854443754276,
+        "geo25d": 0.809838481013661,
         "geo3d": 0.8267662285943516,
         "dyn3d": 0.538701090214144,
-        "overall": 0.7697558152939784
+        "overall": 0.7665334143303383
       },
       "agent": {
-        "perceptual": 0.9083995521068573,
-        "dyn2d": 0.7930243182841238,
-        "geo25d": 0.8902383342012813,
+        "perceptual": 0.9014731496572495,
+        "dyn2d": 0.7670421890507346,
+        "geo25d": 0.8773273806859999,
         "geo3d": 0.9628959796973504,
         "dyn3d": 0.8041818684724151,
-        "overall": 0.8643408025698708
+        "overall": 0.851162791293102
       },
       "delta": {
-        "perceptual": 0.02183807747704647,
-        "dyn2d": 0.05440112269256292,
-        "geo25d": 0.10771959123247488,
+        "perceptual": 0.021605491638183594,
+        "dyn2d": 0.05735674467530705,
+        "geo25d": 0.06748889967233895,
         "geo3d": 0.13612975110299885,
         "dyn3d": 0.2654807782582711,
-        "overall": 0.09458498727589237
+        "overall": 0.08462937696276374
       },
-      "wins": 7,
+      "wins": 8,
       "losses": 0,
       "ties": 0
     }
@@ -650,6 +650,84 @@
         "fps": 24.0,
         "width": 1280,
         "height": 720
+      }
+    },
+    {
+      "id": "real/robo360_02_robotic_arm_gathering",
+      "slug": "real__robo360_02_robotic_arm_gathering",
+      "split": "real",
+      "name": "robo360_02_robotic_arm_gathering",
+      "display_name": "robo360_02",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_4079d597b5e2",
+      "scores": {
+        "raw": {
+          "overall": 0.7439766075848567,
+          "perceptual": 0.8330109417438507,
+          "dyn2d": 0.5071211858624946,
+          "geo25d": 0.8917976951482249,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.75891671235572,
+          "perceptual": 0.8529883325099945,
+          "dyn2d": 0.5851672844170096,
+          "geo25d": 0.838594520140156,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.014940104770863272,
+          "perceptual": 0.0199773907661438,
+          "dyn2d": 0.07804609855451505,
+          "geo25d": -0.053203175008068926,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 6374.9,
+        "agent_s": 5398.4,
+        "reasoning_tokens": 101730,
+        "telemetry_note": "Official Neon 4 Raw baseline p1_fcdbdaba7752 (Torch job 27821199; agy raw transcript purged on Mini, lease/agent_s/thinking verified, 4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 17027.1,
+        "agent_s": 17024.9,
+        "time_to_first_full_s": 6179.8,
+        "num_turns": 656,
+        "n_tool_uses": 547,
+        "builds_total": 39,
+        "builds_fast": 4,
+        "builds_preview": 28,
+        "builds_full": 7,
+        "fast_avg_s": 35.67,
+        "preview_avg_s": 52.6,
+        "full_avg_s": 346.15,
+        "uncached_input_tokens": 2050910,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 132750237,
+        "output_tokens": 1053643,
+        "reasoning_tokens": 359925,
+        "fresh_tokens": 3104553,
+        "total_tokens": 135854790,
+        "primitives": {
+          "status": 6,
+          "observe": 61,
+          "compile_total": 39,
+          "diff": 50,
+          "checkpoint": 1
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/neon4_4d_agent/real__robo360_02_robotic_arm_gathering/input.mp4",
+        "raw": "../../assets/cases/neon4_4d_agent/real__robo360_02_robotic_arm_gathering/raw.mp4",
+        "agent": "../../assets/cases/neon4_4d_agent/real__robo360_02_robotic_arm_gathering/agent.mp4",
+        "duration_s": 8.5,
+        "fps": 30.0,
+        "width": 1280,
+        "height": 960
       }
     }
   ]
