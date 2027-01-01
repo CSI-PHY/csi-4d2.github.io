@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T20:00:03Z",
+  "generated_utc": "2027-01-01T21:43:25Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 10,
+    "scored_count": 11,
     "total_count": 50,
-    "real_count": 7,
+    "real_count": 8,
     "synthetic_count": 3,
     "summary": {
       "raw": {
-        "perceptual": 0.9057939887046814,
-        "dyn2d": 0.7556368055318062,
-        "geo25d": 0.8511278630490756,
+        "perceptual": 0.9030224301598289,
+        "dyn2d": 0.7611840244809195,
+        "geo25d": 0.8463499786772083,
         "geo3d": 0.9648378182513019,
         "dyn3d": 0.7994172035390817,
-        "overall": 0.8397499030915826
+        "overall": 0.8393140890759082
       },
       "agent": {
-        "perceptual": 0.9178661346435547,
-        "dyn2d": 0.7945909118315478,
-        "geo25d": 0.9029612097212123,
+        "perceptual": 0.9147254878824408,
+        "dyn2d": 0.7965907088968607,
+        "geo25d": 0.896699212742175,
         "geo3d": 0.96083072014153,
         "dyn3d": 0.7863691269183765,
-        "overall": 0.8655625495522573
+        "overall": 0.8642318006144826
       },
       "delta": {
-        "perceptual": 0.012072145938873291,
-        "dyn2d": 0.03895410629974161,
-        "geo25d": 0.05183334667213668,
+        "perceptual": 0.011703057722611931,
+        "dyn2d": 0.03540668441594119,
+        "geo25d": 0.05034923406496672,
         "geo3d": -0.004007098109771845,
         "dyn3d": -0.013048076620705285,
-        "overall": 0.025812646460674715
+        "overall": 0.02491771153857436
       },
-      "wins": 10,
+      "wins": 11,
       "losses": 0,
       "ties": 0
     }
@@ -919,6 +919,94 @@
         "fps": 30.0,
         "width": 640,
         "height": 360
+      }
+    },
+    {
+      "id": "real/agi_bot_world_02_dual_arm_robot",
+      "slug": "real__agi_bot_world_02_dual_arm_robot",
+      "split": "real",
+      "name": "agi_bot_world_02_dual_arm_robot",
+      "display_name": "agi_bot_world_02",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_cb62b355b4ca",
+      "scores": {
+        "raw": {
+          "overall": 0.8349559489191644,
+          "perceptual": 0.8753068447113037,
+          "dyn2d": 0.816656213972052,
+          "geo25d": 0.8129047880741371,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.8509243112367347,
+          "perceptual": 0.8833190202713013,
+          "dyn2d": 0.8165886795499894,
+          "geo25d": 0.8528652338889138,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.015968362317570373,
+          "perceptual": 0.008012175559997559,
+          "dyn2d": -6.753442206264282e-05,
+          "geo25d": 0.039960445814776646,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 3377.1,
+        "agent_s": 3377.1,
+        "num_turns": 182,
+        "builds_total": 4,
+        "builds_full": 4,
+        "full_avg_s": 167.97,
+        "uncached_input_tokens": 178,
+        "cache_creation_tokens": 646011,
+        "cached_input_tokens": 13032636,
+        "output_tokens": 209187,
+        "reasoning_tokens": 80446,
+        "fresh_tokens": 855376,
+        "total_tokens": 13888012,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_4e725b1f71a8 (4DCodeBench@6c466be; transcript + build_timing.jsonl verified)"
+      },
+      "agent_cost": {
+        "wall_s": 10885.4,
+        "agent_s": 10780.8,
+        "time_to_first_full_s": 2980.9,
+        "num_turns": 418,
+        "n_tool_uses": 370,
+        "builds_total": 27,
+        "builds_fast": 6,
+        "builds_preview": 7,
+        "builds_full": 14,
+        "fast_avg_s": 3.51,
+        "preview_avg_s": 26.04,
+        "full_avg_s": 126.44,
+        "uncached_input_tokens": 546,
+        "cache_creation_tokens": 1191051,
+        "cached_input_tokens": 37356161,
+        "output_tokens": 447600,
+        "reasoning_tokens": 179955,
+        "fresh_tokens": 1639197,
+        "total_tokens": 38995358,
+        "primitives": {
+          "status": 23,
+          "observe": 14,
+          "compile_total": 27,
+          "diff": 12,
+          "checkpoint": 2
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__agi_bot_world_02_dual_arm_robot/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__agi_bot_world_02_dual_arm_robot/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__agi_bot_world_02_dual_arm_robot/agent.mp4",
+        "duration_s": 7.25,
+        "fps": 24.0,
+        "width": 640,
+        "height": 480
       }
     }
   ]
