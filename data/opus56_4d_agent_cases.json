@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T00:10:19Z",
+  "generated_utc": "2027-01-01T15:56:12Z",
   "cohort": {
-    "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
+    "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
     "harness": "Claude Code",
-    "release_commit": "de810e004eb6745638a7deb5156dcf81b021a9d2",
-    "scored_count": 4,
+    "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
+    "scored_count": 5,
     "total_count": 50,
-    "real_count": 3,
+    "real_count": 4,
     "synthetic_count": 1,
     "summary": {
       "raw": {
-        "perceptual": 0.9204307869076729,
-        "dyn2d": 0.8244666013225976,
-        "geo25d": 0.8427513556672533,
+        "perceptual": 0.924257892370224,
+        "dyn2d": 0.7214238194148914,
+        "geo25d": 0.8550391287863925,
         "geo3d": 0.9959286781959236,
         "dyn3d": 0.9616343172016448,
-        "overall": 0.9090423478590184
+        "overall": 0.8413090947853693
       },
       "agent": {
-        "perceptual": 0.9277576133608818,
-        "dyn2d": 0.8476876849919526,
-        "geo25d": 0.9041197170576066,
+        "perceptual": 0.9272728323936462,
+        "dyn2d": 0.7389797769812989,
+        "geo25d": 0.9166313085837123,
         "geo3d": 0.9964529727585614,
         "dyn3d": 0.9720963621023078,
-        "overall": 0.929622870054262
+        "overall": 0.8651063792146726
       },
       "delta": {
-        "perceptual": 0.007326826453208923,
-        "dyn2d": 0.023221083669354936,
-        "geo25d": 0.06136836139035329,
+        "perceptual": 0.0030149400234221746,
+        "dyn2d": 0.017555957566407487,
+        "geo25d": 0.06159217979731979,
         "geo3d": 0.0005242945626378059,
         "dyn3d": 0.010462044900662937,
-        "overall": 0.020580522195243645
+        "overall": 0.02379728442930329
       },
-      "wins": 4,
+      "wins": 5,
       "losses": 0,
       "ties": 0
     }
@@ -45,7 +45,7 @@
       "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
       "split": "real",
       "name": "aloha_unleashed_01_tying_shoelace_bow",
-      "display_name": "Aloha Unleashed 01 \u00b7 Tying shoelace bow",
+      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_9d8c08ac3ec4",
       "scores": {
@@ -134,7 +134,7 @@
       "slug": "real__phys101_04_suspended_spring_mass",
       "split": "real",
       "name": "phys101_04_suspended_spring_mass",
-      "display_name": "Phys101 04 \u00b7 Suspended spring mass",
+      "display_name": "Phys101 04 · Suspended spring mass",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_b65d00a457a8",
       "scores": {
@@ -223,7 +223,7 @@
       "slug": "real__internet_09_soccer_ball_thrown",
       "split": "real",
       "name": "internet_09_soccer_ball_thrown",
-      "display_name": "Internet 09 \u00b7 Soccer ball thrown into pool",
+      "display_name": "Internet 09 · Soccer ball thrown into pool",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_43ddac12aa89",
       "scores": {
@@ -312,7 +312,7 @@
       "slug": "synthetic__B_23",
       "split": "synthetic",
       "name": "B_23",
-      "display_name": "B_23 \u00b7 Newton's cradle",
+      "display_name": "B_23 · Newton's cradle",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_c5480452b69b",
       "scores": {
@@ -390,6 +390,95 @@
         "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_23/agent.mp4",
         "duration_s": 10.83,
         "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/physics_iq_benchmark_05_continuous_stream_viscous",
+      "slug": "real__physics_iq_benchmark_05_continuous_stream_viscous",
+      "split": "real",
+      "name": "physics_iq_05",
+      "display_name": "physics_iq_05 · Viscous stream on duck",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_c10d9962d335",
+      "scores": {
+        "raw": {
+          "overall": 0.7135738180494351,
+          "perceptual": 0.9395663142204285,
+          "dyn2d": 0.30925269178406667,
+          "geo25d": 0.89190244814381,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7278826455418059,
+          "perceptual": 0.925333708524704,
+          "dyn2d": 0.30414814493868425,
+          "geo25d": 0.9541660831620296,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.014308827492370835,
+          "perceptual": -0.014232605695724487,
+          "dyn2d": -0.005104546845382418,
+          "geo25d": 0.06226363501821952,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 6735.1,
+        "agent_s": 3333.5,
+        "num_turns": 108,
+        "n_tool_uses": 102,
+        "builds_total": 2,
+        "builds_full": 2,
+        "full_avg_s": 1700.79,
+        "uncached_input_tokens": 146,
+        "cache_creation_tokens": 248077,
+        "cached_input_tokens": 9078851,
+        "output_tokens": 119741,
+        "reasoning_tokens": 40969,
+        "fresh_tokens": 367964,
+        "total_tokens": 9446815,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_dd20840af1ef (4DCodeBench@6c466be; transcript 4 segments + build_timing.jsonl verified)"
+      },
+      "agent_cost": {
+        "wall_s": 7090.4,
+        "agent_s": 6981.2,
+        "time_to_first_full_s": 2357.3,
+        "num_turns": 142,
+        "n_tool_uses": 133,
+        "builds_total": 20,
+        "builds_fast": 1,
+        "builds_preview": 15,
+        "builds_full": 4,
+        "fast_avg_s": 3.94,
+        "preview_avg_s": 50.17,
+        "full_avg_s": 913.32,
+        "uncached_input_tokens": 154,
+        "cache_creation_tokens": 352189,
+        "cached_input_tokens": 12611545,
+        "output_tokens": 136526,
+        "reasoning_tokens": 48520,
+        "fresh_tokens": 488869,
+        "total_tokens": 13100414,
+        "primitives": {
+          "status": 7,
+          "observe": 17,
+          "compile_total": 20,
+          "diff": 7,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_05_continuous_stream_viscous/agent.mp4",
+        "duration_s": 8.0,
+        "fps": 30.0,
         "width": 854,
         "height": 480
       }
