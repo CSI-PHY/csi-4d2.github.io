@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T14:49:19Z",
+  "generated_utc": "2027-01-02T15:11:22Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "e26b952aedc0d9b6613cf3b2e3baed2edabc5758",
-    "scored_count": 24,
+    "scored_count": 25,
     "total_count": 50,
-    "real_count": 16,
+    "real_count": 17,
     "synthetic_count": 8,
     "summary": {
       "raw": {
-        "perceptual": 0.9146817016104857,
-        "dyn2d": 0.7236840518711934,
-        "geo25d": 0.8678408825526717,
+        "perceptual": 0.9137882173061371,
+        "dyn2d": 0.725737707498637,
+        "geo25d": 0.8665378645863563,
         "geo3d": 0.9769348271074705,
         "dyn3d": 0.8338178365582769,
-        "overall": 0.8422333581394147
+        "overall": 0.8420514853296295
       },
       "agent": {
-        "perceptual": 0.9242579018076261,
-        "dyn2d": 0.7576734498212033,
-        "geo25d": 0.901727636809739,
+        "perceptual": 0.9233691799640655,
+        "dyn2d": 0.7569276019647443,
+        "geo25d": 0.9011952759679712,
         "geo3d": 0.9776179110631347,
         "dyn3d": 0.8496341553225895,
-        "overall": 0.863742634085627
+        "overall": 0.8629761902105756
       },
       "delta": {
-        "perceptual": 0.00957620019714045,
-        "dyn2d": 0.03398939795000988,
-        "geo25d": 0.03388675425706733,
+        "perceptual": 0.009580962657928405,
+        "dyn2d": 0.031189894466107315,
+        "geo25d": 0.03465741138161493,
         "geo3d": 0.0006830839556641877,
         "dyn3d": 0.015816318764312554,
-        "overall": 0.021509275946212325
+        "overall": 0.02092470488094611
       },
-      "wins": 24,
+      "wins": 25,
       "losses": 0,
       "ties": 0
     }
@@ -2145,6 +2145,94 @@
         "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_01/agent.mp4",
         "duration_s": 4.38,
         "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/robo_cook_01_robotic_spatula_scrapes",
+      "slug": "real__robo_cook_01_robotic_spatula_scrapes",
+      "split": "real",
+      "name": "robo_cook_01_robotic_spatula_scrapes",
+      "display_name": "robo_cook_01 \u00b7 Robotic spatula scraping dough",
+      "release_tag": "AWI v2.1.4 (86c33c32)",
+      "run_id": "p1_1499f0a82cdf",
+      "scores": {
+        "raw": {
+          "overall": 0.8376865378947868,
+          "perceptual": 0.89234459400177,
+          "dyn2d": 0.7750254425572815,
+          "geo25d": 0.8456895771253089,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.8445815372093411,
+          "perceptual": 0.9020398557186127,
+          "dyn2d": 0.7390272534097245,
+          "geo25d": 0.8926775024996864,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.006894999314554395,
+          "perceptual": 0.009695261716842651,
+          "dyn2d": -0.035998189147556925,
+          "geo25d": 0.04698792537437746,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_29460dfde4f9 (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 7998.2,
+        "agent_s": 7998.2,
+        "num_turns": 299,
+        "n_tool_uses": 288,
+        "builds_total": null,
+        "builds_fast": 0,
+        "builds_preview": 0,
+        "builds_full": 0,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 278,
+        "cache_creation_tokens": 836788,
+        "cached_input_tokens": 21285895,
+        "output_tokens": 284621,
+        "reasoning_tokens": 137722,
+        "fresh_tokens": 1121687,
+        "total_tokens": 22407582,
+        "primitives": {
+          "status": 0,
+          "observe": 0,
+          "compile_total": 0,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__robo_cook_01_robotic_spatula_scrapes/agent.mp4",
+        "duration_s": 7.5,
+        "fps": 30.0,
         "width": 854,
         "height": 480
       }
