@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T06:57:20Z",
+  "generated_utc": "2027-01-02T07:57:42Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
     "harness": "Claude Code",
     "release_commit": "86c33c32c0e1383e38a7fafba5539ae2f9844b1f",
-    "scored_count": 15,
+    "scored_count": 16,
     "total_count": 50,
-    "real_count": 9,
+    "real_count": 10,
     "synthetic_count": 6,
     "summary": {
       "raw": {
-        "perceptual": 0.9079779068628947,
-        "dyn2d": 0.7141034598180535,
-        "geo25d": 0.8559560835959404,
+        "perceptual": 0.9066630471497774,
+        "dyn2d": 0.7195072580707365,
+        "geo25d": 0.8655349810543242,
         "geo3d": 0.9712499486437688,
         "dyn3d": 0.8052802740709715,
-        "overall": 0.8328259889517095
+        "overall": 0.8357587280066813
       },
       "agent": {
-        "perceptual": 0.9214343428611755,
-        "dyn2d": 0.7522328743817847,
-        "geo25d": 0.9049823815980764,
+        "perceptual": 0.9214060660451651,
+        "dyn2d": 0.7556167326186468,
+        "geo25d": 0.9088672218990148,
         "geo3d": 0.9723179841724535,
         "dyn3d": 0.8259655578364534,
-        "overall": 0.8594041275226354
+        "overall": 0.8613411050646382
       },
       "delta": {
-        "perceptual": 0.013456435998280836,
-        "dyn2d": 0.0381294145637312,
-        "geo25d": 0.04902629800213598,
+        "perceptual": 0.01474301889538765,
+        "dyn2d": 0.03610947454791036,
+        "geo25d": 0.04333224084469056,
         "geo3d": 0.0010680355286847298,
         "dyn3d": 0.020685283765481954,
-        "overall": 0.026578138570925947
+        "overall": 0.025582377057956962
       },
-      "wins": 15,
+      "wins": 16,
       "losses": 0,
       "ties": 0
     }
@@ -1177,6 +1177,94 @@
         "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_05/agent.mp4",
         "duration_s": 8.33,
         "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/wisa_80k_32_hydraulic_press_squashing",
+      "slug": "real__wisa_80k_32_hydraulic_press_squashing",
+      "split": "real",
+      "name": "wisa_80k_32_hydraulic_press_squashing",
+      "display_name": "wisa_80k_32 · Hydraulic press squashing",
+      "release_tag": "AWI v2.1.4 (86c33c32)",
+      "run_id": "p1_9efed21e83b8",
+      "scores": {
+        "raw": {
+          "overall": 0.8797498138312593,
+          "perceptual": 0.8869401514530182,
+          "dyn2d": 0.8005642318609815,
+          "geo25d": 0.9517450581797782,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.890395768194682,
+          "perceptual": 0.9209819138050079,
+          "dyn2d": 0.8063746061715786,
+          "geo25d": 0.9438307846074595,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.01064595436342275,
+          "perceptual": 0.034041762351989746,
+          "dyn2d": 0.005810374310597166,
+          "geo25d": -0.007914273572318664,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_1f5556fa51ee (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 9785.8,
+        "agent_s": 9784.9,
+        "num_turns": 174,
+        "n_tool_uses": 166,
+        "builds_total": 20,
+        "builds_fast": 3,
+        "builds_preview": 11,
+        "builds_full": 6,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 200,
+        "cache_creation_tokens": 532475,
+        "cached_input_tokens": 14731231,
+        "output_tokens": 197380,
+        "reasoning_tokens": 77591,
+        "fresh_tokens": 730055,
+        "total_tokens": 15461286,
+        "primitives": {
+          "status": 0,
+          "observe": 0,
+          "compile_total": 20,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__wisa_80k_32_hydraulic_press_squashing/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__wisa_80k_32_hydraulic_press_squashing/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__wisa_80k_32_hydraulic_press_squashing/agent.mp4",
+        "duration_s": 6.8,
+        "fps": 25.0,
         "width": 854,
         "height": 480
       }
