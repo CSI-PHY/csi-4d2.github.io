@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T23:09:13Z",
+  "generated_utc": "2027-01-02T01:37:45Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent \u00b7 Rolling results",
     "harness": "Codex",
     "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 5,
+    "scored_count": 6,
     "total_count": 50,
-    "real_count": 3,
+    "real_count": 4,
     "synthetic_count": 2,
     "summary": {
       "raw": {
-        "perceptual": 0.9100752234458923,
-        "dyn2d": 0.8213314285199993,
-        "geo25d": 0.8262519941256453,
+        "perceptual": 0.897340714931488,
+        "dyn2d": 0.7501648041725479,
+        "geo25d": 0.7681480767190197,
         "geo3d": 0.8108883965760469,
         "dyn3d": 0.5307966441767833,
-        "overall": 0.8117507468907109
+        "overall": 0.7776720768141425
       },
       "agent": {
-        "perceptual": 0.9504966259002685,
-        "dyn2d": 0.8331893513618145,
-        "geo25d": 0.8870853615125955,
+        "perceptual": 0.9395768990119299,
+        "dyn2d": 0.7848259559874827,
+        "geo25d": 0.8630451435107531,
         "geo3d": 0.9859763821586967,
         "dyn3d": 0.9027815129448346,
-        "overall": 0.8962967539671136
+        "overall": 0.8701868357054439
       },
       "delta": {
-        "perceptual": 0.0404214024543762,
-        "dyn2d": 0.011857922841815194,
-        "geo25d": 0.06083336738695022,
+        "perceptual": 0.04223618408044183,
+        "dyn2d": 0.03466115181493479,
+        "geo25d": 0.09489706679173338,
         "geo3d": 0.1750879855826497,
         "dyn3d": 0.37198486876805126,
-        "overall": 0.0845460070764027
+        "overall": 0.09251475889130134
       },
-      "wins": 5,
+      "wins": 6,
       "losses": 0,
       "ties": 0
     }
@@ -459,6 +459,88 @@
         "agent": "../../assets/cases/astra6_4d_agent/real__internet_09_soccer_ball_thrown/agent.mp4",
         "duration_s": 4.0,
         "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/t_rex_02_dexterous_bimanual_robotic",
+      "slug": "real__t_rex_02_dexterous_bimanual_robotic",
+      "split": "real",
+      "name": "t_rex_02_dexterous_bimanual_robotic",
+      "display_name": "T-REX 02 \u00b7 Dexterous bimanual robotic",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_6a1952e94b4b",
+      "scores": {
+        "raw": {
+          "overall": 0.6072787264313002,
+          "perceptual": 0.8336681723594666,
+          "dyn2d": 0.3943316824352911,
+          "geo25d": 0.5938363244991429,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.7396372443970956,
+          "perceptual": 0.8849782645702362,
+          "dyn2d": 0.5430089791158245,
+          "geo25d": 0.7909244895052261,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.13235851796579534,
+          "perceptual": 0.05131009221076965,
+          "dyn2d": 0.14867729668053337,
+          "geo25d": 0.19708816500608317,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4869.0,
+        "agent_s": 4867.5,
+        "input_tokens": 6653123,
+        "cached_input_tokens": 6604544,
+        "uncached_input_tokens": 48579,
+        "output_tokens": 60487,
+        "reasoning_tokens": 36151,
+        "total_tokens": 6713610,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 21392.0,
+        "agent_s": 20487.0,
+        "num_turns": 942,
+        "n_tool_uses": 850,
+        "builds_total": 29,
+        "builds_fast": 2,
+        "builds_preview": 21,
+        "builds_full": 6,
+        "fast_avg_s": 8.1,
+        "preview_avg_s": 44.83,
+        "full_avg_s": 159.81,
+        "uncached_input_tokens": 1266169,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 62945142,
+        "output_tokens": 643738,
+        "reasoning_tokens": 465246,
+        "fresh_tokens": 1909907,
+        "total_tokens": 64855049,
+        "primitives": {
+          "status": 16,
+          "observe": 12,
+          "compile_total": 29,
+          "diff": 5,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/real__t_rex_02_dexterous_bimanual_robotic/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/real__t_rex_02_dexterous_bimanual_robotic/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/real__t_rex_02_dexterous_bimanual_robotic/agent.mp4",
+        "duration_s": 6.291667,
+        "fps": 24.0,
         "width": 854,
         "height": 480
       }
