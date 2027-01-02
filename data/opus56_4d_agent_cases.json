@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T11:59:53Z",
+  "generated_utc": "2027-01-02T12:12:12Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "e26b952aedc0d9b6613cf3b2e3baed2edabc5758",
-    "scored_count": 19,
+    "scored_count": 20,
     "total_count": 50,
-    "real_count": 12,
+    "real_count": 13,
     "synthetic_count": 7,
     "summary": {
       "raw": {
-        "perceptual": 0.9155779873069964,
-        "dyn2d": 0.7318500369811172,
-        "geo25d": 0.8781230789302809,
+        "perceptual": 0.9133551403880119,
+        "dyn2d": 0.7091142135323203,
+        "geo25d": 0.8801553627599185,
         "geo3d": 0.9743983609202717,
         "dyn3d": 0.8203919525068484,
-        "overall": 0.8477737139781326
+        "overall": 0.839598318040027
       },
       "agent": {
-        "perceptual": 0.9279498944157049,
-        "dyn2d": 0.7665498472282639,
-        "geo25d": 0.9159901623146318,
+        "perceptual": 0.925280100107193,
+        "dyn2d": 0.744075585232365,
+        "geo25d": 0.9170868615450691,
         "geo3d": 0.9750758679583669,
         "dyn3d": 0.8369790025413332,
-        "overall": 0.8705711788584325
+        "overall": 0.8624070510466121
       },
       "delta": {
-        "perceptual": 0.01237190710870843,
-        "dyn2d": 0.03469981024714669,
-        "geo25d": 0.03786708338435102,
+        "perceptual": 0.011924959719181059,
+        "dyn2d": 0.03496137170004483,
+        "geo25d": 0.03693149878515059,
         "geo3d": 0.0006775070380951677,
         "dyn3d": 0.01658705003448489,
-        "overall": 0.0227974648802999
+        "overall": 0.022808733006585168
       },
-      "wins": 19,
+      "wins": 20,
       "losses": 0,
       "ties": 0
     }
@@ -1705,6 +1705,94 @@
         "agent": "../../assets/cases/opus56_4d_agent/synthetic__G_04/agent.mp4",
         "duration_s": 8.57,
         "fps": 21.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/physics_iq_benchmark_06_pouring_liquid_cup",
+      "slug": "real__physics_iq_benchmark_06_pouring_liquid_cup",
+      "split": "real",
+      "name": "physics_iq_benchmark_06_pouring_liquid_cup",
+      "display_name": "physics_iq_06 \u00b7 Pouring liquid cup",
+      "release_tag": "AWI v2.1.5 (e26b952a)",
+      "run_id": "p1_6e3335ccf1af",
+      "scores": {
+        "raw": {
+          "overall": 0.6842657952160187,
+          "perceptual": 0.8711210489273071,
+          "dyn2d": 0.2771335680051786,
+          "geo25d": 0.9045427687155704,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.707288622622024,
+          "perceptual": 0.8745540082454681,
+          "dyn2d": 0.31706460731028824,
+          "geo25d": 0.9302472523103158,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.023022827406005253,
+          "perceptual": 0.0034329593181610107,
+          "dyn2d": 0.03993103930510966,
+          "geo25d": 0.02570448359474542,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_9789c6d4982b (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 10820.0,
+        "agent_s": 10820.0,
+        "num_turns": 116,
+        "n_tool_uses": 93,
+        "builds_total": null,
+        "builds_fast": 0,
+        "builds_preview": 0,
+        "builds_full": 0,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 108,
+        "cache_creation_tokens": 306153,
+        "cached_input_tokens": 5965824,
+        "output_tokens": 118896,
+        "reasoning_tokens": 44243,
+        "fresh_tokens": 425157,
+        "total_tokens": 6390981,
+        "primitives": {
+          "status": 0,
+          "observe": 0,
+          "compile_total": 0,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_06_pouring_liquid_cup/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_06_pouring_liquid_cup/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_06_pouring_liquid_cup/agent.mp4",
+        "duration_s": 8.0,
+        "fps": 30.0,
         "width": 854,
         "height": 480
       }
