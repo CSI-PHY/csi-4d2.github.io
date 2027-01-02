@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T12:12:12Z",
+  "generated_utc": "2027-01-02T12:30:56Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "e26b952aedc0d9b6613cf3b2e3baed2edabc5758",
-    "scored_count": 20,
+    "scored_count": 21,
     "total_count": 50,
-    "real_count": 13,
+    "real_count": 14,
     "synthetic_count": 7,
     "summary": {
       "raw": {
-        "perceptual": 0.9133551403880119,
-        "dyn2d": 0.7091142135323203,
-        "geo25d": 0.8801553627599185,
+        "perceptual": 0.912928371202378,
+        "dyn2d": 0.7110939344656235,
+        "geo25d": 0.8761879288169551,
         "geo3d": 0.9743983609202717,
         "dyn3d": 0.8203919525068484,
-        "overall": 0.839598318040027
+        "overall": 0.8389776461997054
       },
       "agent": {
-        "perceptual": 0.925280100107193,
-        "dyn2d": 0.744075585232365,
-        "geo25d": 0.9170868615450691,
+        "perceptual": 0.9233946147419158,
+        "dyn2d": 0.7453794828456386,
+        "geo25d": 0.9112414611559735,
         "geo3d": 0.9750758679583669,
         "dyn3d": 0.8369790025413332,
-        "overall": 0.8624070510466121
+        "overall": 0.8609018517689196
       },
       "delta": {
-        "perceptual": 0.011924959719181059,
-        "dyn2d": 0.03496137170004483,
-        "geo25d": 0.03693149878515059,
+        "perceptual": 0.010466243539537701,
+        "dyn2d": 0.034285548380015046,
+        "geo25d": 0.03505353233901835,
         "geo3d": 0.0006775070380951677,
         "dyn3d": 0.01658705003448489,
-        "overall": 0.022808733006585168
+        "overall": 0.021924205569214268
       },
-      "wins": 20,
+      "wins": 21,
       "losses": 0,
       "ties": 0
     }
@@ -1792,6 +1792,94 @@
         "raw": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_06_pouring_liquid_cup/raw.mp4",
         "agent": "../../assets/cases/opus56_4d_agent/real__physics_iq_benchmark_06_pouring_liquid_cup/agent.mp4",
         "duration_s": 8.0,
+        "fps": 30.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "real/robo360_02_robotic_arm_gathering",
+      "slug": "real__robo360_02_robotic_arm_gathering",
+      "split": "real",
+      "name": "robo360_02_robotic_arm_gathering",
+      "display_name": "robo360_02 \u00b7 Robotic arm gathering rope",
+      "release_tag": "AWI v2.1.5 (e26b952a)",
+      "run_id": "p1_f7991e72373c",
+      "scores": {
+        "raw": {
+          "overall": 0.8265642093932737,
+          "perceptual": 0.9043929874897003,
+          "dyn2d": 0.7506883531316886,
+          "geo25d": 0.8246112875584322,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "agent": {
+          "overall": 0.83079786621507,
+          "perceptual": 0.8856849074363708,
+          "dyn2d": 0.7714574351111079,
+          "geo25d": 0.8352512560977314,
+          "geo3d": null,
+          "dyn3d": null
+        },
+        "delta": {
+          "overall": 0.004233656821796328,
+          "perceptual": -0.018708080053329468,
+          "dyn2d": 0.02076908197941929,
+          "geo25d": 0.010639968539299272,
+          "geo3d": null,
+          "dyn3d": null
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_33751ed8670c (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 11902.8,
+        "agent_s": 11902.8,
+        "num_turns": 227,
+        "n_tool_uses": 195,
+        "builds_total": null,
+        "builds_fast": 0,
+        "builds_preview": 0,
+        "builds_full": 0,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 222,
+        "cache_creation_tokens": 590687,
+        "cached_input_tokens": 14775214,
+        "output_tokens": 216596,
+        "reasoning_tokens": 93034,
+        "fresh_tokens": 807505,
+        "total_tokens": 15582719,
+        "primitives": {
+          "status": 0,
+          "observe": 0,
+          "compile_total": 0,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/real__robo360_02_robotic_arm_gathering/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/real__robo360_02_robotic_arm_gathering/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/real__robo360_02_robotic_arm_gathering/agent.mp4",
+        "duration_s": 8.5,
         "fps": 30.0,
         "width": 854,
         "height": 480
