@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T14:35:00Z",
+  "generated_utc": "2027-01-02T14:49:19Z",
   "cohort": {
     "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
     "harness": "Claude Code",
     "release_commit": "e26b952aedc0d9b6613cf3b2e3baed2edabc5758",
-    "scored_count": 23,
+    "scored_count": 24,
     "total_count": 50,
     "real_count": 16,
-    "synthetic_count": 7,
+    "synthetic_count": 8,
     "summary": {
       "raw": {
-        "perceptual": 0.9116579955038817,
-        "dyn2d": 0.7124124354364226,
+        "perceptual": 0.9146817016104857,
+        "dyn2d": 0.7236840518711934,
         "geo25d": 0.8678408825526717,
-        "geo3d": 0.9743983609202717,
-        "dyn3d": 0.8203919525068484,
-        "overall": 0.8365734249360257
+        "geo3d": 0.9769348271074705,
+        "dyn3d": 0.8338178365582769,
+        "overall": 0.8422333581394147
       },
       "agent": {
-        "perceptual": 0.9220317563284999,
-        "dyn2d": 0.7478219222419021,
+        "perceptual": 0.9242579018076261,
+        "dyn2d": 0.7576734498212033,
         "geo25d": 0.901727636809739,
-        "geo3d": 0.9750758679583669,
-        "dyn3d": 0.8369790025413332,
-        "overall": 0.8589776369854308
+        "geo3d": 0.9776179110631347,
+        "dyn3d": 0.8496341553225895,
+        "overall": 0.863742634085627
       },
       "delta": {
-        "perceptual": 0.010373760824618132,
-        "dyn2d": 0.03540948680547938,
-        "geo25d": 0.033886754257067345,
-        "geo3d": 0.0006775070380951677,
-        "dyn3d": 0.01658705003448489,
-        "overall": 0.022404212049405136
+        "perceptual": 0.00957620019714045,
+        "dyn2d": 0.03398939795000988,
+        "geo25d": 0.03388675425706733,
+        "geo3d": 0.0006830839556641877,
+        "dyn3d": 0.015816318764312554,
+        "overall": 0.021509275946212325
       },
-      "wins": 23,
+      "wins": 24,
       "losses": 0,
       "ties": 0
     }
@@ -2056,6 +2056,94 @@
         "raw": "../../assets/cases/opus56_4d_agent/real__abc_130k_06_dual_robot_grippers/raw.mp4",
         "agent": "../../assets/cases/opus56_4d_agent/real__abc_130k_06_dual_robot_grippers/agent.mp4",
         "duration_s": 8.5,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/B_01",
+      "slug": "synthetic__B_01",
+      "split": "synthetic",
+      "name": "B_01",
+      "display_name": "B_01 \u00b7 Ball striking wooden plank tower",
+      "release_tag": "AWI v2.1.5 (e26b952a)",
+      "run_id": "p1_42e814cd5ddf",
+      "scores": {
+        "raw": {
+          "overall": 0.9724118218173596,
+          "perceptual": 0.9842269420623779,
+          "dyn2d": 0.9829312298709221,
+          "geo25d": null,
+          "geo3d": 0.9946900904178619,
+          "dyn3d": 0.9277990249182766
+        },
+        "agent": {
+          "overall": 0.973337567390139,
+          "perceptual": 0.9754592478275299,
+          "dyn2d": 0.9842585841451342,
+          "geo25d": null,
+          "geo3d": 0.9954122127965093,
+          "dyn3d": 0.9382202247913826
+        },
+        "delta": {
+          "overall": 0.0009257455727793573,
+          "perceptual": -0.008767694234848022,
+          "dyn2d": 0.0013273542742121558,
+          "geo25d": null,
+          "geo3d": 0.0007221223786473274,
+          "dyn3d": 0.010421199873105969
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_cd0896d5bbf3 (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 20146.4,
+        "agent_s": 20146.4,
+        "num_turns": 314,
+        "n_tool_uses": 280,
+        "builds_total": null,
+        "builds_fast": 0,
+        "builds_preview": 0,
+        "builds_full": 0,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 356,
+        "cache_creation_tokens": 800276,
+        "cached_input_tokens": 26383006,
+        "output_tokens": 284816,
+        "reasoning_tokens": 117054,
+        "fresh_tokens": 1085448,
+        "total_tokens": 27468454,
+        "primitives": {
+          "status": 0,
+          "observe": 0,
+          "compile_total": 0,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/synthetic__B_01/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/synthetic__B_01/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_01/agent.mp4",
+        "duration_s": 4.38,
         "fps": 24.0,
         "width": 854,
         "height": 480
