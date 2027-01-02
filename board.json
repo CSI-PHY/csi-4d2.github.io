@@ -1,21 +1,21 @@
 {
   "schema_version": "csi4d2-board/v1",
-  "synced_utc": "2027-01-02T14:58:05Z",
+  "synced_utc": "2027-01-02T15:00:09Z",
   "summary": {
     "branches": 11,
     "total": 432,
     "pending": 248,
-    "running": 4,
-    "completed": 3,
+    "running": 0,
+    "completed": 7,
     "uploaded": 177,
     "failed": 0,
     "audit_failed": 0,
     "quota_hold": 0,
-    "wall_s": 1355399.3,
-    "total_tokens": 2988117412,
+    "wall_s": 1372497.4,
+    "total_tokens": 3067129616,
     "prior_done_total": 32,
     "target_total_sum": 464,
-    "done": 180,
+    "done": 184,
     "issues": 0
   },
   "branches": [
@@ -5256,23 +5256,23 @@
       "target_total": 50,
       "note": "终稿 Hemostasis v1.3.1 (03c6684b) Subset-50 + 两阶段隔离本地官方评分",
       "github_url": "https://github.com/CSI-PHY/CSI-4D2/tree/12-29-JiangXuan1",
-      "head_sha": "95869784",
-      "head_commit_utc": "2027-01-02T12:14:12Z",
-      "status_updated_utc": "2027-01-02T12:12:38Z",
+      "head_sha": "ed4c0793",
+      "head_commit_utc": "2027-01-02T14:58:54Z",
+      "status_updated_utc": "2027-01-02T14:57:03Z",
       "fetch_ok": true,
       "counts": {
         "total": 50,
         "pending": 10,
-        "running": 4,
-        "completed": 3,
+        "running": 0,
+        "completed": 7,
         "uploaded": 33,
         "failed": 0,
         "audit_failed": 0,
         "quota_hold": 0
       },
       "totals": {
-        "wall_s": 554787.0,
-        "total_tokens": 793379378
+        "wall_s": 571885.1,
+        "total_tokens": 872391582
       },
       "scenes": [
         {
@@ -5461,29 +5461,29 @@
           "slot": 14,
           "scene": "B_06",
           "domain": "synthetic",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 9900.0,
-          "total_tokens": 0,
-          "compactions": 0,
-          "audits_passed": null,
+          "wall_s": 12586.93,
+          "total_tokens": 25448033,
+          "compactions": 1,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2027-01-02T09:18:56.506995+00:00",
-          "finished_utc": null
+          "finished_utc": "2027-01-02T12:48:43Z"
         },
         {
           "slot": 15,
           "scene": "B_05",
           "domain": "synthetic",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 9900.0,
-          "total_tokens": 9905503,
+          "wall_s": 13567.96,
+          "total_tokens": 17080282,
           "compactions": 0,
-          "audits_passed": false,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2027-01-02T09:20:51.516754+00:00",
-          "finished_utc": null
+          "finished_utc": "2027-01-02T13:06:59Z"
         },
         {
           "slot": 16,
@@ -5755,15 +5755,15 @@
           "slot": 35,
           "scene": "B_03",
           "domain": "synthetic",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 5400.0,
-          "total_tokens": 0,
+          "wall_s": 11745.81,
+          "total_tokens": 35460955,
           "compactions": 1,
-          "audits_passed": false,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2027-01-02T10:38:03.006172+00:00",
-          "finished_utc": null
+          "finished_utc": "2027-01-02T13:53:48Z"
         },
         {
           "slot": 36,
@@ -5811,15 +5811,15 @@
           "slot": 39,
           "scene": "CK_04",
           "domain": "synthetic",
-          "state": "running",
+          "state": "completed",
           "attempt": 1,
-          "wall_s": 1800.0,
-          "total_tokens": 0,
+          "wall_s": 6197.37,
+          "total_tokens": 10928437,
           "compactions": 0,
-          "audits_passed": null,
+          "audits_passed": true,
           "drive_uploaded": false,
           "started_utc": "2027-01-02T11:42:34.186395+00:00",
-          "finished_utc": null
+          "finished_utc": "2027-01-02T13:25:51Z"
         },
         {
           "slot": 40,
