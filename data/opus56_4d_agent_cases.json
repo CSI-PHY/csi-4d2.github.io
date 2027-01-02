@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-01T23:29:02Z",
+  "generated_utc": "2027-01-02T06:34:57Z",
   "cohort": {
-    "title": "Claude Opus 5.6 [High] + 4D-Agent \u00b7 Rolling results",
+    "title": "Claude Opus 5.6 [High] + 4D-Agent · Rolling results",
     "harness": "Claude Code",
-    "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 12,
+    "release_commit": "86c33c32c0e1383e38a7fafba5539ae2f9844b1f",
+    "scored_count": 14,
     "total_count": 50,
     "real_count": 8,
-    "synthetic_count": 4,
+    "synthetic_count": 6,
     "summary": {
       "raw": {
-        "perceptual": 0.9071156308054924,
-        "dyn2d": 0.7423300528922624,
+        "perceptual": 0.9122076949902943,
+        "dyn2d": 0.7390293942210951,
         "geo25d": 0.8463499786772083,
-        "geo3d": 0.9604014289798215,
-        "dyn3d": 0.7559070008647489,
-        "overall": 0.8331117870139984
+        "geo3d": 0.9712499486437688,
+        "dyn3d": 0.8052802740709715,
+        "overall": 0.8412015078244371
       },
       "agent": {
-        "perceptual": 0.9194573958714803,
-        "dyn2d": 0.7817436892955714,
+        "perceptual": 0.9246103103671756,
+        "dyn2d": 0.7798003560828465,
         "geo25d": 0.896699212742175,
-        "geo3d": 0.9621798149310052,
-        "dyn3d": 0.7723503438653028,
-        "overall": 0.8606803162182302
+        "geo3d": 0.9723179841724535,
+        "dyn3d": 0.8259655578364534,
+        "overall": 0.8680637875649811
       },
       "delta": {
-        "perceptual": 0.012341765065987942,
-        "dyn2d": 0.03941363640330897,
+        "perceptual": 0.012402615376881254,
+        "dyn2d": 0.04077096186175133,
         "geo25d": 0.05034923406496672,
-        "geo3d": 0.0017783859511837363,
-        "dyn3d": 0.016443343000553834,
-        "overall": 0.027568529204231806
+        "geo3d": 0.0010680355286847298,
+        "dyn3d": 0.020685283765481954,
+        "overall": 0.026862279740544004
       },
-      "wins": 12,
+      "wins": 14,
       "losses": 0,
       "ties": 0
     }
@@ -45,7 +45,7 @@
       "slug": "real__aloha_unleashed_01_tying_shoelace_bow",
       "split": "real",
       "name": "aloha_unleashed_01_tying_shoelace_bow",
-      "display_name": "Aloha Unleashed 01 \u00b7 Tying shoelace bow",
+      "display_name": "Aloha Unleashed 01 · Tying shoelace bow",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_9d8c08ac3ec4",
       "scores": {
@@ -302,6 +302,94 @@
       }
     },
     {
+      "id": "synthetic/Z_12",
+      "slug": "synthetic__Z_12",
+      "split": "synthetic",
+      "name": "Z_12",
+      "display_name": "Z_12 · Shattering watermelon",
+      "release_tag": "AWI v2.1.4 (86c33c32)",
+      "run_id": "p1_ff4564b0535f",
+      "scores": {
+        "raw": {
+          "overall": 0.8043270250861163,
+          "perceptual": 0.8982450664043427,
+          "dyn2d": 0.4603656130323528,
+          "geo25d": null,
+          "geo3d": 0.9945585057139397,
+          "dyn3d": 0.86413891519383
+        },
+        "agent": {
+          "overall": 0.8370501424737654,
+          "perceptual": 0.9168599545955658,
+          "dyn2d": 0.5431227314328714,
+          "geo25d": null,
+          "geo3d": 0.9935202803462744,
+          "dyn3d": 0.8946976035203502
+        },
+        "delta": {
+          "overall": 0.0327231173876491,
+          "perceptual": 0.018614888191223145,
+          "dyn2d": 0.08275711840051858,
+          "geo25d": null,
+          "geo3d": -0.0010382253676652908,
+          "dyn3d": 0.0305586883265202
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_3b5c031580d8 (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 5236.2,
+        "agent_s": 5235.4,
+        "num_turns": 171,
+        "n_tool_uses": 166,
+        "builds_total": 19,
+        "builds_fast": 1,
+        "builds_preview": 14,
+        "builds_full": 4,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 162,
+        "cache_creation_tokens": 582143,
+        "cached_input_tokens": 10505745,
+        "output_tokens": 194498,
+        "reasoning_tokens": 80027,
+        "fresh_tokens": 776803,
+        "total_tokens": 11282548,
+        "primitives": {
+          "status": 6,
+          "observe": 0,
+          "compile_total": 19,
+          "diff": 0,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/synthetic__Z_12/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/synthetic__Z_12/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/synthetic__Z_12/agent.mp4",
+        "duration_s": 3.38,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
       "id": "real/t_rex_02_dexterous_bimanual_robotic",
       "slug": "real__t_rex_02_dexterous_bimanual_robotic",
       "split": "real",
@@ -390,7 +478,7 @@
       "slug": "real__phys101_04_suspended_spring_mass",
       "split": "real",
       "name": "phys101_04_suspended_spring_mass",
-      "display_name": "Phys101 04 \u00b7 Suspended spring mass",
+      "display_name": "Phys101 04 · Suspended spring mass",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_b65d00a457a8",
       "scores": {
@@ -745,7 +833,7 @@
       "slug": "real__physics_iq_benchmark_05_continuous_stream_viscous",
       "split": "real",
       "name": "physics_iq_05",
-      "display_name": "physics_iq_05 \u00b7 Viscous stream on duck",
+      "display_name": "physics_iq_05 · Viscous stream on duck",
       "release_tag": "AWI v2.1.3 (b2ff40f4)",
       "run_id": "p1_c10d9962d335",
       "scores": {
@@ -918,11 +1006,99 @@
       }
     },
     {
+      "id": "synthetic/B_05",
+      "slug": "synthetic__B_05",
+      "split": "synthetic",
+      "name": "B_05",
+      "display_name": "B_05 · Red curtains",
+      "release_tag": "AWI v2.1.4 (86c33c32)",
+      "run_id": "p1_51e106284b9e",
+      "scores": {
+        "raw": {
+          "overall": 0.9751526402880227,
+          "perceptual": 0.987275093793869,
+          "dyn2d": 0.9780852713558315,
+          "geo25d": null,
+          "geo3d": 0.9913354702293873,
+          "dyn3d": 0.9439147257730031
+        },
+        "agent": {
+          "overall": 0.9876790888172085,
+          "perceptual": 0.9941956400871277,
+          "dyn2d": 0.9931579821801213,
+          "geo25d": null,
+          "geo3d": 0.9916683649644256,
+          "dyn3d": 0.9716943680371593
+        },
+        "delta": {
+          "overall": 0.012526448529185719,
+          "perceptual": 0.006920546293258667,
+          "dyn2d": 0.015072710824289848,
+          "geo25d": null,
+          "geo3d": 0.0003328947350382805,
+          "dyn3d": 0.02777964226415619
+        }
+      },
+      "raw_cost": {
+        "wall_s": null,
+        "agent_s": null,
+        "num_turns": null,
+        "n_tool_uses": null,
+        "builds_total": null,
+        "builds_full": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": null,
+        "cache_creation_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "fresh_tokens": null,
+        "total_tokens": null,
+        "telemetry_note": "Official Opus 5.6 Raw baseline p5_512d3b26f7ad (4DCodeBench@6c466be)"
+      },
+      "agent_cost": {
+        "wall_s": 18020.6,
+        "agent_s": 17336.0,
+        "num_turns": 142,
+        "n_tool_uses": 137,
+        "builds_total": 4,
+        "builds_fast": 0,
+        "builds_preview": 0,
+        "builds_full": 4,
+        "fast_avg_s": null,
+        "preview_avg_s": null,
+        "full_avg_s": null,
+        "uncached_input_tokens": 200,
+        "cache_creation_tokens": 407402,
+        "cached_input_tokens": 16552313,
+        "output_tokens": 132920,
+        "reasoning_tokens": 44765,
+        "fresh_tokens": 540522,
+        "total_tokens": 17092835,
+        "primitives": {
+          "status": 17,
+          "observe": 0,
+          "compile_total": 4,
+          "diff": 0,
+          "checkpoint": 1
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/opus56_4d_agent/synthetic__B_05/input.mp4",
+        "raw": "../../assets/cases/opus56_4d_agent/synthetic__B_05/raw.mp4",
+        "agent": "../../assets/cases/opus56_4d_agent/synthetic__B_05/agent.mp4",
+        "duration_s": 8.33,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
       "id": "real/internet_09_soccer_ball_thrown",
       "slug": "real__internet_09_soccer_ball_thrown",
       "split": "real",
       "name": "internet_09_soccer_ball_thrown",
-      "display_name": "Internet 09 \u00b7 Soccer ball thrown into pool",
+      "display_name": "Internet 09 · Soccer ball thrown into pool",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_43ddac12aa89",
       "scores": {
@@ -1011,7 +1187,7 @@
       "slug": "synthetic__B_23",
       "split": "synthetic",
       "name": "B_23",
-      "display_name": "B_23 \u00b7 Newton's cradle",
+      "display_name": "B_23 · Newton's cradle",
       "release_tag": "AWI v2.1.1b (de810e00)",
       "run_id": "p1_c5480452b69b",
       "scores": {
