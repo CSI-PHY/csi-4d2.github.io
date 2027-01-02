@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "generated_utc": "2027-01-02T02:04:38Z",
+  "generated_utc": "2027-01-02T03:01:45Z",
   "cohort": {
     "title": "GPT-6 Astra [Max] + 4D-Agent \u00b7 Rolling results",
     "harness": "Codex",
     "release_commit": "b2ff40f403cceb603efd2cd6dd00c72542a0cae5",
-    "scored_count": 7,
+    "scored_count": 8,
     "total_count": 50,
     "real_count": 5,
-    "synthetic_count": 2,
+    "synthetic_count": 3,
     "summary": {
       "raw": {
-        "perceptual": 0.8966653985636575,
-        "dyn2d": 0.7594371820334584,
+        "perceptual": 0.9049984589219093,
+        "dyn2d": 0.7831670772924345,
         "geo25d": 0.7995784155864303,
-        "geo3d": 0.8108883965760469,
-        "dyn3d": 0.5307966441767833,
-        "overall": 0.7919562906317253
+        "geo3d": 0.8682279537121455,
+        "dyn3d": 0.6185596742374385,
+        "overall": 0.8082617239239481
       },
       "agent": {
-        "perceptual": 0.9405764256204877,
-        "dyn2d": 0.7956152325399813,
+        "perceptual": 0.9457272961735725,
+        "dyn2d": 0.8203977769130895,
         "geo25d": 0.8826584663179154,
-        "geo3d": 0.9859763821586967,
-        "dyn3d": 0.9027815129448346,
-        "overall": 0.8776856798748268
+        "geo3d": 0.9873320069164038,
+        "dyn3d": 0.8988862439536476,
+        "overall": 0.888499905514633
       },
       "delta": {
-        "perceptual": 0.043911027056830254,
-        "dyn2d": 0.036178050506522896,
+        "perceptual": 0.04072883725166321,
+        "dyn2d": 0.03723069962065495,
         "geo25d": 0.08308005073148517,
-        "geo3d": 0.1750879855826497,
-        "dyn3d": 0.37198486876805126,
-        "overall": 0.08572938924310147
+        "geo3d": 0.11910405320425832,
+        "dyn3d": 0.28032656971620906,
+        "overall": 0.08023818159068485
       },
-      "wins": 7,
+      "wins": 8,
       "losses": 0,
       "ties": 0
     }
@@ -622,6 +622,88 @@
         "raw": "../../assets/cases/astra6_4d_agent/real__wisa_80k_27_mousetrap_snapping_shut/raw.mp4",
         "agent": "../../assets/cases/astra6_4d_agent/real__wisa_80k_27_mousetrap_snapping_shut/agent.mp4",
         "duration_s": 6.291667,
+        "fps": 24.0,
+        "width": 854,
+        "height": 480
+      }
+    },
+    {
+      "id": "synthetic/B_04",
+      "slug": "synthetic__B_04",
+      "split": "synthetic",
+      "name": "B_04",
+      "display_name": "B_04",
+      "release_tag": "AWI v2.1.3 (b2ff40f4)",
+      "run_id": "p1_69b1aa13e62a",
+      "scores": {
+        "raw": {
+          "overall": 0.9223997569695076,
+          "perceptual": 0.9633298814296722,
+          "dyn2d": 0.9492763441052667,
+          "geo25d": null,
+          "geo3d": 0.9829070679843426,
+          "dyn3d": 0.7940857343587489
+        },
+        "agent": {
+          "overall": 0.9641994849932762,
+          "perceptual": 0.981783390045166,
+          "dyn2d": 0.9938755875248472,
+          "geo25d": null,
+          "geo3d": 0.990043256431818,
+          "dyn3d": 0.8910957059712736
+        },
+        "delta": {
+          "overall": 0.041799728023768634,
+          "perceptual": 0.018453508615493774,
+          "dyn2d": 0.04459924341958044,
+          "geo25d": null,
+          "geo3d": 0.007136188447475433,
+          "dyn3d": 0.09700997161252478
+        }
+      },
+      "raw_cost": {
+        "wall_s": 4310.0,
+        "agent_s": 4307.8,
+        "input_tokens": 7490010,
+        "cached_input_tokens": 7411968,
+        "uncached_input_tokens": 78042,
+        "output_tokens": 69603,
+        "reasoning_tokens": 46749,
+        "total_tokens": 7559613,
+        "telemetry_note": null
+      },
+      "agent_cost": {
+        "wall_s": 20980.9,
+        "agent_s": 20980.9,
+        "num_turns": 1115,
+        "n_tool_uses": 1115,
+        "builds_total": 136,
+        "builds_fast": 1,
+        "builds_preview": 129,
+        "builds_full": 6,
+        "fast_avg_s": 4.66,
+        "preview_avg_s": 36.52,
+        "full_avg_s": 394.04,
+        "uncached_input_tokens": 1474713,
+        "cache_creation_tokens": 0,
+        "cached_input_tokens": 67882456,
+        "output_tokens": 698195,
+        "reasoning_tokens": 500338,
+        "fresh_tokens": 2172908,
+        "total_tokens": 70055364,
+        "primitives": {
+          "status": 77,
+          "observe": 1,
+          "compile_total": 136,
+          "diff": 1,
+          "checkpoint": 0
+        }
+      },
+      "videos": {
+        "input": "../../assets/cases/astra6_4d_agent/synthetic__B_04/input.mp4",
+        "raw": "../../assets/cases/astra6_4d_agent/synthetic__B_04/raw.mp4",
+        "agent": "../../assets/cases/astra6_4d_agent/synthetic__B_04/agent.mp4",
+        "duration_s": 6.25,
         "fps": 24.0,
         "width": 854,
         "height": 480
